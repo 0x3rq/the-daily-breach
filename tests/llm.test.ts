@@ -135,7 +135,7 @@ describe("loadConfig", () => {
     assert.throws(() => loadConfig({ env: {}, cwd: "C:/tmp/x" }), ConfigError);
     const config = loadConfig({ env: { LLM_API_KEY: "k" }, cwd: "C:/tmp/x" });
     assert.equal(config.provider, "gemini");
-    assert.equal(config.model, "gemini-2.5-flash");
+    assert.equal(config.model, "gemini-3.5-flash-lite");
     assert.equal(config.batchSize, 8);
     assert.equal(config.maxNewPerRun, 40);
     assert.equal(config.dedupeThreshold, 0.75);

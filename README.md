@@ -144,7 +144,7 @@ The following are also preserved: `titulo_original`, `url_original`, `fuente` an
 
 | Provider | Configuration |
 | --- | --- |
-| Google AI Studio (Gemini) | `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-2.5-flash` (default), free key at <https://aistudio.google.com/apikey> |
+| Google AI Studio (Gemini) | `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite` (default), free key at <https://aistudio.google.com/apikey> |
 | OpenAI | `LLM_PROVIDER=openai`, `LLM_MODEL=gpt-4o-mini` (default), `LLM_API_KEY=sk-...` |
 | OpenRouter | `LLM_PROVIDER=openai`, `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_MODEL=<model>` |
 | Groq | `LLM_PROVIDER=openai`, `LLM_BASE_URL=https://api.groq.com/openai/v1`, `LLM_MODEL=<model>` |
@@ -158,7 +158,7 @@ All of them are documented in `.env.example`. The CLI loads `.env` if present wi
 | --- | --- | --- |
 | `LLM_PROVIDER` | `gemini` | `gemini` or `openai` |
 | `LLM_API_KEY` | — | Required for real ingestion; `ingest:dry` does not need it |
-| `LLM_MODEL` | `gemini-2.5-flash` / `gpt-4o-mini` | Model to use |
+| `LLM_MODEL` | `gemini-3.5-flash-lite` / `gpt-4o-mini` | Model to use |
 | `LLM_BASE_URL` | per provider | Alternative base endpoint |
 | `LLM_BATCH_SIZE` | `8` | Stories per LLM call (1–25) |
 | `MAX_NEW_PER_RUN` | `40` | Maximum new stories processed per run (1–500) |
@@ -286,7 +286,7 @@ Pushes from the GitHub Actions bot do reach Git integrations on these platforms 
 ## Maintenance and troubleshooting
 
 - **No `LLM_API_KEY`:** `npm run ingest` exits with an explanatory configuration error. Use `npm run ingest:dry` to test the feeds without AI.
-- **LLM quota or rate limit (429):** ingestion retries with backoff; if exhausted, it keeps what was already saved and exits with code 1 so you see it in Actions. Lower `MAX_NEW_PER_RUN` or `LLM_BATCH_SIZE`, or use a model with more quota (e.g. `gemini-2.5-flash-lite`).
+- **LLM quota or rate limit (429):** ingestion retries with backoff; if exhausted, it keeps what was already saved and exits with code 1 so you see it in Actions. Lower `MAX_NEW_PER_RUN` or `LLM_BATCH_SIZE`, or use a lighter model such as `gemini-3.5-flash-lite`.
 - **One feed fails:** the others are processed normally; the per-source summary marks it with `✗` in the log. If all feeds fail, the history is not modified.
 - **The cron is delayed:** GitHub Actions may delay scheduled runs at peak times. `concurrency` prevents two ingestions from overlapping and overwriting `data/news.json`.
 - **Cron disabled for inactivity:** GitHub disables `schedule` workflows in repositories without activity for 60 days; re-enable it with a manual run (`workflow_dispatch`).

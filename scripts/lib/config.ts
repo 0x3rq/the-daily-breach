@@ -162,7 +162,7 @@ export class ConfigError extends Error {
 
 const DEFAULTS = {
   gemini: {
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     baseUrl: "https://generativelanguage.googleapis.com/v1beta",
   },
   openai: {
