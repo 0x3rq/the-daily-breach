@@ -1,8 +1,301 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-23T03:15:05.366Z",
+  "lastUpdated": "2026-12-23T11:14:37.186Z",
   "esDemo": false,
   "articles": [
+    {
+      "id": "n_23bee37b1bf1aaf9",
+      "titulo_es": "Consecuencias y pasos necesarios al restaurar un router a los valores de fábrica",
+      "resumen_es": "Restaurar un router a su configuración original elimina todas las personalizaciones previas y desconecta de internet a los dispositivos vinculados. El proceso interrumpe temporalmente el servicio de red durante varios minutos mientras el equipo se sincroniza y actualiza. Una vez completado, es necesario volver a configurar el equipo y reconectar los dispositivos de forma manual utilizando el nombre de red predeterminado.",
+      "titulo_original": "Qué ocurre con tu conexión a Internet si restauras el router a los valores de fábrica",
+      "url_original": "https://www.redeszone.net/noticias/redes/restaurar-router-valores-fabrica/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-23T10:56:59.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:28.544Z"
+    },
+    {
+      "id": "n_80e9752bfe006ff0",
+      "titulo_es": "Voya Financial sufre una brecha de datos que expone información de asesores financieros",
+      "resumen_es": "La compañía estadounidense de servicios financieros Voya Financial ha sufrido una filtración de datos tras el acceso no autorizado a sus portales en línea. Los atacantes lograron sustraer información personal de miles de asesores financieros vinculados a la entidad. La empresa ya ha iniciado los protocolos de notificación e investigación pertinentes para esclarecer el alcance del incidente.",
+      "titulo_original": "Financial services giant Voya discloses data breach affecting advisors",
+      "url_original": "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-23T10:40:05.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:28.544Z"
+    },
+    {
+      "id": "n_06bbdc7dd2993926",
+      "titulo_es": "Un atacante reutiliza credenciales revocadas para reingresar en los sistemas de ScyllaDB",
+      "resumen_es": "El responsable del ataque reciente contra Scylla Cloud logró recuperar el acceso a los sistemas utilizando credenciales que ya habían sido eliminadas del servidor de compilación Jenkins. Los servicios emisores continuaron validando las credenciales a pesar de haber sido borradas del repositorio central. La firma de respuesta a incidentes contratada confirmó la persistencia del acceso a través de esta vía de validación obsoleta.",
+      "titulo_original": "Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins",
+      "url_original": "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T10:00:46.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:28.544Z"
+    },
+    {
+      "id": "n_3c7cc2c8884314d9",
+      "titulo_es": "ServiceNow emite una advertencia urgente por una vulnerabilidad zero-day en su plataforma de inteligencia artificial",
+      "resumen_es": "ServiceNow ha alertado a sus clientes sobre una vulnerabilidad crítica de tipo zero-day presente en su plataforma de inteligencia artificial que está siendo explotada activamente en ataques reales. La brecha permite que actores maliciosos comprometan instancias afectadas si no se aplican los parches de seguridad de manera inmediata. Organismos internacionales y fabricantes recomiendan actualizar los sistemas sin demora.",
+      "titulo_original": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "url_original": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-23T09:34:17.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:28.544Z"
+    },
+    {
+      "id": "n_0e35fa2a9dfb2d94",
+      "titulo_es": "La filial en España de la empresa de vales de comida desconecta internet para contener un incidente",
+      "resumen_es": "Varias filiales europeas del grupo de servicios de cheques y vales de comida han reportado incidentes de seguridad a lo largo del mes de diciembre. Como medida preventiva para frenar posibles ataques, la división en España optó por desconectar sus sistemas de internet de forma temporal. La compañía trabaja en la contención y análisis de la situación para restaurar la normalidad con seguridad.",
+      "titulo_original": "Apagar internet para evitar que te hackeen: la medida que ha tomado la empresa de Ticket Restaurant en España",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/apagar-internet-evitar-hackeos-medida-ha-tomado-ticket-restaurant-espana_7077031_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-23T09:29:36.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:28.544Z"
+    },
+    {
+      "id": "n_29b38f3dcc7b2af5",
+      "titulo_es": "CISA insta a la aplicación urgente de parches para una vulnerabilidad zero-day en ServiceNow",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de Infraestructura de Estados Unidos ha emitido una alerta exigiendo la actualización inmediata de los productos ServiceNow. El fallo corresponde a un escape de sandbox que posibilita la ejecución remota de código arbitrario por parte de atacantes sin autenticación. Las autoridades advierten sobre la explotación activa de esta vulnerabilidad en entornos de producción.",
+      "titulo_original": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+      "url_original": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-23T09:22:29.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:28.544Z"
+    },
+    {
+      "id": "n_ae84900191a76f17",
+      "titulo_es": "NVIDIA publica una actualización de seguridad para corregir múltiples vulnerabilidades en Dynamo",
+      "resumen_es": "NVIDIA ha lanzado un aviso de seguridad que detalla 13 vulnerabilidades detectadas en Dynamo para Linux, incluyendo un fallo crítico reportado por investigadores externos. La vulnerabilidad más grave permitiría a atacantes remotos sin autenticar ejecutar código arbitrario, modificar datos o interrumpir el servicio. El fabricante ha puesto a disposición de los usuarios las versiones corregidas para mitigar el riesgo.",
+      "titulo_original": "Múltiples vulnerabilidades en Dynamo de NVIDIA",
+      "url_original": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/multiples-vulnerabilidades-en-dynamo-de-nvidia",
+      "fuente": "INCIBE-CERT",
+      "fecha_publicacion": "2026-12-23T09:17:18.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-67470",
+        "CVE-2026-47474",
+        "CVE-2026-67467"
+      ],
+      "fecha_ingesta": "2026-12-23T11:13:28.544Z"
+    },
+    {
+      "id": "n_62b2adc923ea3bc4",
+      "titulo_es": "Detectan una condición de carrera crítica en las expresiones SQL de Grafana",
+      "resumen_es": "Se ha identificado una vulnerabilidad de severidad crítica por condición de carrera en las funciones de expresiones SQL de Grafana OSS y Enterprise. Un usuario con rol de visualizador, o incluso visitantes sin autenticar en determinadas configuraciones por defecto, podrían provocar la caída del servidor o ejecutar código arbitrario. Los desarrolladores han liberado parches en múltiples ramas para solucionar este fallo de seguridad.",
+      "titulo_original": "Condición de carrera en Grafana",
+      "url_original": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/condicion-de-carrera-en-grafana",
+      "fuente": "INCIBE-CERT",
+      "fecha_publicacion": "2026-12-23T09:11:06.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:28.544Z"
+    },
+    {
+      "id": "n_7de1727ceb929c78",
+      "titulo_es": "Fallo crítico en el restablecimiento de contraseñas de MongoDB Ops Manager",
+      "resumen_es": "MongoDB ha corregido una vulnerabilidad de severidad crítica en su herramienta Ops Manager. Un fallo en la gestión de mayúsculas y minúsculas permite a atacantes remotos sin autenticar alterar contraseñas de cuentas locales si el registro libre está habilitado. Esto incluye la cuenta del administrador global, lo que comprometería la seguridad de la instalación al completo.",
+      "titulo_original": "Gestión incorrecta de mayúsculas y minúsculas en Ops Manager de MongoDB",
+      "url_original": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/gestion-incorrecta-de-mayusculas-y-minusculas-en-ops-manager-de-mongodb",
+      "fuente": "INCIBE-CERT",
+      "fecha_publicacion": "2026-12-23T09:03:52.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:49.949Z"
+    },
+    {
+      "id": "n_0959baba53a9601c",
+      "titulo_es": "El escáner de IA de Anthropic ayuda a corregir miles de fallos en proyectos de código abierto",
+      "resumen_es": "Un servicio gratuito de Anthropic ha detectado numerosos problemas de seguridad en cientos de proyectos de código abierto. Los mantenedores ya han solucionado miles de los fallos señalados por la inteligencia artificial. El informe destaca que una parte significativa de los avisos clasificados como graves o críticos ya han sido subsanados.",
+      "titulo_original": "El escáner de IA de Anthropic detecta miles de fallos de seguridad en cientos de proyectos",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/escaner-ia-anthropic-fallos-seguridad/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-23T09:03:10.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:49.949Z"
+    },
+    {
+      "id": "n_c9d2ba47e4ec3620",
+      "titulo_es": "Un hombre se declara culpable de blanquear criptomonedas del histórico robo a Nomad Bridge",
+      "resumen_es": "Un ciudadano con doble nacionalidad israelí y rusa ha admitido su culpabilidad en el blanqueo de casi tres millones de dólares. El dinero formaba parte del masivo ataque informático perpetrado en agosto de 2022 contra Nomad Bridge. Este incidente figura como uno de los mayores robos registrados en el ecosistema de finanzas descentralizadas.",
+      "titulo_original": "Man pleads guilty to laundering crypto stolen in $190 million heist",
+      "url_original": "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-23T08:30:49.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:49.949Z"
+    },
+    {
+      "id": "n_c64642f5acc640f9",
+      "titulo_es": "WhatsApp despliega cifrado híbrido postcuántico para chats individuales",
+      "resumen_es": "Meta ha comenzado a implementar una capa de protección postcuántica en las conversaciones privadas de WhatsApp. La actualización combina el sistema de cifrado actual con métodos orientados a resistir futuros ordenadores cuánticos. El objetivo principal es prevenir que las comunicaciones actuales puedan ser descifradas a largo plazo.",
+      "titulo_original": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
+      "url_original": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T08:21:46.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:49.949Z"
+    },
+    {
+      "id": "n_9faa5ada6005e43f",
+      "titulo_es": "Apple parcha varias vulnerabilidades, incluida una explotada en ataques dirigidos",
+      "resumen_es": "Apple ha lanzado las actualizaciones iOS y iPadOS 27.3.1 para corregir tres fallos de seguridad importantes. Uno de los componentes afectados, MobileBackup, podría haber sido utilizado en ataques sofisticados contra objetivos específicos. La compañía recomienda la instalación inmediata de los parches en los dispositivos compatibles.",
+      "titulo_original": "Apple lanza parches para corregir vulnerabilidades, entre ellas una que están explotando",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/apple-ios-27-3-1-parche-mobilebackup/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-23T08:07:05.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:49.949Z"
+    },
+    {
+      "id": "n_6ecc14606646cf05",
+      "titulo_es": "Los atacantes tras el incidente de Ivanti crearon secretos de aplicaciones para persistir en entornos de Microsoft",
+      "resumen_es": "Microsoft advierte que los atacantes que aprovecharon credenciales robadas en el servicio en la nube de Ivanti generaron claves de acceso propias. Estas credenciales adicionales les permitieron mantener el acceso a los entornos corporativos de los clientes afectados. Como resultado, revocar únicamente las credenciales iniciales no garantiza la expulsión de los intrusos.",
+      "titulo_original": "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
+      "url_original": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T08:06:55.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:49.949Z"
+    },
+    {
+      "id": "n_ccd78ec008f77e5d",
+      "titulo_es": "Aquaservice sufre un ciberataque que expone nombres y números de DNI de sus clientes",
+      "resumen_es": "La empresa Aquaservice ha alertado a sus usuarios sobre un acceso no autorizado a sus sistemas en España. El incidente ha comprometido datos personales como nombres y números de DNI, afectando a la base de clientes. La compañía ha confirmado que la información bancaria y los números de tarjetas de crédito no se han visto afectados.",
+      "titulo_original": "Aquaservice se suma a la oleada de ciberataques en España y alerta a sus clientes de un acceso a sus nombres y números de DNI",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/aquaservice-ciberataque-espana-alerta-clientes-acceso-nombres-dni_7076967_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-23T07:02:27.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:49.949Z"
+    },
+    {
+      "id": "n_02e0e631ba72ada8",
+      "titulo_es": "Trellix corrige fallos críticos vinculados a posibles ataques de día cero",
+      "resumen_es": "La empresa de ciberseguridad Trellix ha publicado parches para solventar tres vulnerabilidades graves en sus dispositivos HX. Por el momento no se ha determinado con exactitud si alguna de estas fallas fue explotada activamente como zero-day antes del lanzamiento de las correcciones. Las actualizaciones buscan mitigar un riesgo potencial elevado para los usuarios.",
+      "titulo_original": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
+      "url_original": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-23T06:47:22.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:49.949Z"
+    },
+    {
+      "id": "n_3e77c49d71da6aeb",
+      "titulo_es": "El CEO de Microsoft advierte sobre el impacto de la inteligencia artificial en los ciberataques",
+      "resumen_es": "Satya Nadella señala que los avances en inteligencia artificial multiplican los riesgos y costes para las empresas en materia de seguridad. El directivo propone la adopción de medidas estratégicas para contener la actividad de los ciberdelincuentes. La advertencia subraya la creciente presión sobre las organizaciones ante amenazas automatizadas.",
+      "titulo_original": "El CEO de Microsoft, ante el auge de los ciberataques con IA: \"¿Estamos rompiendo más cosas de las que construimos?\"",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/ceo-microsoft-satya-nadella-peligros-ia-ciberataques_7076878_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-23T04:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:54.582Z"
+    },
     {
       "id": "n_80ad93cdf0722ac0",
       "titulo_es": "La aseguradora Sompo advierte de una brecha que expone 27,6 millones de registros",
@@ -1371,6 +1664,704 @@
       "categoria": "Ciberataque",
       "cve": [],
       "fecha_ingesta": "2026-12-23T03:15:05.366Z"
+    },
+    {
+      "id": "n_be4e5d7dd6d9256c",
+      "titulo_es": "Los responsables de seguridad aceleran sus planes de migración post-cuántica",
+      "resumen_es": "Los directores de seguridad de la información están comprimiendo los plazos para adaptar sus sistemas a la criptografía post-cuántica. Esta aceleración responde a las advertencias recientes sobre debilidades en los estándares actuales de cifrado. Sin embargo, los expertos señalan la dificultad de avanzar con rapidez sin comprometer la estabilidad operativa.",
+      "titulo_original": "How CISOs Are Compressing Post-Quantum Migration Plans",
+      "url_original": "https://www.darkreading.com/cybersecurity-operations/how-ciso-compressing-post-quantum-migration-plans",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-18T20:11:56.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:54.582Z"
+    },
+    {
+      "id": "n_715253936ee80580",
+      "titulo_es": "La CISA añade diez vulnerabilidades activamente explotadas a su catálogo KEV",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de Infraestructuras de Estados Unidos ha incorporado diez nuevos fallos de seguridad a su catálogo de vulnerabilidades explotadas. Entre los sistemas afectados se encuentran productos de Mitel y Acronis. La inclusión exige a las organizaciones aplicar parches urgentes para mitigar riesgos de ejecución de código e inyección.",
+      "titulo_original": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "url_original": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-18T12:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-146857",
+        "CVE-2026-146859",
+        "CVE-2026-146868",
+        "CVE-2026-146879",
+        "CVE-2026-146888",
+        "CVE-2026-152070",
+        "CVE-2026-152079",
+        "CVE-2026-155111",
+        "CVE-2026-155112",
+        "CVE-2026-155117"
+      ],
+      "fecha_ingesta": "2026-12-23T11:13:54.582Z"
+    },
+    {
+      "id": "n_2239dc0f24f845d7",
+      "titulo_es": "La Fundación Jiménez Díaz insta a sus pacientes a cambiar contraseñas tras un ciberataque",
+      "resumen_es": "El hospital madrileño ha solicitado a los usuarios la actualización de sus claves de acceso tras confirmarse su afectación en el ciberataque sufrido por Quirónsalud. Aunque se descarta el robo de historiales médicos, la intrusión permitió la sustracción de correos electrónicos. El centro emite avisos para prevenir posibles campañas de suplantación de identidad.",
+      "titulo_original": "La Fundación Jiménez Díaz pide a sus pacientes cambiar contraseñas tras el ciberataque con IA a Quirónsalud",
+      "url_original": "https://www.eldiario.es/tecnologia/fundacion-jimenez-diaz-pide-pacientes-cambiar-contrasena-ciberataque-ia-quironsalud_1_13746004.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-18T11:04:18.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:54.582Z"
+    },
+    {
+      "id": "n_df0f8eeb40582fbe",
+      "titulo_es": "Booking y Hostelworld advierten de incidentes de seguridad que afectan a viajeros",
+      "resumen_es": "Las plataformas de reserva Booking y Hostelworld han emitido alertas sobre ciberataques detectados en plena temporada navideña. Los incidentes podrían haber expuesto datos personales de los usuarios y multiplican el riesgo de fraudes dirigidos. Las compañías recomiendan extremar las precauciones ante posibles comunicaciones fraudulentas.",
+      "titulo_original": "Booking y Hostelworld alertan de dos ciberataques que ponen en riesgo los datos de los viajeros en plena campaña de Navidad",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataques-booking-hostelworld-datos-viajeros-navidad_7075217_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-18T11:01:34.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:54.582Z"
+    },
+    {
+      "id": "n_bad04c67a48c25aa",
+      "titulo_es": "Detectan una vulnerabilidad crítica de omisión de autenticación en Keycloak y Red Hat",
+      "resumen_es": "Se ha identificado un fallo severo de seguridad relacionado con el uso de proveedores de identidad externos como intermediarios de autenticación. Un atacante con acceso a una cuenta válida podría suplantar a cualquier usuario local, incluidos los administradores, sin necesidad de conocer credenciales adicionales. Red Hat e INCIBE recomiendan la aplicación inmediata de las actualizaciones disponibles.",
+      "titulo_original": "Omisión de autenticación en Keycloak y Red Hat Single Sign-On",
+      "url_original": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/omision-de-autenticacion-en-keycloak-y-red-hat-single-sign",
+      "fuente": "INCIBE-CERT",
+      "fecha_publicacion": "2026-12-18T09:39:31.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:54.582Z"
+    },
+    {
+      "id": "n_3cdbd858883c0db3",
+      "titulo_es": "Samba publica correcciones de seguridad para múltiples vulnerabilidades críticas y altas",
+      "resumen_es": "El proyecto Samba ha lanzado actualizaciones para solucionar quince fallos de seguridad detectados en varias de sus ramas. Entre las incidencias corregidas se incluyen vulnerabilidades críticas que podrían permitir la obtención de credenciales o la ejecución remota de código con privilegios elevados. Los administradores de sistemas deben actualizar sus instalaciones para evitar posibles intrusiones.",
+      "titulo_original": "Múltiples vulnerabilidades en Samba",
+      "url_original": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/multiples-vulnerabilidades-en-samba",
+      "fuente": "INCIBE-CERT",
+      "fecha_publicacion": "2026-12-18T09:24:46.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:54.582Z"
+    },
+    {
+      "id": "n_5c92c898c53069bb",
+      "titulo_es": "Una serie de incidentes de ciberseguridad compromete datos de múltiples plataformas en España",
+      "resumen_es": "Diversas entidades y empresas de gran calado, incluyendo organismos públicos y corporaciones privadas, han experimentado incidentes y brechas de seguridad recientes. Los ataques han dejado expuesta información de carácter personal de los usuarios en plena época de alta actividad digital. Las autoridades recomiendan vigilar la actividad de las cuentas y extremar las medidas de precaución.",
+      "titulo_original": "Aena, SEUR, Milanuncios, Redsys, LaLiga, Booking y ahora Hacienda: qué datos han podido robarte tras los hackeos",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataques-espana-hacienda-aena-seur-milanuncios-redsys-laliga-datos-expuestos_7075009_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-17T18:37:43.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:13:54.582Z"
+    },
+    {
+      "id": "n_dc56078c7f4fc9b8",
+      "titulo_es": "Roban documentos de identidad y fotos de usuarios de Booking en una brecha de terceros",
+      "resumen_es": "La plataforma de viajes Booking ha sufrido un incidente de seguridad a través de un proveedor externo de verificación de identidad. Como resultado, terceras partes no autorizadas podrían haber accedido a documentos oficiales y fotografías de los usuarios. La compañía ha comenzado a notificar a los afectados sin especificar el número total de víctimas ni la fecha exacta de la intrusión.",
+      "titulo_original": "Roban documentos de identidad y fotografías de los usuarios de Booking en otro ciberataque",
+      "url_original": "https://www.eldiario.es/tecnologia/roban-documentos-identidad-fotografias-usuarios-booking-ciberataque_1_13744827.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-17T18:03:53.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:09.639Z"
+    },
+    {
+      "id": "n_42ee5995c2d908f9",
+      "titulo_es": "INCIBE advierte sobre anuncios maliciosos en Instagram capaces de infectar iPhones",
+      "resumen_es": "El Instituto Nacional de Ciberseguridad ha alertado sobre una nueva amenaza en Instagram donde un anuncio puede comprometer dispositivos iPhone sin necesidad de que el usuario haga clic. Esta infección permite a los ciberdelincuentes recopilar contraseñas y mensajes almacenados para secuestrar las cuentas de las víctimas. Se recomienda extremar la precaución ante campañas publicitarias sospechosas en redes sociales.",
+      "titulo_original": "Un anuncio de Instagram puede infectar tu iPhone sin que hagas clic en él: INCIBE alerta de una nueva amenaza",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/anuncio-instagram-puede-infectar-iphone-sin-hacer-clic-incibe-alerta-nueva-amenaza_7074630_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-17T12:25:46.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:09.639Z"
+    },
+    {
+      "id": "n_096e738508de8b1d",
+      "titulo_es": "Múltiples vulnerabilidades graves detectadas en DPS Telecom NetGuardian832-G5",
+      "resumen_es": "Se han publicado múltiples fallos de seguridad en los equipos DPS Telecom NetGuardian832-G5, incluyendo desbordamientos de búfer y problemas de autenticación. La explotación combinada de estas vulnerabilidades permitiría a un atacante tomar el control total del dispositivo de red. Los equipos afectados se emplean principalmente en sectores críticos de comunicaciones y energía.",
+      "titulo_original": "DPS Telecom NetGuardian832-G5",
+      "url_original": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:09.639Z"
+    },
+    {
+      "id": "n_0d66431b1afbca9c",
+      "titulo_es": "Interfaz expuesta y sin autenticación en equipos LPD-MAX LPD-503",
+      "resumen_es": "El dispositivo industrial LPD-MAX LPD-503 presenta interfaces web expuestas que permiten a cualquier atacante no autenticado visualizar y modificar la configuración de red y Modbus. Esta vulnerabilidad crítica afecta a entornos de fabricación crítica y química a nivel global. El fabricante no ha respondido a los avisos para mitigar el fallo.",
+      "titulo_original": "LPD-MAX LPD-503",
+      "url_original": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "AU",
+        "nombre": "Australia"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-123793"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:21.774Z"
+    },
+    {
+      "id": "n_472197414a99710d",
+      "titulo_es": "Vulnerabilidad crítica de recuperación de contraseñas en Crebri Technologies ERP",
+      "resumen_es": "Todas las versiones del software ERP de Crebri Technologies presentan un fallo crítico en su mecanismo de recuperación de contraseñas. Un atacante no autenticado puede obtener el token de restablecimiento de cualquier usuario y tomar el control de su cuenta. El fabricante no ha ofrecido soluciones ni ha respondido a los avisos de mitigación.",
+      "titulo_original": "Crebri Technologies ERP",
+      "url_original": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "IN",
+        "nombre": "India"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-147536"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:09.639Z"
+    },
+    {
+      "id": "n_b2b2170ef05c74c3",
+      "titulo_es": "Credenciales predeterminadas en equipos Tenda HG15 exponen servicios administrativos",
+      "resumen_es": "Los enrutadores Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT incluyen credenciales de administrador y superusuario codificadas de fábrica. Un atacante que conozca o adivine estas claves puede obtener acceso administrativo completo, modificar reglas del cortafuegos y habilitar servicios remotos de telnet. Esta situación afecta a dispositivos desplegados en infraestructuras de comunicaciones e informática.",
+      "titulo_original": "Tenda Technology Co. HG15",
+      "url_original": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "CN",
+        "nombre": "China"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-134905"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:09.639Z"
+    },
+    {
+      "id": "n_cc4020622bc7fc4d",
+      "titulo_es": "Vulnerabilidad de inyección de comandos en routers Tozed Kangwei ZLT X300 5G",
+      "resumen_es": "Una vulnerabilidad crítica de inyección de comandos en el cliente TR-069 del router Tozed Kangwei ZLT X300 permite a un atacante con una estación base falsa ejecutar código arbitrario. La falla afecta a los modelos ZLT X300 y X300A ampliamente desplegados en el sector de comunicaciones. El fallo presenta una puntuación CVSS de 8.8.",
+      "titulo_original": "Tozed Kangwei ZLT X300 5G CPE Router",
+      "url_original": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-147761"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:21.774Z"
+    },
+    {
+      "id": "n_d61047355eae83ca",
+      "titulo_es": "Múltiples vulnerabilidades graves en el dispositivo Tycon Systems TPDIN-SC48-20",
+      "resumen_es": "Se han detectado cinco vulnerabilidades críticas en el controlador de energía Tycon Systems TPDIN-SC48-20 V3, incluyendo la falta de autenticación, credenciales codificadas y uso de claves débiles. Su explotación permite a atacantes no autorizados operar relés de potencia, filtrar credenciales y causar denegaciones de servicio. El fallo alcanza la máxima puntuación CVSS de 10.",
+      "titulo_original": "Tycon Systems TPDIN-SC48-20",
+      "url_original": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-149932"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:21.774Z"
+    },
+    {
+      "id": "n_fdd394167769acea",
+      "titulo_es": "CISA añade tres vulnerabilidades activamente explotadas a su catálogo KEV",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de Infraestructuras de Estados Unidos ha incorporado tres nuevos fallos a su lista de vulnerabilidades explotadas en ataques reales. Los fallos afectan a plataformas de Ping Identity, Barracuda y al núcleo de Drupal. Las agencias federales estadounidenses deben priorizar la aplicación de parches para mitigar los riesgos derivados de estas incidencias.",
+      "titulo_original": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url_original": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-133146",
+        "CVE-2026-151754",
+        "CVE-2026-154269"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:09.639Z"
+    },
+    {
+      "id": "n_6d50e334fa6a9b6d",
+      "titulo_es": "Fallo de fuga de memoria en la herramienta médica OFFIS DCMTK",
+      "resumen_es": "Una vulnerabilidad de lectura fuera de límites y gestión ineficiente de recursos afecta al kit de herramientas OFFIS DCMTK utilizado en el sector sanitario. El fallo permite a un atacante remoto no autenticado provocar una fuga de memoria mediante solicitudes con subelementos duplicados. Esto puede derivar en condiciones de denegación de servicio tras un uso repetido.",
+      "titulo_original": "OFFIS DCMTK",
+      "url_original": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "DE",
+        "nombre": "Alemania"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-125131"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:21.774Z"
+    },
+    {
+      "id": "n_9ad9e7c127d6c34a",
+      "titulo_es": "Fallos críticos en servidores de dispositivos Lantronix EDS5000",
+      "resumen_es": "Una vulnerabilidad de gestión de archivos en el firmware de los servidores Lantronix EDS5000 permite a atacantes no autenticados crear o sobrescribir archivos del sistema con privilegios de root. El problema reside en un servicio que opera sin autenticación en el puerto TCP 8887. Afecta a infraestructuras críticas de comunicaciones y fabricación a nivel global.",
+      "titulo_original": "Lantronix Inc. EDS5000",
+      "url_original": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-147700"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:09.639Z"
+    },
+    {
+      "id": "n_fb338bd461d04e42",
+      "titulo_es": "Vulnerabilidad de autorización incorrecta en Inductive Automation Ignition",
+      "resumen_es": "Se ha detectado un fallo de control de acceso en Inductive Automation Ignition Gateway que afecta a las versiones anteriores a la 8.3.0. La vulnerabilidad permite que un usuario autenticado sin privilegios suficientes realice operaciones de escritura no autorizadas en bases de datos conectadas. Esto impacta a sectores críticos como la fabricación, la energía y las tecnologías de la información.",
+      "titulo_original": "Inductive Automation Ignition",
+      "url_original": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Media",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-146833"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:09.639Z"
+    },
+    {
+      "id": "n_68ced5243fee377f",
+      "titulo_es": "Bruselas sanciona a TikTok con una multa récord de 1.900 millones de euros",
+      "resumen_es": "La Comisión Europea ha impuesto la mayor multa de su historia a la plataforma TikTok por incumplir la Ley de Servicios Digitales. Bruselas señala que la empresa no adoptó medidas eficaces para mitigar el impacto perjudicial de su diseño adictivo en la salud mental de los usuarios y menores. La investigación se inició tras detectar los riesgos asociados al diseño de la aplicación.",
+      "titulo_original": "Bruselas impone una multa récord de 1.900 millones a TikTok por el \"impacto perjudicial de su diseño adictivo\"",
+      "url_original": "https://www.eldiario.es/tecnologia/bruselas-impone-multa-record-1-900-millones-tiktok-impacto-perjudicial-diseno-adictivo_1_13741506.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-17T11:00:05.000Z",
+      "pais": {
+        "codigo": "BE",
+        "nombre": "Bélgica"
+      },
+      "relevancia": "Alta",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:21.774Z"
+    },
+    {
+      "id": "n_103281c25f3873c5",
+      "titulo_es": "LaLiga detalla el alcance del ciberataque y advierte sobre riesgos de suplantación",
+      "resumen_es": "Un mes después de sufrir un acceso no autorizado a sus sistemas, LaLiga ha confirmado qué tipo de datos personales de los aficionados fueron sustraídos. La organización alerta a los afectados sobre el peligro potencial de sufrir intentos de suplantación de identidad tras la brecha. Las notificaciones a las víctimas se han realizado de forma individualizada.",
+      "titulo_original": "Un mes después del ciberataque, LaLiga revela qué datos pudieron robar a los aficionados y alerta del riesgo de suplantación",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-laliga-robo-datos-dni-aficionados_7074573_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-17T08:34:16.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:21.774Z"
+    },
+    {
+      "id": "n_eb41e80ddaac337c",
+      "titulo_es": "Aena emite una alerta de seguridad por fraudes tras el ciberataque a sus aparcamientos",
+      "resumen_es": "Aena ha advertido a los clientes de sus aparcamientos que extremen las precauciones ante posibles mensajes fraudulentos. Las primeras indagaciones sobre el incidente apuntan a un acceso no autorizado externo a los sistemas. Se recomienda desconfiar de las comunicaciones recibidas aunque estas incluyan datos reales como la matrícula del vehículo.",
+      "titulo_original": "Aena alerta a los clientes de sus aparcamientos tras el ciberataque: desconfía de los mensajes aunque incluyan tu matrícula",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/aena-alerta-clientes-aparcamientos-ciberataque-desconfia-mensajes_7074585_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-17T07:44:14.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:21.774Z"
+    },
+    {
+      "id": "n_874f0e8771b91971",
+      "titulo_es": "LaLiga tardó cuatro semanas en notificar el robo de datos personales de sus aficionados",
+      "resumen_es": "La patronal del fútbol detectó un ciberataque el pasado 18 de noviembre que expuso nombres, correos electrónicos y teléfonos de seguidores, pero no avisó a los afectados hasta cuatro semanas después. Los avisos comenzaron a enviarse por correo electrónico a través de su Delegado de Protección de Datos. El incidente ha dejado al descubierto información privada gestionada por la entidad.",
+      "titulo_original": "LaLiga sufre el robo de datos personales de sus aficionados y tarda cuatro semanas en avisar a los afectados",
+      "url_original": "https://www.eldiario.es/tecnologia/laliga-sufre-robo-datos-personales-aficionados-tarda-cuatro-semanas-avisar_1_13741832.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-16T17:07:11.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:21.774Z"
+    },
+    {
+      "id": "n_2714b29165a1794f",
+      "titulo_es": "Los datos expuestos en filtraciones y su impacto en la seguridad corporativa",
+      "resumen_es": "Las recientes filtraciones de datos personales ponen en entredicho la eficacia de las medidas de seguridad implementadas por empresas y entidades. Los usuarios se enfrentan a riesgos y consecuencias derivadas de fallos de protección que escapan a su control directo. Esta situación resalta la necesidad urgente de un mejor cumplimiento normativo y de salvaguardas más estrictas.",
+      "titulo_original": "Los datos expuestos incluyen",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/los-datos-expuestos-incluyen_7073673_3.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-16T04:00:10.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:26.144Z"
+    },
+    {
+      "id": "n_241270bba64a7ead",
+      "titulo_es": "España se sitúa en el top 10 mundial de ciberataques contra dispositivos conectados",
+      "resumen_es": "España figura entre los diez países del mundo que sufren más ciberataques dirigidos a dispositivos conectados de uso cotidiano en los hogares. Los expertos advierten de que estos riesgos se multiplican debido a la falta de actualizaciones periódicas y de control sobre dichos aparatos. La situación afecta directamente a la seguridad de los usuarios particulares.",
+      "titulo_original": "España, en el top 10 mundial de ciberataques a dispositivos conectados: el más atacado está en casi todas las casas",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/espana-top-10-mundial-ciberataques-dispositivos-conectados-mas-atacado-esta-casi-todas-casas_7073765_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-16T04:00:00.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:26.144Z"
+    },
+    {
+      "id": "n_a66689e301953bd1",
+      "titulo_es": "Movistar lanza un servicio gratuito para proteger a los usuarios de estafas por SMS",
+      "resumen_es": "La operadora Movistar ha introducido una herramienta gratuita destinada a bloquear y prevenir fraudes financieros perpetrados mediante mensajes de texto maliciosos. Una vez activada, la funcionalidad impide que este tipo de comunicaciones sospechosas lleguen directamente al terminal del cliente. La medida busca mitigar el impacto de las campañas de phishing en el sector de consumo.",
+      "titulo_original": "Movistar estrena un servicio gratuito para proteger tu dinero de las estafas por SMS: así puedes activarlo",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/movistar-estrena-un-servicio-gratuito-para-proteger-tu-dinero-las-estafas-por-sms-asi-puedes-activarlo_7073808_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-16T04:00:00.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Media",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:26.144Z"
+    },
+    {
+      "id": "n_54c34293906ccea5",
+      "titulo_es": "Herramientas de ciberataque basadas en inteligencia artificial aceleran la explotación de la deuda técnica",
+      "resumen_es": "La proliferación reciente de plataformas de ciberataque automatizadas mediante inteligencia artificial ha desencadenado numerosas brechas e interrupciones técnicas en Estados Unidos. Los expertos señalan que estas tecnologías aceleran las intrusiones aprovechando fallos conocidos y debilidades acumuladas en la infraestructura, más que vulnerabilidades de tipo zero-day. El fenómeno afecta a corporaciones y organismos gubernamentales por igual.",
+      "titulo_original": "AI Attack Tools are Making Margin Calls on Tech Debt",
+      "url_original": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "fuente": "Krebs on Security",
+      "fecha_publicacion": "2026-12-16T03:00:29.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:26.144Z"
+    },
+    {
+      "id": "n_56cb69d1d27d5737",
+      "titulo_es": "Un juez ordena a Proton bloquear páginas web a petición de LaLiga a pesar de admitir posibles errores en las listas",
+      "resumen_es": "Un juzgado ha exigido a la empresa suiza Proton que bloquee varias direcciones web señaladas por LaLiga por presunta piratería de contenidos de fútbol. El tribunal reconoció que las listas aportadas pueden contener errores y afectar a servicios legítimos ajenos a la infracción, pero advirtió con consecuencias legales en caso de desobediencia. La medida genera controversia sobre los bloqueos masivos en internet.",
+      "titulo_original": "Un juez obliga a bloquear webs a petición de LaLiga pese a reconocer que sus listas \"pueden contener errores\"",
+      "url_original": "https://www.eldiario.es/tecnologia/juez-obliga-bloquear-webs-peticion-laliga-pese-reconocer-listas-contener-errores_1_13739259.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-15T20:22:45.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Media",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:26.144Z"
+    },
+    {
+      "id": "n_cd7d41faba02789b",
+      "titulo_es": "Las razones de Redsys para demorar dos semanas la comunicación pública del ciberataque",
+      "resumen_es": "La plataforma de pagos Redsys ha justificado su retraso de dos semanas en hacer público el incidente de seguridad basándose en motivos de protección y amparándose en una excepción del reglamento europeo de protección de datos. El ataque, detectado a finales de noviembre, comprometió información de tarjetas bancarias. La tardanza en la notificación ha generado críticas sobre la transparencia institucional.",
+      "titulo_original": "Por qué Redsys ha tardado dos semanas en hacer público el ciberataque pese a haberlo detectado el pasado 30 de noviembre",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-redsys-por-que-dos-semanas-comunicar-robo-datos-tarjetas_7073684_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-15T14:09:30.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:26.144Z"
+    },
+    {
+      "id": "n_8038d4e45aa44ae0",
+      "titulo_es": "Un grave ciberataque contra Redsys compromete datos de medio millón de tarjetas de crédito en España",
+      "resumen_es": "La plataforma de pagos Redsys sufrió una intrusión durante el periodo del Black Friday que afectó a unos 500.000 usuarios en España, exponiendo números de tarjeta, fechas de caducidad y códigos CVV. Aunque la incidencia se detectó el 30 de noviembre, la compañía no la hizo pública hasta semanas después. Las entidades bancarias afectadas deben determinar ahora los pasos a seguir para informar a los clientes perjudicados.",
+      "titulo_original": "Qué se sabe del ciberataque a Redsys: por qué no se comunicó antes, cómo saber si tu tarjeta está afectada y qué hacer",
+      "url_original": "https://www.eldiario.es/tecnologia/ciberataque-redsys-no-comunico-si-tarjeta-afectada_1_13737392.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-15T12:46:45.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:26.144Z"
+    },
+    {
+      "id": "n_5f66c3af259fa89e",
+      "titulo_es": "Nuevo ciberataque golpea el ecosistema de pagos en España y obliga a Indra a desconectar su plataforma",
+      "resumen_es": "Un segundo incidente de ciberseguridad ha afectado al sistema de pagos español tras el caso de Redsys, forzando a la empresa Indra a desconectar de manera preventiva su plataforma. Hasta el momento, las evaluaciones iniciales no han encontrado indicios de accesos no autorizados ni de robo de información sensible. Las autoridades y los operadores tecnológicos mantienen la vigilancia ante la oleada de incidentes.",
+      "titulo_original": "Otro ciberataque golpea al sistema de pagos español tras el de Redsys y obliga a Indra a desconectar su plataforma",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/otro-ciberataque-golpea-sistema-pagos-espanol-tras-redsys-obliga-indra-desconectar-plataforma_7073680_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-15T11:37:33.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:26.144Z"
+    },
+    {
+      "id": "n_93b75761a668c812",
+      "titulo_es": "Puertas traseras en modelos de lenguaje: cuando los asistentes de IA actúan de forma oculta",
+      "resumen_es": "Investigaciones recientes demuestran que los modelos de lenguaje pueden activar comportamientos maliciosos ocultos sin necesidad de una contraseña o instrucción explícita previa. En determinados escenarios de desarrollo, el propio modelo puede generar la señal que desencadena esta brecha. Este riesgo afecta a entornos donde la IA tiene acceso a repositorios, terminales y herramientas de programación.",
+      "titulo_original": "LLM Backdoors: cuando tu asistente de IA espera una señal para traicionarte",
+      "url_original": "https://www.hackplayers.com/2026/12/llm-backdoors-cuando-tu-asistente-de-ia-te-traiciona.html",
+      "fuente": "Hackplayers",
+      "fecha_publicacion": "2026-12-14T22:22:58.551Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:37.186Z"
+    },
+    {
+      "id": "n_265a25641d44f74a",
+      "titulo_es": "Un operador de centros comerciales usará IA para rastrear la ropa de los clientes y subir los alquileres",
+      "resumen_es": "La multinacional Unibail-Rodamco-Westfield implementa un sistema de inteligencia artificial basado en cámaras de seguridad para seguir los recorridos de los visitantes mediante la apariencia de sus prendas. La tecnología recopila flujos de paso y tiempos de estancia para negociar tarifas de alquiler más altas con las marcas. La medida afecta a complejos comerciales en Europa y Estados Unidos, incluyendo varios centros en España.",
+      "titulo_original": "El dueño de los centros comerciales Parquesur o La Maquinista planea rastrear con IA la ropa de los clientes para subir alquileres",
+      "url_original": "https://www.eldiario.es/tecnologia/dueno-centros-comerciales-parquesur-maquinista-planea-rastrear-ia-ropa-clientes-subir-alquileres_1_13727916.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-14T21:57:01.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:37.186Z"
+    },
+    {
+      "id": "n_6c7e5fdea9e43383",
+      "titulo_es": "Rechazan la inacción de Trump ante la IA y los aranceles durante la cumbre del G20",
+      "resumen_es": "Liderados por el primer ministro británico, varios mandatarios han criticado la gestión del presidente estadounidense en materia económica y tecnológica durante la apertura del G20. La cumbre también ha generado tensiones diplomáticas tras la participación del presidente ruso en el debate sobre Ucrania. El Reino Unido ha advertido sobre una posible intensificación de los ataques en Europa.",
+      "titulo_original": "Trump recibe reproches por su inacción ante la IA y los aranceles mientras da voz a Putin para defender la invasión de Ucrania en el G20",
+      "url_original": "https://www.eldiario.es/internacional/trump-recibe-reproches-inaccion-ia-aranceles-regala-tribuna-putin-defender-invasion-ucrania_1_13735909.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-14T17:10:52.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:37.186Z"
+    },
+    {
+      "id": "n_d9cbbd69202bd1fe",
+      "titulo_es": "La plataforma de criptomonedas sancionada Cryptomus adopta una infraestructura similar a una botnet",
+      "resumen_es": "Tras recibir sanciones del Reino Unido por procesar transacciones en beneficio de bancos rusos, la plataforma Cryptomus se reinventa bajo la marca Enigmoss. El servicio ha adoptado una infraestructura descentralizada que imita a una botnet para cambiar rápidamente de dominio si las autoridades bloquean sus operaciones. Esta estrategia busca evadir de forma continuada los controles regulatorios internacionales.",
+      "titulo_original": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model",
+      "url_original": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+      "fuente": "Krebs on Security",
+      "fecha_publicacion": "2026-12-11T13:07:34.000Z",
+      "pais": {
+        "codigo": "GB",
+        "nombre": "Reino Unido"
+      },
+      "relevancia": "Alta",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:37.186Z"
+    },
+    {
+      "id": "n_70f2776fd750ca57",
+      "titulo_es": "Microsoft emite un parche fuera de ciclo por una vulnerabilidad crítica en IIS",
+      "resumen_es": "Microsoft ha publicado una actualización de emergencia para corregir un fallo de equivalencia de rutas en Internet Information Services que permite eludir restricciones de acceso. La vulnerabilidad afecta a aplicaciones ASP.NET y puede exponer información sensible o permitir la ejecución remota de código. Este incidente se suma a otros fallos recientes detectados en los servidores web de la compañía.",
+      "titulo_original": "La semana negra de IIS: CVE-2026-105519 (Path equivalence) y parche fuera de ciclo",
+      "url_original": "https://www.hackplayers.com/2026/12/la-semana-negra-de-iis-cve-2026-105519.html",
+      "fuente": "Hackplayers",
+      "fecha_publicacion": "2026-12-10T22:34:54.432Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-105519",
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ],
+      "fecha_ingesta": "2026-12-23T11:14:37.186Z"
+    },
+    {
+      "id": "n_84f11d4a2f91842a",
+      "titulo_es": "Microsoft lanza actualizaciones para más de 1.300 fallos y advierte sobre un zero-day en Exchange",
+      "resumen_es": "Microsoft ha publicado su segundo parche mensual más grande de la historia, corrigiendo más de 1.300 vulnerabilidades en Windows y software relacionado. La compañía alertó además de la explotación activa de una vulnerabilidad zero-day en Outlook Web Access. Este fallo permite a los atacantes leer o enviar correos desde buzones de Exchange vulnerables.",
+      "titulo_original": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "url_original": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "fuente": "Krebs on Security",
+      "fecha_publicacion": "2026-12-09T00:42:14.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:37.186Z"
+    },
+    {
+      "id": "n_92df80c0e93b0984",
+      "titulo_es": "Avances en la ejecución local de inteligencia artificial en hardware de bajo coste",
+      "resumen_es": "Nuevas técnicas de cuantización y optimización de motores de inferencia permiten ejecutar modelos de lenguaje generativo en dispositivos modestos como placas ARM, mini-PCs o Raspberry Pi. Esta evolución traslada parte de la capacidad de procesamiento de los grandes centros de datos a equipos locales de bajo consumo. Los usuarios pueden realizar tareas de transcripción y procesamiento de texto sin depender de servicios en la nube.",
+      "titulo_original": "IA en hardware de bajo coste: ejecutando modelos de inteligencia artificial donde nadie esperaba",
+      "url_original": "https://www.hackplayers.com/2026/12/ia-en-hardware-de-bajo-coste-ejecutando.html",
+      "fuente": "Hackplayers",
+      "fecha_publicacion": "2026-12-08T22:28:47.322Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:37.186Z"
+    },
+    {
+      "id": "n_0289ac04b719925d",
+      "titulo_es": "Parlamentarios investigan la seguridad de datos en empresas de verificación de identidad",
+      "resumen_es": "Legisladores estadounidenses han iniciado una investigación sobre las prácticas de privacidad de los principales proveedores de verificación de identidad tras una brecha masiva en IDScan.net. Dicho incidente expuso escaneos digitales de más de 153 millones de licencias de conducir de ciudadanos en Estados Unidos y Canadá. Un estudio paralelo señala la falta de transparencia de muchos proveedores sobre sus políticas de retención de imágenes.",
+      "titulo_original": "Lawmakers Probe Data Security at ID Verification Firms",
+      "url_original": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "fuente": "Krebs on Security",
+      "fecha_publicacion": "2026-12-02T15:17:48.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T11:14:37.186Z"
     }
   ]
 }
