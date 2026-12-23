@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-23T18:45:01.340Z",
+  "lastUpdated": "2026-12-23T23:40:09.162Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,108 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_31a63791d215f879",
+      "titulo_es": "MoneyGram acuerda una multa de 5 millones de dólares tras su ciberataque de 2024",
+      "resumen_es": "El Departamento de Servicios Financieros del estado de Nueva York señaló que la empresa de pagos digitales incumplió varias normativas de ciberseguridad antes de sufrir el incidente. MoneyGram expresó su satisfacción por haber resuelto la demanda legal derivada del suceso. La sanción pone fin a las investigaciones regulatorias sobre las deficiencias de seguridad previas.",
+      "titulo_original": "MoneyGram agrees to $5 million settlement after 2024 cyberattack",
+      "url_original": "https://therecord.media/moneygram-new-york-state-5-million-settlement",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-23T21:25:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T23:40:09.162Z"
+    },
+    {
+      "id": "n_d0179b6e5a6e996b",
+      "titulo_es": "Casio confirma que una brecha en Yotpo expuso los datos de 1,35 millones de clientes",
+      "resumen_es": "La compañía Casio confirmó que una brecha de seguridad en su proveedor externo Yotpo dejó al descubierto información perteneciente a sus clientes. El incidente afectó a más de un millón de registros en total. La empresa ha comenzado a evaluar el alcance de la exposición para notificar a los afectados.",
+      "titulo_original": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "url_original": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-23T20:56:29.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T23:40:09.162Z"
+    },
+    {
+      "id": "n_12e61f0f30cebb0b",
+      "titulo_es": "Agencias australianas suspenden servicios en línea durante las fiestas para prevenir ataques",
+      "resumen_es": "Varias agencias federales de Australia han decidido desconectar temporalmente algunos de sus servicios en línea aprovechando las festividades de Navidad y Año Nuevo. Esta medida preventiva busca frustrar posibles intrusiones informáticas mientras el personal operativo se encuentra reducido. Las autoridades pretenden minimizar el riesgo de incidentes graves durante el periodo vacacional.",
+      "titulo_original": "Australian agencies pause online services over holidays to thwart hackers",
+      "url_original": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-23T20:19:22.000Z",
+      "pais": {
+        "codigo": "AU",
+        "nombre": "Australia"
+      },
+      "relevancia": "Media",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T23:40:09.162Z"
+    },
+    {
+      "id": "n_e801e68a4b8e19ba",
+      "titulo_es": "Carnegie Mellon y Duke se enfrentan a ciberataques asistidos por inteligencia artificial",
+      "resumen_es": "Las universidades Carnegie Mellon y Duke han sido blanco de campañas de ataques cibernéticos impulsados por IA. Estos incidentes obligaron a ambas instituciones a reformar profundamente sus posturas de seguridad por defecto. Los expertos advierten que esto anticipa cambios normativos y defensivos más amplios en el sector de la educación superior.",
+      "titulo_original": "Carnegie Mellon, Duke Face AI-Assisted Cyberattacks",
+      "url_original": "https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-23T20:00:16.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T23:40:09.162Z"
+    },
+    {
+      "id": "n_2acac6b73ab1058d",
+      "titulo_es": "La ciudad de Omaha confirma un ataque de ransomware en medio de emergencias estatales",
+      "resumen_es": "El gobierno de Omaha, en Nebraska, confirmó que está siendo extorsionado por ciberdelincuentes que robaron datos de sus casi 500.000 residentes. Este incidente se produce en el contexto de una ola de ataques que afectan a varios gobiernos locales en Estados Unidos y provocan declaraciones de emergencia. Las autoridades locales trabajan para contener el impacto del secuestro de datos.",
+      "titulo_original": "City of Omaha confirms ransomware attack as states declare cyber emergencies",
+      "url_original": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-23T20:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ransomware",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T23:40:09.162Z"
+    },
+    {
+      "id": "n_97dd3880847afd9a",
+      "titulo_es": "Anthropic señala que los desarrolladores corrigieron más de 21.000 fallos hallados por su IA",
+      "resumen_es": "Anthropic ha actualizado su herramienta OSS Scanner y ha anunciado que los mantenedores de código abierto han solucionado más de 21.000 vulnerabilidades reportadas. Desde su lanzamiento, el escáner ha enviado decenas de miles de avisos de seguridad a la comunidad. El tiempo medio de respuesta para aplicar los parches se ha situado en pocos días.",
+      "titulo_original": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "url_original": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T19:36:16.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T23:40:09.162Z"
     },
     {
       "id": "n_8981b27ed3c6419f",
@@ -53,6 +155,23 @@
       "categoria": "Fraude",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_59782531be7bd376",
+      "titulo_es": "La campaña SyncPress desata una oleada de ataques contra sitios de WordPress",
+      "resumen_es": "Una nueva campaña maliciosa combina malware de robo de credenciales, ataques ClickFix y skimming de pagos para monetizar la infección de administradores y visitantes de WordPress. Los operadores buscan maximizar el beneficio económico comprometiendo sitios web en masa. Los expertos recomiendan revisar la integridad de los plugins y credenciales de acceso.",
+      "titulo_original": "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
+      "url_original": "https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-23T17:05:31.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T23:40:09.162Z"
     },
     {
       "id": "n_b3c8df720cee7c15",
@@ -344,6 +463,28 @@
       "categoria": "Brecha de datos",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:45:01.340Z"
+    },
+    {
+      "id": "n_74e1340db8528b4e",
+      "titulo_es": "CISA añade cuatro vulnerabilidades explotadas activamente a su catálogo KEV",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de Infraestructura de Estados Unidos ha incorporado cuatro fallos de seguridad a su catálogo de vulnerabilidades conocidas explotadas. Los agujeros de seguridad afectan a productos de Six Apart y Quantum CatDV Server. Las agencias federales están obligadas a parchear estos sistemas dentro de los plazos establecidos para mitigar riesgos.",
+      "titulo_original": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "url_original": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-23T12:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-125615",
+        "CVE-2026-144980",
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ],
+      "fecha_ingesta": "2026-12-23T23:40:09.162Z"
     },
     {
       "id": "n_62f2cc70324c0ab4",
