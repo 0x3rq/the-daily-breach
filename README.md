@@ -1,0 +1,308 @@
+# The Daily Breach
+
+**A Spanish-language, AI-edited cybersecurity newspaper — rebuilt every hour and hosted for free.**
+
+[![Live edition](https://img.shields.io/badge/live-0x3rq.github.io%2Fthe--daily--breach-A3231A?style=flat-square)](https://0x3rq.github.io/the-daily-breach/)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-171512?style=flat-square&logo=nextdotjs)](https://nextjs.org/)
+[![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Updated hourly](https://img.shields.io/badge/updated-every%20hour-2E7D32?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/update-news.yml)
+
+**The Daily Breach** is an automated international cybersecurity newspaper published in Spanish. A scheduled GitHub Action pulls twelve RSS feeds every hour, deduplicates the stories, and asks an LLM (Google Gemini or any OpenAI-compatible endpoint) to write a Spanish headline, a 2–4 sentence summary, and classify each story by country, relevance, category and CVEs. The results are committed as a single JSON file, and a static Next.js site is exported and published to GitHub Pages.
+
+- **Hourly ingestion** via GitHub Actions (and runnable locally).
+- **Spanish summaries** with a translated headline, 2–4 sentence summary, country, relevance, category and detected CVEs.
+- **Editorial front page** with a lead story, secondaries, a grid, real-time filters and light/dark modes.
+- **100 % static and free**: Next.js exported to HTML/CSS/JS (`out/`), no server or database.
+- **World + Spain coverage**: international sources plus dedicated Spanish media.
+
+> **Language:** the newspaper itself is published in Spanish. Repository documentation and metadata are in English.
+
+> **Demo edition:** the repository ships with `data/news.json` containing 26 fictional stories (`demo: true`, `esDemo: true`) from the main sources so the site works without any configuration. The site shows a demo banner, and the first successful real ingestion removes them automatically.
+
+---
+
+## Coverage: World + Spain
+
+- **World:** The Hacker News, BleepingComputer, Krebs on Security, Dark Reading, The Record, SecurityWeek and CISA cover the highest-impact international stories (zero-days, ransomware, massive breaches, cyberespionage, regulation).
+- **Spain:** in addition to INCIBE-CERT advisories, the ingestion reads **20minutos Ciberseguridad**, **RedesZone**, **elDiario.es (Tecnología)** and **Hackplayers**. This is how waves of attacks on Spanish services (DGT, Chollometro, GLS, Forus, Kutxabank, Redsys, Indra, Aena, Red.es, Brico Depôt, etc.) make it into the paper, since they rarely appear in international media.
+- Generalist feeds (RedesZone and elDiario.es) go through a keyword filter (`CYBER_KEYWORDS`) that discards non-security tech stories before spending LLM quota.
+- The LLM assigns the country (`ES` for Spain), and the front page includes a **🇪🇸 España** shortcut button plus the country filter (`?pais=ES`) to see only Spanish coverage.
+
+---
+
+## Quick start
+
+Requirements: **Node.js ≥ 20.12** (22 recommended) and npm.
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+```
+
+The site starts with the demo stories; no keys or network connection are needed to view it.
+
+To run the real ingestion locally:
+
+```bash
+cp .env.example .env
+# Edit .env and add LLM_API_KEY (for example from Google AI Studio)
+npm run ingest:dry   # Simulates ingestion: fetches feeds and deduplicates, no LLM or writes
+npm run ingest       # Real ingestion: summarizes with the LLM and updates data/news.json
+```
+
+---
+
+## Repository layout
+
+```text
+the-daily-breach/
+├─ .github/workflows/
+│  ├─ update-news.yml        Hourly ingestion + commit of data/news.json
+│  └─ deploy.yml             Static build and GitHub Pages deployment
+├─ data/news.json            Persistent news history
+├─ public/favicon.svg
+├─ scripts/
+│  ├─ ingest.ts              Ingestion CLI
+│  └─ lib/
+│     ├─ config.ts           Feeds and environment validation
+│     ├─ rss.ts              RSS/Atom download and parsing
+│     ├─ dedupe.ts           URL and headline-similarity deduplication
+│     ├─ prompts.ts          Instructions and JSON schema for the LLM
+│     ├─ llm.ts              Gemini/OpenAI client, batching, retries and fault tolerance
+│     ├─ schemas.ts          Zod validation of inputs and outputs
+│     └─ store.ts            Atomic read/write and history merge
+├─ src/
+│  ├─ app/
+│  │  ├─ globals.css         Color tokens, typography and visual components
+│  │  ├─ layout.tsx          Metadata, self-hosted fonts and flash-free theme
+│  │  ├─ page.tsx            Loads and validates data/news.json at build time
+│  │  └─ icon.svg
+│  ├─ components/            Masthead, FilterBar, ArticleCard, NewsDesk, Footer, etc.
+│  ├─ lib/                   Filters, URL state, date formatting and flags
+│  └─ types/news.ts          Types shared by the site and the ingestion
+├─ tests/                    Unit tests (node:test + tsx)
+├─ .env.example
+├─ next.config.ts            output: "export" and NEXT_PUBLIC_BASE_PATH
+└─ package.json
+```
+
+---
+
+## Ingestion and AI summaries
+
+### RSS sources
+
+| Source | URL |
+| --- | --- |
+| The Hacker News | `https://feeds.feedburner.com/TheHackersNews` |
+| BleepingComputer | `https://www.bleepingcomputer.com/feed/` |
+| Krebs on Security | `https://krebsonsecurity.com/feed/` |
+| Dark Reading | `https://www.darkreading.com/rss.xml` |
+| The Record | `https://therecord.media/feed` |
+| SecurityWeek | `https://www.securityweek.com/feed/` |
+| CISA (cybersecurity) | `https://www.cisa.gov/cybersecurity-advisories/all.xml` |
+| INCIBE-CERT | `https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed` |
+| 20minutos Ciberseguridad | `https://www.20minutos.es/rss/tecnologia/ciberseguridad/` |
+| RedesZone | `https://www.redeszone.net/feed/` |
+| elDiario.es (Tecnología) | `https://www.eldiario.es/rss/tecnologia/` |
+| Hackplayers | `https://www.hackplayers.com/feeds/posts/default` |
+
+The last four rows are Spanish media (INCIBE-CERT was already the Spanish authority): 20minutos Ciberseguridad is a dedicated security section; RedesZone and elDiario.es are broader sections filtered by `CYBER_KEYWORDS` (headline or excerpt must mention cybersecurity, security, breaches, attacks, scams, etc.); Hackplayers is a specialized technical blog.
+
+### What each run does
+
+1. Downloads the twelve feeds in parallel (a failed feed does not stop the rest). In RedesZone and elDiario.es, non-security entries are discarded first.
+2. Keeps the newest entries of each feed within the age window (`MAX_ITEMS_PER_FEED`, `MAX_AGE_DAYS`). Spanish sections have their own limit: 30 in 20minutos Ciberseguridad and 20 in RedesZone and elDiario.es.
+3. **Deduplicates** against the history and within the current run:
+   - Normalized URL (no protocol, `www.`, tracking parameters or trailing slash).
+   - Headline similarity (Jaccard, default `0.75`, configurable via `TITLE_SIMILARITY_THRESHOLD`) with light stemming and verb equivalences.
+   - Secondary containment rule (coverage ≥ 0.6 with at least 3 shared informative tokens).
+   - Blocked if two headlines mention different CVEs or numeric quantities.
+   - Demo stories (`demo`) never count as duplicates.
+4. Processes candidates in batches with the LLM (`LLM_BATCH_SIZE`), up to `MAX_NEW_PER_RUN` per run; the rest stays queued for the next hour.
+5. Validates the response with Zod and saves **incrementally** per batch (`data/news.json` is written atomically). **One bad item does not break the batch**: the problematic story is discarded and the rest are saved. On provider 429/5xx/timeout the request is retried with exponential backoff and jitter; if the quota runs out, saved progress is kept and ingestion resumes on the next run.
+6. When the first real stories arrive, demo stories are removed and `esDemo` becomes `false`. Old stories are never deleted or overwritten.
+
+### LLM output (strict JSON)
+
+For each story the following fields are generated and validated:
+
+| Field | Description |
+| --- | --- |
+| `titulo_es` | Headline translated and edited into Spanish |
+| `resumen_es` | Objective summary of 2–4 sentences |
+| `pais` | `{ codigo, nombre }`: uppercase ISO 3166-1 alpha-2, or `{ "codigo": "GLOBAL", "nombre": "Global" }` when multiple countries are involved |
+| `relevancia` | `Crítica`, `Alta`, `Media` or `Informativa` |
+| `categoria` | `Vulnerabilidad`, `Ransomware`, `Brecha de datos`, `Ciberespionaje`, `Ciberataque`, `Fraude`, `Regulación` or `Otras` |
+| `cve` | List of CVEs in `CVE-AAAA-NNNN` format (may be empty) |
+
+The following are also preserved: `titulo_original`, `url_original`, `fuente` and `fecha_publicacion` (ISO 8601 UTC), plus `id`, `fecha_ingesta` and file `version: 1`.
+
+### LLM providers
+
+`LLM_PROVIDER` accepts `gemini` or `openai`. With `openai` you can target any compatible endpoint by changing `LLM_BASE_URL` and `LLM_MODEL`:
+
+| Provider | Configuration |
+| --- | --- |
+| Google AI Studio (Gemini) | `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-2.5-flash` (default), free key at <https://aistudio.google.com/apikey> |
+| OpenAI | `LLM_PROVIDER=openai`, `LLM_MODEL=gpt-4o-mini` (default), `LLM_API_KEY=sk-...` |
+| OpenRouter | `LLM_PROVIDER=openai`, `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_MODEL=<model>` |
+| Groq | `LLM_PROVIDER=openai`, `LLM_BASE_URL=https://api.groq.com/openai/v1`, `LLM_MODEL=<model>` |
+| Ollama (local) | `LLM_PROVIDER=openai`, `LLM_BASE_URL=http://localhost:11434/v1`, `LLM_API_KEY=ollama`, `LLM_MODEL=<model>` |
+
+### Environment variables
+
+All of them are documented in `.env.example`. The CLI loads `.env` if present without overwriting variables already defined in the environment (handy in CI).
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `LLM_PROVIDER` | `gemini` | `gemini` or `openai` |
+| `LLM_API_KEY` | — | Required for real ingestion; `ingest:dry` does not need it |
+| `LLM_MODEL` | `gemini-2.5-flash` / `gpt-4o-mini` | Model to use |
+| `LLM_BASE_URL` | per provider | Alternative base endpoint |
+| `LLM_BATCH_SIZE` | `8` | Stories per LLM call (1–25) |
+| `MAX_NEW_PER_RUN` | `40` | Maximum new stories processed per run (1–500) |
+| `MAX_ITEMS_PER_FEED` | `12` | Most recent entries considered per feed (1–100). Spanish sections have their own limit: 30 in 20minutos Ciberseguridad and 20 in RedesZone and elDiario.es |
+| `MAX_AGE_DAYS` | `21` | Maximum accepted age of a feed entry (1–365) |
+| `LLM_TIMEOUT_MS` | `90000` | Timeout per LLM request |
+| `LLM_MAX_RETRIES` | `4` | Retries on 429/5xx/timeout (0–10) |
+| `LLM_RETRY_BASE_DELAY_MS` | `1000` | Base backoff delay |
+| `LLM_MAX_RETRY_DELAY_MS` | `30000` | Maximum delay between retries |
+| `FEED_TIMEOUT_MS` | `15000` | Timeout per feed |
+| `FEED_RETRIES` | `1` | Retries per feed (0–5) |
+| `TITLE_SIMILARITY_THRESHOLD` | `0.75` | Jaccard threshold for headlines (0.3–1) |
+| `NEWS_DATA_FILE` | `data/news.json` | Path to the history file |
+| `DEPLOY_HOOK_URL` | — | Optional build/deploy hook for Netlify, Cloudflare Pages or Vercel |
+| `NEXT_PUBLIC_BASE_PATH` | — | Public subdirectory (only for builds served under a subpath, e.g. GitHub Pages) |
+
+### CLI usage
+
+```bash
+npm run ingest                 # Real ingestion
+npm run ingest:dry             # Fetch and deduplicate without LLM or writes
+npm run ingest -- --dry-run    # Same as ingest:dry
+npx tsx scripts/ingest.ts --help
+```
+
+---
+
+## Front page
+
+- **Classic masthead** with the paper's name, edition date in Spanish and "Actualizado hace X min" (refreshes every 30 s).
+- **Editorial hierarchy**: lead story (most recent `Crítica` or `Alta`; with relevance sorting, the highest-ranked one), up to two secondaries and a grid of 12 stories with "Cargar más" (+12).
+- **Cards** with the Spanish headline, summary, local date/time, country with flag, source, category, relevance badge and CVE chips. The original English headline unfolds under "Titular original", and external links open in a new tab (`rel="noopener noreferrer"`).
+- **Spanish coverage in one click**: the **🇪🇸 España** button in the filter bar toggles `?pais=ES` (and off again when clicked); it is also available in the country dropdown.
+- **Light and dark mode** (paper `#FAF9F6` by default, dark follows the system), with a theme button and persistence in `localStorage` (`daily-breach-theme`). The theme is applied before first paint to avoid flicker.
+- **Text-first design, no images**: feeds do not provide images reliably; visual hierarchy comes from serif/sans typography, rules, whitespace and a semantic color bar per relevance level.
+- **No blocking JavaScript**: the exported HTML already contains the full front page; hydration only adds filters, theme and the clock.
+
+### Persistent URL filters
+
+All filters are stored in the query string (share a link and the same view is reproduced). Invalid values are ignored without breaking the page.
+
+| Parameter | Values | Example |
+| --- | --- | --- |
+| `periodo` | `hoy`, `ayer`, `7d`, `fecha` (default `todo`) | `?periodo=7d` |
+| `fecha` | `YYYY-MM-DD` (only with `periodo=fecha`; visitor's local timezone) | `?periodo=fecha&fecha=2026-12-22` |
+| `relevancia` | Comma-separated list: `critica`, `alta`, `media`, `informativa` | `?relevancia=critica,alta` |
+| `pais` | ISO alpha-2 code or `GLOBAL` | `?pais=ES` |
+| `categoria` | Exact category name (accents and case accepted) | `?categoria=Brecha%20de%20datos` |
+| `fuente` | Exact source name | `?fuente=The%20Record` |
+| `q` | Free text (up to 120 characters), accent-insensitive search across headlines, summary, source, country, category and CVE | `?q=ransomware` |
+| `orden` | `relevancia` (default `recentes`) | `?orden=relevancia` |
+
+---
+
+## Local testing
+
+```bash
+npm test             # 72 unit tests (node:test + tsx)
+npm run typecheck    # TypeScript in strict mode
+npm run build        # Static export into out/
+npm run check        # typecheck + test + build
+```
+
+Tests cover source configuration and the topic filter (`tests/config.test.ts`), deduplication (`tests/dedupe.test.ts`), RSS/Atom parsing (`tests/rss.test.ts`), history and demo-edition removal (`tests/store.test.ts`), the LLM client with batching and isolated failures (`tests/llm.test.ts`) and filters/URL state (`tests/filters.test.ts`).
+
+To inspect the exported site as it will be published:
+
+```bash
+npm run build
+python -m http.server 4173 --directory out
+# Open http://127.0.0.1:4173/
+```
+
+Suggested manual checks: combined filters and URL reload, search, "Cargar más", empty state, theme switch (no flicker on reload) and mobile view.
+
+To simulate a deployment under a subdirectory (like a GitHub Pages project site):
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/the-daily-breach npm run build
+```
+
+---
+
+## Free deployment
+
+### GitHub Pages (recommended, included in the repo)
+
+The repository ships with two workflows:
+
+- **`.github/workflows/update-news.yml`** ("Actualizar noticias") — runs every hour (`cron: '0 * * * *'`, UTC) and on demand via `workflow_dispatch`. It installs dependencies, runs the ingestion and commits `data/news.json` **only if there are new stories**. If ingestion fails after saving a batch, the commit step still runs (`if: always()`) so progress is not lost; the push retries with rebase if the remote moved. After publishing, it calls `DEPLOY_HOOK_URL` if defined.
+- **`.github/workflows/deploy.yml`** ("Desplegar en GitHub Pages") — builds `out/` and publishes it to GitHub Pages when:
+  - there is a `push` to `main` (code or data changes);
+  - "Actualizar noticias" finishes with new stories (`workflow_run`, because pushes made with `GITHUB_TOKEN` do not trigger other `on: push` workflows);
+  - it is started manually (`workflow_dispatch`).
+
+Steps for this repository (`0x3rq/the-daily-breach`):
+
+1. Create a **public** repository named `the-daily-breach` on GitHub and push the project to `main`.
+2. Go to **Settings → Pages → Build and deployment** and select **Source: GitHub Actions**.
+3. Go to **Settings → Secrets and variables → Actions** and add:
+   - **Secret** `LLM_API_KEY` (required for real ingestion).
+   - Optional **variables**: `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_BATCH_SIZE`, `MAX_NEW_PER_RUN`.
+   - Optional **secret** `DEPLOY_HOOK_URL` (only if you also deploy to another platform).
+4. Go to **Settings → Actions → General → Workflow permissions** and make sure the token can write (the workflow already declares `permissions: contents: write`; if your organization restricts it, enable "Read and write permissions").
+5. Run **Actions → Actualizar noticias → Run workflow** once so you do not have to wait for the next hour. When the first real story is published, the demo edition is removed and, when the workflow finishes, **Desplegar en GitHub Pages** rebuilds and publishes the site.
+6. The newspaper will be live at **<https://0x3rq.github.io/the-daily-breach/>**. `deploy.yml` gets the `base_path` from `actions/configure-pages` and passes it as `NEXT_PUBLIC_BASE_PATH`, so links, favicon and assets work under the subdirectory.
+
+> The first deployment on an account that has never used Pages may require approving/confirming publication in the repository settings.
+
+### Other free platforms
+
+The output is a static folder (`out/`), so it works on any static host. Common settings: build command `npm run build`, output directory `out`, Node 22.
+
+| Platform | Configuration |
+| --- | --- |
+| **Cloudflare Pages** | Connect the repo; build `npm run build`; output `out`; variable `NODE_VERSION=22`. Optional: set its deploy hook as `DEPLOY_HOOK_URL`. |
+| **Netlify** | Build `npm run build`; publish `out`; variable `NODE_VERSION=22`. Create a build hook and store it as `DEPLOY_HOOK_URL` if you want ingestion to trigger a deploy. |
+| **Vercel** | Import the repo; it detects Next.js and the static export; build `npm run build`. Optional: deploy hook in `DEPLOY_HOOK_URL`. |
+| **Any static host** | Run `npm run build` and upload the contents of `out/`. If served from a subdirectory, build with `NEXT_PUBLIC_BASE_PATH=/subpath`. |
+
+Pushes from the GitHub Actions bot do reach Git integrations on these platforms (they usually rebuild on their own); `DEPLOY_HOOK_URL` is the fallback if your setup does not rebuild on those commits or if you deploy separately.
+
+---
+
+## Maintenance and troubleshooting
+
+- **No `LLM_API_KEY`:** `npm run ingest` exits with an explanatory configuration error. Use `npm run ingest:dry` to test the feeds without AI.
+- **LLM quota or rate limit (429):** ingestion retries with backoff; if exhausted, it keeps what was already saved and exits with code 1 so you see it in Actions. Lower `MAX_NEW_PER_RUN` or `LLM_BATCH_SIZE`, or use a model with more quota (e.g. `gemini-2.5-flash-lite`).
+- **One feed fails:** the others are processed normally; the per-source summary marks it with `✗` in the log. If all feeds fail, the history is not modified.
+- **The cron is delayed:** GitHub Actions may delay scheduled runs at peak times. `concurrency` prevents two ingestions from overlapping and overwriting `data/news.json`.
+- **Cron disabled for inactivity:** GitHub disables `schedule` workflows in repositories without activity for 60 days; re-enable it with a manual run (`workflow_dispatch`).
+- **Deployment does not appear after ingestion:** check that `deploy.yml` exists on `main`, that Pages uses "GitHub Actions" as its source and that the latest commit on `main` is the ingestion commit. You can also run `deploy.yml` manually.
+- **Initial backlog:** if the history was empty or has not run for days, ingestion processes at most `MAX_NEW_PER_RUN` stories per hour (40 by default) and leaves the rest queued. Spanish sections review up to 30 entries per run, so their attack wave is not lost while the queue drains; you can raise `MAX_NEW_PER_RUN` (e.g. to 120) for the first manual run to catch up faster.
+- **Keep the demo edition:** back up `data/news.json` before the first real ingestion; when the first real story arrives, the 26 fictional stories are removed from the file.
+- **Cost and secrets:** `.env` is in `.gitignore`. On GitHub, `LLM_API_KEY` and `DEPLOY_HOOK_URL` are stored as Secrets, never in code. Ingestion only consumes the quota of the chosen provider; static hosting and GitHub Actions (on public repos, within the free minutes) have no cost.
+
+---
+
+## Notes
+
+- Headlines, summaries and links belong to their respective sources; this site always links back to the original article.
+- Demo stories are fictional and only exist so the front page is browsable before configuring ingestion.
+- The project uses Next.js 16 (App Router, `output: "export"`), React 19, TypeScript, Tailwind CSS 4 and self-hosted variable fonts (Newsreader, Inter and JetBrains Mono).
+
+---
+
+Built by [0x3rq](https://github.com/0x3rq).

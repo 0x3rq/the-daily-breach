@@ -1,0 +1,99 @@
+name: Actualizar noticias
+
+# Ingesta horaria de los feeds RSS y actualización de data/news.json.
+# También puede lanzarse a mano desde la pestaña Actions (workflow_dispatch).
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Evita que dos ingestas se solapen y pisen el histórico.
+concurrency:
+  group: actualizar-noticias
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    name: Ingesta RSS + resumen con IA
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar ingesta
+        id: ingest
+        env:
+          # Secret obligatorio del repositorio: Settings > Secrets and variables > Actions.
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          # Variables opcionales del repositorio (si faltan se usan los valores por defecto).
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE }}
+          MAX_NEW_PER_RUN: ${{ vars.MAX_NEW_PER_RUN }}
+          NEWS_DATA_FILE: data/news.json
+        run: npm run ingest
+
+      - name: Guardar cambios en data/news.json
+        id: commit
+        # Se ejecuta aunque la ingesta falle después de guardar algún lote,
+        # para no perder las noticias ya procesadas.
+        if: always() && steps.ingest.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- data/news.json
+          if git diff --cached --quiet -- data/news.json; then
+            echo "Sin noticias nuevas: data/news.json no cambia."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          TOTAL="$(node -e "const d = require('./data/news.json'); console.log(d.articles.length)")"
+          STAMP="$(date -u +'%Y-%m-%d %H:%M UTC')"
+          git commit -m "chore(data): actualizar noticias (${TOTAL} en portada, ${STAMP})"
+
+          # Si el remoto avanzó durante la ingesta, rebasa y reintenta el push.
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "Commit publicado en origin/${GITHUB_REF_NAME}."
+              exit 0
+            fi
+            echo "El push falló (intento ${attempt}); integrando cambios remotos antes de reintentar…"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+          done
+
+          echo "::error::No se pudo publicar el commit de noticias en origin/${GITHUB_REF_NAME}."
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: Disparar hook de despliegue (opcional)
+        if: always() && steps.commit.outputs.changed == 'true'
+        env:
+          # Secret opcional para Netlify, Cloudflare Pages, Vercel u otro build hook.
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        shell: bash
+        run: |
+          if [ -z "${DEPLOY_HOOK_URL:-}" ]; then
+            echo "DEPLOY_HOOK_URL no está configurado; se omite (GitHub Pages se despliega con deploy.yml)."
+            exit 0
+          fi
+          curl -fsS -X POST "$DEPLOY_HOOK_URL" -o /dev/null -w "Hook de despliegue: HTTP %{http_code}\n" \
+            || echo "::warning::El hook de despliegue falló; el commit de noticias ya está publicado."

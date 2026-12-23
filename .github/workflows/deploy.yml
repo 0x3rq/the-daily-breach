@@ -1,0 +1,108 @@
+name: Desplegar en GitHub Pages
+
+# Construye el sitio estático (out/) y lo publica en GitHub Pages.
+# - push a main: publica cambios de código o de datos.
+# - workflow_run: publica cuando "Actualizar noticias" acaba de subir noticias nuevas.
+#   (Los push hechos con GITHUB_TOKEN no disparan workflows "on: push").
+# - workflow_dispatch: despliegue manual desde la pestaña Actions.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Actualizar noticias"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compilar sitio estático
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.check.outputs.should_build }}
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Comprobar si hay noticias nuevas que desplegar
+        id: check
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" != "workflow_run" ]; then
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+            echo "Despliegue solicitado por ${EVENT_NAME}."
+            exit 0
+          fi
+
+          SUBJECT="$(git log -1 --format=%s)"
+          COMMIT_TS="$(git log -1 --format=%ct)"
+          NOW="$(date +%s)"
+          AGE=$((NOW - COMMIT_TS))
+
+          # Solo se reconstruye si el último commit de main es la actualización
+          # de noticias recién creada por la ingesta (menos de 15 minutos).
+          if [[ "$SUBJECT" == "chore(data): actualizar noticias"* ]] && [ "$AGE" -lt 900 ]; then
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+            echo "La ingesta acaba de publicar noticias nuevas (commit hace ${AGE}s)."
+          else
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+            echo "La ingesta no publicó noticias nuevas; no hace falta reconstruir."
+          fi
+
+      - name: Configurar Node.js
+        if: steps.check.outputs.should_build == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configurar GitHub Pages
+        if: steps.check.outputs.should_build == 'true'
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Instalar dependencias
+        if: steps.check.outputs.should_build == 'true'
+        run: npm ci
+
+      - name: Compilar sitio estático
+        if: steps.check.outputs.should_build == 'true'
+        env:
+          # En un proyecto de GitHub Pages es "/nombre-del-repositorio"; en un
+          # sitio de usuario/organización o con dominio propio suele ser "".
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npm run build
+
+      - name: Subir artefacto de Pages
+        if: steps.check.outputs.should_build == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: build
+    if: needs.build.result == 'success' && needs.build.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar artefacto
+        id: deployment
+        uses: actions/deploy-pages@v4
