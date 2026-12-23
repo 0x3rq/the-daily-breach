@@ -1,8 +1,401 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-23T11:14:37.186Z",
+  "lastUpdated": "2026-12-23T18:45:01.340Z",
   "esDemo": false,
   "articles": [
+    {
+      "id": "n_315574c7dfa427bf",
+      "titulo_es": "Evento Virtual: Conozca su superficie de ataque y adelántese a las amenazas cibernéticas",
+      "resumen_es": "Anuncio de un evento virtual centrado en el análisis de la superficie de ataque y la gestión proactiva de amenazas cibernéticas. La sesión está orientada a profesionales de la seguridad interesados en mejorar la postura defensiva de sus organizaciones. No se reportan incidentes ni vulnerabilidades específicas en este aviso.",
+      "titulo_original": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+      "url_original": "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2027-02-09T16:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_8981b27ed3c6419f",
+      "titulo_es": "El W3C restablece todas las contraseñas tras sufrir una brecha en sus sistemas",
+      "resumen_es": "El World Wide Web Consortium confirmó una brecha de seguridad que expuso credenciales de cuentas, bases de datos internas, correos y código fuente. Como medida de respuesta, la organización ha procedido al restablecimiento masivo de las contraseñas de todos los usuarios. El incidente afecta a los sistemas centrales y recursos documentales de la entidad.",
+      "titulo_original": "W3C resets all account passwords after hackers breach its systems",
+      "url_original": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-23T18:33:14.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_6eb5faf6dfc2a925",
+      "titulo_es": "Sitios de DigiCert y Barnes & Noble comprometidos para robar tarjetas de crédito",
+      "resumen_es": "Ciberdelincuentes comprometieron scripts de terceros utilizados por empresas como DigiCert y Barnes & Noble para inyectar código malicioso. El script recopilaba de forma ilegítima los datos de pago introducidos por los usuarios en las páginas de pago. Este ataque afecta a los clientes que realizaron transacciones en las plataformas afectadas durante el periodo del incidente.",
+      "titulo_original": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+      "url_original": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-23T17:40:49.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_b3c8df720cee7c15",
+      "titulo_es": "Nuevo malware WA Sync roba sesiones de WhatsApp Web, cookies y contraseñas",
+      "resumen_es": "Investigadores de ciberseguridad han detectado una campaña de robo de cuentas de WhatsApp dirigida a pequeñas y medianas empresas en el Sudeste Asiático. El software malicioso secuestra cuentas corporativas para enviar facturas falsas a los clientes y sustraer credenciales de correo, servicios en nube y cuentas bancarias. La amenaza se propaga a través de agentes comprometidos en los equipos de las víctimas.",
+      "titulo_original": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+      "url_original": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T16:50:51.000Z",
+      "pais": {
+        "codigo": "SG",
+        "nombre": "Singapur"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_48310d2a9a64b753",
+      "titulo_es": "Fidelity se convierte en otra plataforma de inversión británica en reportar una brecha de datos",
+      "resumen_es": "La filial británica de Fidelity International se ha sumado a otras plataformas de inversión del Reino Unido afectadas por incidentes de seguridad. El suceso ocurre en un contexto de múltiples brechas reportadas contra servicios financieros en vísperas de las festividades navideñas. Las autoridades y las empresas investigan el alcance de la exposición de datos de los clientes.",
+      "titulo_original": "Fidelity becomes latest UK investment platform to report data breach",
+      "url_original": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-23T16:30:00.000Z",
+      "pais": {
+        "codigo": "GB",
+        "nombre": "Reino Unido"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_a4d4fba3af4d839c",
+      "titulo_es": "Una falla crítica en MongoDB Ops Manager permite a atacantes sin autenticar restablecer contraseñas de administrador",
+      "resumen_es": "Se ha descubierto una vulnerabilidad crítica en MongoDB Ops Manager que posibilita a atacantes no autenticados modificar la contraseña de cuentas privilegiadas, incluido el propietario global. La incidencia afecta a aquellas instalaciones que mantienen activada por defecto la opción de autorregistro de nuevos usuarios. El fabricante ha divulgado detalles del fallo y emitió las directrices de mitigación.",
+      "titulo_original": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+      "url_original": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T16:09:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-155101"
+      ],
+      "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_4664bbacdfcd35bb",
+      "titulo_es": "Grafana corrige una vulnerabilidad crítica de expresiones SQL que permitía la ejecución de código",
+      "resumen_es": "Grafana Labs ha parcheado una vulnerabilidad crítica en su software de monitorización y paneles que podía provocar la caída del servidor y la ejecución arbitraria de código. El fallo podía ser explotado por usuarios con rol de visor o incluso visitantes sin cuenta en determinados escenarios. Se recomienda actualizar de inmediato las instancias afectadas para evitar la toma de control del proceso.",
+      "titulo_original": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
+      "url_original": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T15:43:25.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_793a4f6dfdb458c1",
+      "titulo_es": "Un atacante utiliza IA para secuestrar cinco sitios de descargas de juegos y distribuir malware en Windows",
+      "resumen_es": "Un operador en ruso empleó herramientas de pruebas de penetración basadas en inteligencia artificial para comprometer cinco sitios web de descarga de software y videojuegos. Los archivos legítimos fueron reemplazados por instaladores troyanizados que otorgan acceso remoto a los equipos de los usuarios infectados. Entre los portales afectados se encuentran plataformas populares como Vimm's Lair y MyRealGames.",
+      "titulo_original": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware",
+      "url_original": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T15:29:06.000Z",
+      "pais": {
+        "codigo": "RU",
+        "nombre": "Rusia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_f2a2a378d4c3ab52",
+      "titulo_es": "Presunto cabecilla de redes de estafa extraditado a EE. UU. desde Japón",
+      "resumen_es": "Un ciudadano chino acusado de liderar redes de estafa en el sudeste asiático compareció ante un tribunal federal de Estados Unidos tras ser extraditado. Es la primera vez que un presunto cabecilla de esta industria criminal es trasladado a territorio estadounidense para enfrentar cargos. El caso marca un hito en la persecución internacional de los centros de fraude masivo.",
+      "titulo_original": "Suspected scam compound boss extradited to US from Japan",
+      "url_original": "https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-23T15:20:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:45.552Z"
+    },
+    {
+      "id": "n_a5ba4ccc1a89e5de",
+      "titulo_es": "Consejos para optimizar la red Wi-Fi y protegerla ante la llegada de invitados",
+      "resumen_es": "Ante la posible saturación de las redes inalámbricas durante las reuniones navideñas, expertos recomiendan realizar ajustes preventivos en los routers. Configurar una red de invitados separada evita que los dispositivos ajenos comprometan la seguridad de la red principal. Esta medida ayuda a mitigar riesgos ante posibles infecciones en equipos de terceros.",
+      "titulo_original": "Consejos esenciales para que tu Wi-Fi no falle cuando invites a amigos o familiares estas navidades",
+      "url_original": "https://www.redeszone.net/noticias/wifi/wifi-navidad-visitas-consejos/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-23T15:03:35.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:45.552Z"
+    },
+    {
+      "id": "n_695200f424d84853",
+      "titulo_es": "Informe advierte sobre vulnerabilidades en dispositivos de red y ataques asistidos por IA",
+      "resumen_es": "Un reciente informe de seguridad alerta sobre ataques dirigidos a equipos de red de fabricantes como Fortinet, F5, Cisco y Palo Alto Networks. Los ciberdelincuentes están empleando agentes de inteligencia artificial para automatizar la explotación de vulnerabilidades en infraestructura crítica. La situación incrementa la presión sobre los equipos de defensa ante campañas más sofisticadas.",
+      "titulo_original": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+      "url_original": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-23T15:00:10.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:45.552Z"
+    },
+    {
+      "id": "n_07f5519c41b49174",
+      "titulo_es": "Hackers prueban cuentas bancarias tras ciberataque a proveedor de software francés",
+      "resumen_es": "La empresa de software de contabilidad y nóminas Cegid investiga un incidente de seguridad que afecta a dos de sus servicios principales. Tras el ciberataque, se han detectado intentos de verificar cuentas bancarias vinculadas a los usuarios. La compañía cuenta con una amplia base de clientes a nivel internacional.",
+      "titulo_original": "Hackers test bank accounts after cyberattack on French accounting software firm",
+      "url_original": "https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-23T14:33:00.000Z",
+      "pais": {
+        "codigo": "FR",
+        "nombre": "Francia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:45.552Z"
+    },
+    {
+      "id": "n_f80b3462c3c4b885",
+      "titulo_es": "La plataforma itch.io sufre una brecha de datos que afecta a usuarios antiguos",
+      "resumen_es": "El mercado de videojuegos independientes itch.io ha divulgado una filtración de datos tras un acceso no autorizado a un servidor antiguo. El incidente expuso información de cuentas registradas antes de abril de 2015, así como código fuente del sitio web. La organización ha comenzado a notificar a los usuarios afectados por el suceso.",
+      "titulo_original": "Game marketplace itch.io discloses data breach affecting early users",
+      "url_original": "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-23T13:54:39.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:45.552Z"
+    },
+    {
+      "id": "n_2f95420b698afdb1",
+      "titulo_es": "Campaña asistida por IA apunta a empresas aeroespaciales y de defensa en EE. UU. y Europa",
+      "resumen_es": "Más de 130 organizaciones, incluidos fabricantes de componentes, contratistas de defensa e instituciones políticas, han sido blanco de una campaña maliciosa. Los atacantes utilizaron herramientas automatizadas para maximizar el alcance de sus operaciones de intrusión. Las autoridades y firmas de seguridad investigan el trasfondo estratégico de esta ofensiva.",
+      "titulo_original": "AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe",
+      "url_original": "https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-23T13:49:52.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberespionaje",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:45.552Z"
+    },
+    {
+      "id": "n_c15c7b0015660e5a",
+      "titulo_es": "Una vulnerabilidad en DNSSEC permitía manipular respuestas en solucionadores DNS principales",
+      "resumen_es": "Se identificó un fallo en la validación DNSSEC que afectaba a solucionadores muy extendidos como BIND, Knot Resolver y PowerDNS Recursor. La vulnerabilidad permitía a atacantes falsificar direcciones para nombres inexistentes y hacer que aparecieran como autenticadas. Esto se lograba mediante dominios propios firmados sin necesidad de interceptar tráfico.",
+      "titulo_original": "DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers",
+      "url_original": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T12:56:04.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:45.552Z"
+    },
+    {
+      "id": "n_a3520ca48f7618a9",
+      "titulo_es": "O2 responde ante un fallo crítico de seguridad en uno de sus modelos de router",
+      "resumen_es": "La compañía O2 ha emitido respuestas tras detectarse una vulnerabilidad que podría otorgar a un atacante el control total del dispositivo afectado. Los usuarios han recibido indicaciones para identificar si poseen el modelo expuesto y conocer las medidas de mitigación disponibles. La falla representa un riesgo directo para la privacidad y seguridad de la red doméstica.",
+      "titulo_original": "O2 responde ante el fallo de seguridad de uno de sus routers: cómo saber si tienes el modelo afectado y qué riesgo corres",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/o2-responde-ante-fallo-seguridad-uno-sus-routers-como-saber-si-tienes-modelo-afectado-que-riesgo-corres_7077066_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-23T12:53:14.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:44:45.552Z"
+    },
+    {
+      "id": "n_2ad8e1a49842a372",
+      "titulo_es": "Riesgos de seguridad en servidores NAS y cómo protegerlos frente a ataques",
+      "resumen_es": "Los servidores NAS se han convertido en un objetivo frecuente para ataques de ransomware y borrado de datos. Organizaciones internacionales alertan sobre el incremento de estas amenazas impulsadas por inteligencia artificial. Es fundamental aplicar medidas de endurecimiento y control de accesos para proteger la información almacenada.",
+      "titulo_original": "Qué tipo de ataques podrían afectar a tu NAS y cómo evitarlos",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/ataques-nas-como-evitarlos/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-23T12:52:56.000Z",
+      "pais": {
+        "codigo": "SG",
+        "nombre": "Singapur"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ransomware",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:45:01.340Z"
+    },
+    {
+      "id": "n_d9ab8708747e0c9b",
+      "titulo_es": "Reflexiones sobre el impacto de la inteligencia artificial en la creación de contenido",
+      "resumen_es": "Un análisis personal sobre la dependencia actual de los modelos de lenguaje en la redacción técnica. El artículo reflexiona acerca de la pérdida paulatina de la escritura humana original y el esfuerzo que implica mantener métodos tradicionales. Plantea un debate sobre el futuro de la autoría y la autenticidad en internet.",
+      "titulo_original": "Bienvenidos a la era de la Torpeza Natural",
+      "url_original": "https://www.hackplayers.com/2026/12/bienvenidos-a-la-era-de-la-torpeza-natural.html",
+      "fuente": "Hackplayers",
+      "fecha_publicacion": "2026-12-23T12:35:38.469Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:45:01.340Z"
+    },
+    {
+      "id": "n_48b1fa654dd59d51",
+      "titulo_es": "El proyecto del núcleo de Linux publica centenares de CVEs en un solo día",
+      "resumen_es": "El desarrollo de Linux ha anunciado de forma masiva 548 CVEs en una sola jornada, destacando un fallo con catorce años de antigüedad en el controlador de red TUN. Esta vulnerabilidad permite a usuarios locales sin privilegios leer memoria del núcleo bajo determinadas configuraciones. Los desarrolladores ya han incorporado los parches correctivos en las versiones estables.",
+      "titulo_original": "548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability",
+      "url_original": "https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T12:16:48.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:45:01.340Z"
+    },
+    {
+      "id": "n_d8c3119d64c6f2b4",
+      "titulo_es": "Redis confirma accesos no autorizados mediante credenciales robadas",
+      "resumen_es": "La compañía Redis ha confirmado que las credenciales expuestas durante la brecha de sus sistemas de desarrollo la semana pasada fueron utilizadas para intrusiones no autorizadas. La empresa ha restringido los accesos afectados y mantiene la vigilancia ante nuevos intentos de uso indebido. Por el momento, no se han identificado clientes adicionales perjudicados por el incidente.",
+      "titulo_original": "Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach",
+      "url_original": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T12:09:21.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:45:01.340Z"
+    },
+    {
+      "id": "n_62f2cc70324c0ab4",
+      "titulo_es": "Una brecha en un proveedor externo expone millones de registros de Sompo",
+      "resumen_es": "Un ciberataque dirigido contra el sistema de encuestas i-entry, operado por la empresa Scala Communications, ha puesto en riesgo casi veintiocho millones de registros de Sompo. El incidente subraya los riesgos de seguridad derivados de proveedores terceros en la cadena de suministro corporativa. Las investigaciones continúan para determinar el alcance total de la exposición.",
+      "titulo_original": "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk",
+      "url_original": "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-23T11:49:58.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:45:01.340Z"
+    },
+    {
+      "id": "n_0d3d09ed0caa8ff1",
+      "titulo_es": "La importancia de la verificación bidireccional en los servicios de asistencia técnica",
+      "resumen_es": "Las campañas de ingeniería social continúan empleando mensajes fraudulentos simulando ser mesas de ayuda técnica para comprometer la seguridad de los empleados. Los atacantes utilizan la urgencia y canales corporativos para inducir a sesiones remotas maliciosas. Se recuerda la necesidad de verificar la identidad del soporte antes de conceder accesos.",
+      "titulo_original": "Why Helpdesk Verification Has to Work Both Ways",
+      "url_original": "https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T11:43:04.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:45:01.340Z"
+    },
+    {
+      "id": "n_54049e9b12cae2ee",
+      "titulo_es": "Sitios web de noticias comprometidos para desplegar las cadenas de exploits DarkSword",
+      "resumen_es": "Varios portales de noticias internacionales han sido utilizados para propagar cadenas de exploits como Coruna y DarkSword dirigidas a dispositivos móviles. El ataque busca comprometer la seguridad de usuarios para sustraer contraseñas, mensajes y carteras de criptomonedas. Los incidentes evidencian el peligro de ataques a la cadena de suministro en medios digitales.",
+      "titulo_original": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets",
+      "url_original": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-23T11:41:17.000Z",
+      "pais": {
+        "codigo": "AE",
+        "nombre": "Emiratos Árabes Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:45:01.340Z"
+    },
     {
       "id": "n_23bee37b1bf1aaf9",
       "titulo_es": "Consecuencias y pasos necesarios al restaurar un router a los valores de fábrica",
@@ -312,6 +705,23 @@
       "categoria": "Brecha de datos",
       "cve": [],
       "fecha_ingesta": "2026-12-23T03:13:45.479Z"
+    },
+    {
+      "id": "n_8913f9fafaddf202",
+      "titulo_es": "Predicciones y recomendaciones para la seguridad de identidades de cara al próximo año",
+      "resumen_es": "Un análisis prospectivo sobre la evolución de la gestión de identidades y accesos aborda la adopción de inteligencia artificial agéntica. Se destaca la necesidad de una mayor colaboración entre los equipos de operaciones de seguridad y gestión de identidades. Asimismo, se pronostica la consolidación de plataformas tecnológicas en el sector para el próximo periodo.",
+      "titulo_original": "Identity Security 2027: Four Predictions and Recommendations",
+      "url_original": "https://www.darkreading.com/identity-access-management-security/identity-security-2027-four-predictions-and-recommendations",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-22T21:30:16.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-23T18:45:01.340Z"
     },
     {
       "id": "n_761892bf09f56fc2",
