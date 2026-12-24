@@ -57,6 +57,7 @@ export const PERIOD_LABELS = {
   hoy: "Hoy",
   ayer: "Ayer",
   "7d": "Últimos 7 días",
+  "30d": "Últimos 30 días",
   fecha: "Fecha exacta",
 } as const;
 

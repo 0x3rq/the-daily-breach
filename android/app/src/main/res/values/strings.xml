@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">The Daily Breach</string>
+    <string name="widget_label">The Daily Breach · Top 5</string>
+    <string name="widget_description">Las 5 noticias más importantes del día, con enlace a la portada.</string>
+    <string name="widget_header">THE DAILY BREACH</string>
+    <string name="widget_empty">Sin noticias todavía. Conéctate a internet o espera a la próxima actualización de las 07:00.</string>
+
+    <string name="main_kicker">THE DAILY BREACH</string>
+    <string name="main_title">Tu resumen diario de ciberseguridad</string>
+    <string name="main_subtitle">Widget para la pantalla de inicio</string>
+    <string name="main_body">El widget muestra las 5 noticias más importantes del día.\n\n• Desliza hacia abajo sobre la noticia para ver la siguiente.\n• Los cinco puntos de la derecha indican en cuál estás: el punto oscuro es la noticia actual.\n• Toca un titular para abrirla en la portada de The Daily Breach, con su resumen.\n• Se actualiza automáticamente cada día a las 07:00 (hora local).</string>
+    <string name="main_pin">Añadir widget a la pantalla de inicio</string>
+    <string name="main_refresh">Actualizar noticias ahora</string>
+    <string name="main_footer">Si tu launcher no permite añadirlo desde aquí, mantén pulsado un hueco de la pantalla de inicio → Widgets → The Daily Breach.</string>
+</resources>

@@ -48,6 +48,7 @@ Variables de entorno principales (ver .env.example):
   LLM_BATCH_SIZE=8               Noticias por llamada al LLM
   MAX_NEW_PER_RUN=40             Máximo de noticias nuevas procesadas por ejecución
   MAX_AGE_DAYS=21                Antigüedad máxima de las noticias del feed
+  RETENTION_DAYS=30              Días que se conservan las noticias en el histórico
   NEWS_DATA_FILE=data/news.json  Ruta del histórico`);
 }
 
@@ -270,6 +271,17 @@ async function run(): Promise<number> {
   }
 
   if (toProcess.length === 0) {
+    // Sin noticias nuevas, pero puede haber noticias caducadas que retirar.
+    const pruned = mergeArticles(existing ?? emptyStore(), [], new Date(), {
+      retentionDays: config.retentionDays,
+    });
+    if (pruned.changed) {
+      await writeStoreAtomic(config.dataFile, pruned.data);
+      log(
+        `Sin noticias nuevas; se retiraron ${pruned.removedExpired} noticias caducadas (más de ${config.retentionDays} días). Total histórico: ${pruned.data.articles.length}.`,
+      );
+      return 0;
+    }
     log("Sin noticias nuevas. data/news.json no se modifica.");
     return 0;
   }
@@ -283,13 +295,20 @@ async function run(): Promise<number> {
       onItems: async (items) => {
         const ingestedAt = new Date().toISOString();
         const newArticles: NewsArticle[] = items.map(({ input, ai }) => toNewsArticle(input, ai, ingestedAt));
-        const merged = mergeArticles(workingStore, newArticles, new Date());
+        const merged = mergeArticles(workingStore, newArticles, new Date(), {
+          retentionDays: config.retentionDays,
+        });
         if (!merged.changed) return;
         await writeStoreAtomic(config.dataFile, merged.data);
         workingStore = merged.data;
         savedCount += merged.added.length;
         if (merged.removedDemo > 0) {
           log(`Se retiraron ${merged.removedDemo} noticias de muestra al llegar las primeras noticias reales.`);
+        }
+        if (merged.removedExpired > 0) {
+          log(
+            `Se retiraron ${merged.removedExpired} noticias caducadas (más de ${config.retentionDays} días).`,
+          );
         }
         log(
           `Guardadas ${merged.added.length} noticias nuevas en ${path.relative(PROJECT_ROOT, config.dataFile) || config.dataFile} (total histórico: ${merged.data.articles.length}).`,

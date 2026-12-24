@@ -1,0 +1,70 @@
+name: Compilar widget Android
+
+# Construye la app Android (APK de depuración instalable) con el widget de las
+# 5 noticias más importantes del día y lo publica como artifact y en la release
+# "android-widget-latest".
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/build-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-widget
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compilar APK del widget
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Compilar APK de depuración
+        run: gradle -p android assembleDebug --no-daemon --stacktrace
+
+      - name: Renombrar APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk the-daily-breach-widget.apk
+
+      - name: Subir artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-daily-breach-widget
+          path: the-daily-breach-widget.apk
+          if-no-files-found: error
+
+      - name: Publicar en GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-widget-latest
+          name: Widget Android · The Daily Breach
+          body: |
+            App Android con el widget de The Daily Breach: las 5 noticias más importantes del día,
+            deslizables en vertical, con puntos indicadores y actualización diaria a las 07:00.
+
+            Descarga `the-daily-breach-widget.apk` en el móvil, permite la instalación de apps
+            desconocidas para el navegador o el gestor de archivos e instálala. Después abre
+            «The Daily Breach» y pulsa «Añadir widget a la pantalla de inicio».
+          files: the-daily-breach-widget.apk
+          make_latest: true

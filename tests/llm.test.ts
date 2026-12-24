@@ -138,6 +138,7 @@ describe("loadConfig", () => {
     assert.equal(config.model, "gemini-3.5-flash-lite");
     assert.equal(config.batchSize, 8);
     assert.equal(config.maxNewPerRun, 40);
+    assert.equal(config.retentionDays, 30);
     assert.equal(config.dedupeThreshold, 0.75);
     assert.match(config.dataFile.replace(/\\/g, "/"), /C:\/tmp\/x\/data\/news\.json$/);
   });

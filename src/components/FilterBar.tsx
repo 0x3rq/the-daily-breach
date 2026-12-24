@@ -22,7 +22,8 @@ const PERIOD_OPTIONS: ReadonlyArray<{ value: PeriodValue; label: string; title: 
   { value: "todo", label: "Todo", title: "Mostrar todas las fechas" },
   { value: "hoy", label: "Hoy", title: "Noticias publicadas hoy" },
   { value: "ayer", label: "Ayer", title: "Noticias publicadas ayer" },
-  { value: "7d", label: "Últimos 7 días", title: "Noticias de hoy y los seis días anteriores" },
+  { value: "7d", label: "7 días", title: "Noticias de hoy y los seis días anteriores" },
+  { value: "30d", label: "30 días", title: "Noticias de hoy y los 29 días anteriores (último mes)" },
   { value: "fecha", label: "Fecha exacta", title: "Elegir un día concreto" },
 ];
 

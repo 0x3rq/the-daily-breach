@@ -2,9 +2,14 @@ name: Actualizar noticias
 
 # Ingesta horaria de los feeds RSS y actualización de data/news.json.
 # También puede lanzarse a mano desde la pestaña Actions (workflow_dispatch).
+# El cron de GitHub Actions es "best effort": en repos públicos gratuitos puede
+# retrasarse bastante (o saltarse ticks). Se programa cada 15 minutos para que,
+# aunque el planificador espacie las ejecuciones, la portada se acerque lo más
+# posible a una actualización horaria. Si no hay noticias nuevas la ingesta no
+# llama al LLM ni hace commit (y el despliegue no se reconstruye).
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -44,6 +49,7 @@ jobs:
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_BATCH_SIZE: ${{ vars.LLM_BATCH_SIZE }}
           MAX_NEW_PER_RUN: ${{ vars.MAX_NEW_PER_RUN }}
+          RETENTION_DAYS: ${{ vars.RETENTION_DAYS }}
           NEWS_DATA_FILE: data/news.json
         run: npm run ingest
 

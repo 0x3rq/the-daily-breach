@@ -340,3 +340,30 @@
     }
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Enlace profundo desde el widget (?noticia=<id>)                     */
+/* ------------------------------------------------------------------ */
+
+.article-focused {
+  scroll-margin-top: 7rem;
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 0.5rem;
+  animation: article-focus-pulse 1.2s ease-out 2;
+}
+
+@keyframes article-focus-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 22px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-focused {
+    animation: none;
+  }
+}

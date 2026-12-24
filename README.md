@@ -6,6 +6,7 @@
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-171512?style=flat-square&logo=nextdotjs)](https://nextjs.org/)
 [![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Updated hourly](https://img.shields.io/badge/updated-every%20hour-2E7D32?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/update-news.yml)
+[![Android widget](https://img.shields.io/badge/Android-widget%20APK-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/0x3rq/the-daily-breach/releases/tag/android-widget-latest)
 
 **The Daily Breach** is an automated international cybersecurity newspaper published in Spanish. A scheduled GitHub Action pulls twelve RSS feeds every hour, deduplicates the stories, and asks an LLM (Google Gemini or any OpenAI-compatible endpoint) to write a Spanish headline, a 2–4 sentence summary, and classify each story by country, relevance, category and CVEs. The results are committed as a single JSON file, and a static Next.js site is exported and published to GitHub Pages.
 
@@ -57,9 +58,11 @@ npm run ingest       # Real ingestion: summarizes with the LLM and updates data/
 ```text
 the-daily-breach/
 ├─ .github/workflows/
-│  ├─ update-news.yml        Hourly ingestion + commit of data/news.json
-│  └─ deploy.yml             Static build and GitHub Pages deployment
-├─ data/news.json            Persistent news history
+│  ├─ update-news.yml        RSS ingestion + commit of data/news.json
+│  ├─ deploy.yml             Static build and GitHub Pages deployment
+│  └─ build-android.yml      Android widget APK build + release
+├─ android/                  Native Android app with the daily Top 5 widget
+├─ data/news.json            Persistent news history (rolling 30-day window)
 ├─ public/favicon.svg
 ├─ scripts/
 │  ├─ ingest.ts              Ingestion CLI
@@ -121,7 +124,8 @@ The last four rows are Spanish media (INCIBE-CERT was already the Spanish author
    - Demo stories (`demo`) never count as duplicates.
 4. Processes candidates in batches with the LLM (`LLM_BATCH_SIZE`), up to `MAX_NEW_PER_RUN` per run; the rest stays queued for the next hour.
 5. Validates the response with Zod and saves **incrementally** per batch (`data/news.json` is written atomically). **One bad item does not break the batch**: the problematic story is discarded and the rest are saved. On provider 429/5xx/timeout the request is retried with exponential backoff and jitter; if the quota runs out, saved progress is kept and ingestion resumes on the next run.
-6. When the first real stories arrive, demo stories are removed and `esDemo` becomes `false`. Old stories are never deleted or overwritten.
+6. When the first real stories arrive, demo stories are removed and `esDemo` becomes `false`. Real stories are kept for `RETENTION_DAYS` (30 by default): on every run, stories older than that window are pruned from `data/news.json` even if no new stories arrive. Demo stories never expire by this rule.
+7. **Daily widget feed:** the static build also exports `out/widget.json` with the Top 5 stories for the Android widget (highest relevance in the last 24 h, filled with the next most important recent stories if needed; never future-dated). Each item links to the front page with `?noticia=<id>`.
 
 ### LLM output (strict JSON)
 
@@ -164,6 +168,7 @@ All of them are documented in `.env.example`. The CLI loads `.env` if present wi
 | `MAX_NEW_PER_RUN` | `40` | Maximum new stories processed per run (1–500) |
 | `MAX_ITEMS_PER_FEED` | `12` | Most recent entries considered per feed (1–100). Spanish sections have their own limit: 30 in 20minutos Ciberseguridad and 20 in RedesZone and elDiario.es |
 | `MAX_AGE_DAYS` | `21` | Maximum accepted age of a feed entry (1–365) |
+| `RETENTION_DAYS` | `30` | Rolling history window in `data/news.json`; older real stories are pruned (1–3650) |
 | `LLM_TIMEOUT_MS` | `90000` | Timeout per LLM request |
 | `LLM_MAX_RETRIES` | `4` | Retries on 429/5xx/timeout (0–10) |
 | `LLM_RETRY_BASE_DELAY_MS` | `1000` | Base backoff delay |
@@ -202,7 +207,7 @@ All filters are stored in the query string (share a link and the same view is re
 
 | Parameter | Values | Example |
 | --- | --- | --- |
-| `periodo` | `hoy`, `ayer`, `7d`, `fecha` (default `todo`) | `?periodo=7d` |
+| `periodo` | `hoy`, `ayer`, `7d`, `30d`, `fecha` (default `todo`) | `?periodo=30d` |
 | `fecha` | `YYYY-MM-DD` (only with `periodo=fecha`; visitor's local timezone) | `?periodo=fecha&fecha=2026-12-22` |
 | `relevancia` | Comma-separated list: `critica`, `alta`, `media`, `informativa` | `?relevancia=critica,alta` |
 | `pais` | ISO alpha-2 code or `GLOBAL` | `?pais=ES` |
@@ -210,19 +215,31 @@ All filters are stored in the query string (share a link and the same view is re
 | `fuente` | Exact source name | `?fuente=The%20Record` |
 | `q` | Free text (up to 120 characters), accent-insensitive search across headlines, summary, source, country, category and CVE | `?q=ransomware` |
 | `orden` | `relevancia` (default `recentes`) | `?orden=relevancia` |
+| `noticia` | Story id to highlight and scroll into view (used by the Android widget) | `?noticia=n_51c0201efa1f95e1` |
+
+### Android widget
+
+The `android/` folder contains a small native Android app (minSdk 26 / Android 8, no third-party dependencies) whose home-screen widget rotates through the day's **5 most important stories**:
+
+- **One story per page, swipe down** (vertically) to move to the next one. Each story has **5 dots on the right**; the darkest dot shows the current position.
+- **Tap the headline** to open `https://0x3rq.github.io/the-daily-breach/?noticia=<id>` in the browser: the front page scrolls to that card, highlights it, and the card's Spanish summary and "Titular original" link take you to the source article.
+- **Daily refresh at 07:00** local time via `AlarmManager` (also rescheduled after reboot, app update or opening the app), plus an immediate refresh when the widget is added or the user taps "Actualizar noticias ahora".
+- Data comes from `out/widget.json` (downloaded each morning); if the network fails, the last cached edition is kept.
+
+**Install (no Android Studio needed):** the **Compilar widget Android** workflow builds a debug APK on every change under `android/` and attaches it to the release [**android-widget-latest**](https://github.com/0x3rq/the-daily-breach/releases/tag/android-widget-latest). Download `the-daily-breach-widget.apk` on the phone, allow installing unknown apps for the browser/file manager, install it, open **The Daily Breach** and tap **"Añadir widget a la pantalla de inicio"** (or long-press the home screen → **Widgets** → **The Daily Breach**). The workflow can also be run manually from **Actions → Compilar widget Android → Run workflow**; the APK is available as the `the-daily-breach-widget` artifact.
 
 ---
 
 ## Local testing
 
 ```bash
-npm test             # 72 unit tests (node:test + tsx)
+npm test             # 79 unit tests (node:test + tsx)
 npm run typecheck    # TypeScript in strict mode
 npm run build        # Static export into out/
 npm run check        # typecheck + test + build
 ```
 
-Tests cover source configuration and the topic filter (`tests/config.test.ts`), deduplication (`tests/dedupe.test.ts`), RSS/Atom parsing (`tests/rss.test.ts`), history and demo-edition removal (`tests/store.test.ts`), the LLM client with batching and isolated failures (`tests/llm.test.ts`) and filters/URL state (`tests/filters.test.ts`).
+Tests cover source configuration and the topic filter (`tests/config.test.ts`), deduplication (`tests/dedupe.test.ts`), RSS/Atom parsing (`tests/rss.test.ts`), history merge, demo removal and retention pruning (`tests/store.test.ts`), the LLM client with batching and isolated failures (`tests/llm.test.ts`), filters/URL state (`tests/filters.test.ts`) and the daily widget Top 5 selection (`tests/widget.test.ts`).
 
 To inspect the exported site as it will be published:
 
@@ -246,13 +263,16 @@ NEXT_PUBLIC_BASE_PATH=/the-daily-breach npm run build
 
 ### GitHub Pages (recommended, included in the repo)
 
-The repository ships with two workflows:
+The repository ships with three workflows:
 
-- **`.github/workflows/update-news.yml`** ("Actualizar noticias") — runs every hour (`cron: '0 * * * *'`, UTC) and on demand via `workflow_dispatch`. It installs dependencies, runs the ingestion and commits `data/news.json` **only if there are new stories**. If ingestion fails after saving a batch, the commit step still runs (`if: always()`) so progress is not lost; the push retries with rebase if the remote moved. After publishing, it calls `DEPLOY_HOOK_URL` if defined.
-- **`.github/workflows/deploy.yml`** ("Desplegar en GitHub Pages") — builds `out/` and publishes it to GitHub Pages when:
+- **`.github/workflows/update-news.yml`** ("Actualizar noticias") — scheduled every 15 minutes (`cron: '*/15 * * * *'`, UTC) and on demand via `workflow_dispatch`. GitHub Actions cron is best-effort and can delay or skip runs (especially from the top of the hour), so the extra frequency makes it likely that the front page updates close to hourly; if there are no new or expired stories, the ingestion neither calls the LLM nor commits. It installs dependencies, runs the ingestion and commits `data/news.json` when there are new stories or expired ones to prune. If ingestion fails after saving a batch, the commit step still runs (`if: always()`) so progress is not lost; the push retries with rebase if the remote moved. After publishing, it calls `DEPLOY_HOOK_URL` if defined.
+- **`.github/workflows/deploy.yml`** ("Desplegar en GitHub Pages") — builds `out/` (including `widget.json`) and publishes it to GitHub Pages when:
   - there is a `push` to `main` (code or data changes);
-  - "Actualizar noticias" finishes with new stories (`workflow_run`, because pushes made with `GITHUB_TOKEN` do not trigger other `on: push` workflows);
+  - "Actualizar noticias" finishes with changes (`workflow_run`, because pushes made with `GITHUB_TOKEN` do not trigger other `on: push` workflows);
   - it is started manually (`workflow_dispatch`).
+- **`.github/workflows/build-android.yml`** ("Compilar widget Android") — runs on changes under `android/` or manually; builds the debug APK with Gradle 8.9 + JDK 17, uploads it as an artifact and publishes it in the `android-widget-latest` release.
+
+> **Want a strict hourly trigger?** GitHub's scheduler cannot guarantee exact minutes on free public repositories. For reliable hourly updates, point a free external cron service (e.g. cron-job.org) at the GitHub `workflow_dispatch` API for **Actualizar noticias**, or simply rely on the 15-minute schedule and accept some jitter. The ingestion is idempotent, so extra runs are harmless.
 
 Steps for this repository (`0x3rq/the-daily-breach`):
 
@@ -260,7 +280,7 @@ Steps for this repository (`0x3rq/the-daily-breach`):
 2. Go to **Settings → Pages → Build and deployment** and select **Source: GitHub Actions**.
 3. Go to **Settings → Secrets and variables → Actions** and add:
    - **Secret** `LLM_API_KEY` (required for real ingestion).
-   - Optional **variables**: `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_BATCH_SIZE`, `MAX_NEW_PER_RUN`.
+   - Optional **variables**: `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_BATCH_SIZE`, `MAX_NEW_PER_RUN`, `RETENTION_DAYS`.
    - Optional **secret** `DEPLOY_HOOK_URL` (only if you also deploy to another platform).
 4. Go to **Settings → Actions → General → Workflow permissions** and make sure the token can write (the workflow already declares `permissions: contents: write`; if your organization restricts it, enable "Read and write permissions").
 5. Run **Actions → Actualizar noticias → Run workflow** once so you do not have to wait for the next hour. When the first real story is published, the demo edition is removed and, when the workflow finishes, **Desplegar en GitHub Pages** rebuilds and publishes the site.
@@ -288,7 +308,8 @@ Pushes from the GitHub Actions bot do reach Git integrations on these platforms 
 - **No `LLM_API_KEY`:** `npm run ingest` exits with an explanatory configuration error. Use `npm run ingest:dry` to test the feeds without AI.
 - **LLM quota or rate limit (429):** ingestion retries with backoff; if exhausted, it keeps what was already saved and exits with code 1 so you see it in Actions. Lower `MAX_NEW_PER_RUN` or `LLM_BATCH_SIZE`, or use a lighter model such as `gemini-3.5-flash-lite`.
 - **One feed fails:** the others are processed normally; the per-source summary marks it with `✗` in the log. If all feeds fail, the history is not modified.
-- **The cron is delayed:** GitHub Actions may delay scheduled runs at peak times. `concurrency` prevents two ingestions from overlapping and overwriting `data/news.json`.
+- **The cron is delayed:** GitHub Actions may delay or skip scheduled runs at peak times (often around the top of the hour), which is why the workflow is scheduled every 15 minutes. `concurrency` prevents two ingestions from overlapping and overwriting `data/news.json`. For guaranteed hourly timing, trigger `workflow_dispatch` from an external cron service.
+- **History retention:** `data/news.json` keeps a rolling window of `RETENTION_DAYS` (30 by default); older real stories are pruned automatically on the next run, even when no new stories arrive. Demo stories are only removed by the first real ingestion.
 - **Cron disabled for inactivity:** GitHub disables `schedule` workflows in repositories without activity for 60 days; re-enable it with a manual run (`workflow_dispatch`).
 - **Deployment does not appear after ingestion:** check that `deploy.yml` exists on `main`, that Pages uses "GitHub Actions" as its source and that the latest commit on `main` is the ingestion commit. You can also run `deploy.yml` manually.
 - **Initial backlog:** if the history was empty or has not run for days, ingestion processes at most `MAX_NEW_PER_RUN` stories per hour (40 by default) and leaves the rest queued. Spanish sections review up to 30 entries per run, so their attack wave is not lost while the queue drains; you can raise `MAX_NEW_PER_RUN` (e.g. to 120) for the first manual run to catch up faster.

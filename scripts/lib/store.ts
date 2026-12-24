@@ -93,25 +93,53 @@ export interface MergeResult {
   data: NewsData;
   added: NewsArticle[];
   removedDemo: number;
+  /** Noticias reales retiradas por superar `retentionDays`. */
+  removedExpired: number;
   changed: boolean;
+}
+
+/** Días que se conservan las noticias reales si no se indica otra cosa. */
+export const DEFAULT_RETENTION_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export interface MergeOptions {
+  /**
+   * Antigüedad máxima (en días) de las noticias reales guardadas. Las que
+   * superen ese límite se retiran del histórico aunque no lleguen noticias
+   * nuevas. Las noticias de muestra (demo) nunca caducan por esta vía.
+   */
+  retentionDays?: number;
 }
 
 /**
  * Incorpora noticias nuevas al histórico sin pisar las anteriores:
- * - Conserva todos los artículos reales existentes (aunque ya no estén en los feeds).
+ * - Conserva los artículos reales existentes (aunque ya no estén en los feeds)
+ *   mientras no superen `retentionDays`; los más antiguos se retiran.
  * - Descarta duplicados por id o por URL normalizada.
  * - Las noticias de muestra (demo) se retiran en cuanto llega la primera noticia real.
- * - Si no hay noticias nuevas, devuelve el histórico intacto y changed=false.
+ * - Si no hay noticias nuevas ni caducadas, devuelve el histórico intacto y changed=false.
  */
-export function mergeArticles(store: NewsData, incoming: NewsArticle[], now: Date = new Date()): MergeResult {
-  if (incoming.length === 0) {
-    return { data: store, added: [], removedDemo: 0, changed: false };
-  }
+export function mergeArticles(
+  store: NewsData,
+  incoming: NewsArticle[],
+  now: Date = new Date(),
+  options: MergeOptions = {},
+): MergeResult {
+  const retentionDays = options.retentionDays ?? DEFAULT_RETENTION_DAYS;
+  const nowMs = now.getTime() > 0 ? now.getTime() : Date.now();
+  const cutoff = nowMs - retentionDays * DAY_MS;
+  const isExpired = (article: NewsArticle): boolean => {
+    const published = Date.parse(article.fecha_publicacion);
+    return Number.isFinite(published) && published < cutoff;
+  };
 
-  const removedDemo = store.articles.filter((article) => article.demo).length;
-  const base = store.articles.filter((article) => !article.demo);
-  const seenIds = new Set(base.map((article) => article.id));
-  const seenUrls = new Set(base.map((article) => normalizeUrl(article.url_original)));
+  const demoArticles = store.articles.filter((article) => article.demo);
+  const realArticles = store.articles.filter((article) => !article.demo);
+  const keptReal = realArticles.filter((article) => !isExpired(article));
+  const removedExpired = realArticles.length - keptReal.length;
+
+  const seenIds = new Set(keptReal.map((article) => article.id));
+  const seenUrls = new Set(keptReal.map((article) => normalizeUrl(article.url_original)));
   const added: NewsArticle[] = [];
 
   for (const candidate of incoming) {
@@ -131,22 +159,26 @@ export function mergeArticles(store: NewsData, incoming: NewsArticle[], now: Dat
     added.push(article);
   }
 
-  if (added.length === 0) {
-    return { data: store, added: [], removedDemo: 0, changed: false };
+  const removedDemo = added.length > 0 ? demoArticles.length : 0;
+  const keptDemos = added.length > 0 ? [] : demoArticles;
+
+  if (added.length === 0 && removedExpired === 0) {
+    return { data: store, added: [], removedDemo: 0, removedExpired: 0, changed: false };
   }
 
-  const articles = [...base, ...added].sort(compareByDateDesc);
-  const futureTimestamp = now.getTime() > 0 ? now.toISOString() : new Date().toISOString();
+  const articles = [...keptDemos, ...keptReal, ...added].sort(compareByDateDesc);
+  const isoNow = new Date(nowMs).toISOString();
 
   return {
     data: {
       version: 1,
-      lastUpdated: futureTimestamp,
-      esDemo: false,
+      lastUpdated: isoNow,
+      esDemo: added.length > 0 ? false : keptDemos.length > 0 ? store.esDemo : false,
       articles,
     },
     added,
     removedDemo,
+    removedExpired,
     changed: true,
   };
 }

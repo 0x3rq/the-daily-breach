@@ -141,6 +141,8 @@ export interface IngestConfig {
   maxNewPerRun: number;
   maxItemsPerFeed: number;
   maxAgeDays: number;
+  /** Días que se conservan las noticias reales en data/news.json antes de caducar. */
+  retentionDays: number;
   feedTimeoutMs: number;
   feedRetries: number;
   llmTimeoutMs: number;
@@ -244,6 +246,7 @@ export function loadConfig(options: LoadConfigOptions = {}): IngestConfig {
     maxNewPerRun: readNumber(env, "MAX_NEW_PER_RUN", 40, { min: 1, max: 500, integer: true }),
     maxItemsPerFeed: readNumber(env, "MAX_ITEMS_PER_FEED", 12, { min: 1, max: 100, integer: true }),
     maxAgeDays: readNumber(env, "MAX_AGE_DAYS", 21, { min: 1, max: 365, integer: true }),
+    retentionDays: readNumber(env, "RETENTION_DAYS", 30, { min: 1, max: 3650, integer: true }),
     feedTimeoutMs: readNumber(env, "FEED_TIMEOUT_MS", 15_000, { min: 1_000, max: 120_000, integer: true }),
     feedRetries: readNumber(env, "FEED_RETRIES", 1, { min: 0, max: 5, integer: true }),
     llmTimeoutMs: readNumber(env, "LLM_TIMEOUT_MS", 90_000, { min: 5_000, max: 600_000, integer: true }),

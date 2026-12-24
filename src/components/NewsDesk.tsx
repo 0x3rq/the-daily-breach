@@ -50,6 +50,8 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
   const [hydrated, setHydrated] = useState(false);
   const [urlReady, setUrlReady] = useState(false);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+  /** Noticia señalada por `?noticia=<id>` (enlaces desde el widget de Android). */
+  const [focusId, setFocusId] = useState<string | null>(null);
 
   /* Hidratación y reloj: hora local del visitante, refresco cada 30 s. */
   useEffect(() => {
@@ -62,7 +64,10 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
   /* Lee los filtros de la URL al cargar y atiende atrás/adelante del navegador. */
   useEffect(() => {
     function applyFromLocation() {
-      setFilters(filtersFromSearchParams(new URLSearchParams(window.location.search)));
+      const params = new URLSearchParams(window.location.search);
+      setFilters(filtersFromSearchParams(params));
+      const rawFocus = (params.get("noticia") ?? "").trim();
+      setFocusId(rawFocus && rawFocus.length <= 80 ? rawFocus : null);
     }
     applyFromLocation();
     setUrlReady(true);
@@ -73,24 +78,44 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
   /* Refleja los filtros en la URL sin recargar ni crear entradas de historial. */
   useEffect(() => {
     if (!urlReady) return;
-    const query = filtersToSearchParams(filters).toString();
+    const params = filtersToSearchParams(filters);
+    if (focusId) params.set("noticia", focusId);
+    const query = params.toString();
     const nextUrl = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     if (nextUrl !== currentUrl) {
       window.history.replaceState(window.history.state, "", nextUrl);
     }
-  }, [filters, urlReady]);
+  }, [filters, focusId, urlReady]);
 
   /* Cada cambio de filtros vuelve a empezar la paginación de la cuadrícula. */
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE);
   }, [filters]);
 
+  /* Enlace profundo ?noticia=<id>: asegura que la tarjeta esté visible y baja hasta ella. */
+  useEffect(() => {
+    if (!hydrated || !focusId) return;
+    const gridIndex = gridRemaining.findIndex((article) => article.id === focusId);
+    if (gridIndex >= 0) {
+      setVisibleCount((count) => Math.max(count, gridIndex + 1));
+    }
+    const timer = window.setTimeout(() => {
+      const element = document.getElementById(`noticia-${focusId}`);
+      if (element) element.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 350);
+    return () => window.clearTimeout(timer);
+    // Solo debe repetirse al llegar el foco o al hidratar, no en cada refresco del reloj.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated, focusId]);
+
   const handlePatch = useCallback((patch: Partial<NewsFilters>) => {
+    setFocusId(null);
     setFilters((previous) => ({ ...previous, ...patch }));
   }, []);
 
   const handleSelectPeriod = useCallback((periodo: PeriodValue) => {
+    setFocusId(null);
     setFilters((previous) => {
       if (periodo === "fecha") {
         const fecha = isValidDateKey(previous.fecha) ? previous.fecha : toLocalDateKey(new Date());
@@ -101,6 +126,7 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
   }, []);
 
   const handleToggleRelevance = useCallback((relevance: Relevance) => {
+    setFocusId(null);
     setFilters((previous) => ({
       ...previous,
       relevancia: toggleRelevance(previous.relevancia, relevance),
@@ -108,6 +134,7 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
   }, []);
 
   const handleClear = useCallback(() => {
+    setFocusId(null);
     setFilters(createDefaultFilters());
   }, []);
 
@@ -211,7 +238,12 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
                   secondary.length > 0 ? "lg:col-span-8 lg:pr-10 xl:pr-12" : "lg:col-span-12",
                 )}
               >
-                <ArticleCard article={lead} variant="lead" timeZone={timeZone} />
+                <ArticleCard
+                  article={lead}
+                  variant="lead"
+                  timeZone={timeZone}
+                  focused={focusId === lead.id}
+                />
               </div>
 
               {secondary.length > 0 && (
@@ -226,7 +258,12 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
                   <div className="divide-y divide-rule">
                     {secondary.map((article) => (
                       <div key={article.id} className="py-5 first:pt-0 last:pb-0">
-                        <ArticleCard article={article} variant="secondary" timeZone={timeZone} />
+                        <ArticleCard
+                          article={article}
+                          variant="secondary"
+                          timeZone={timeZone}
+                          focused={focusId === article.id}
+                        />
                       </div>
                     ))}
                   </div>
@@ -259,7 +296,13 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
                   {visibleGrid.map((article) => (
-                    <ArticleCard key={article.id} article={article} variant="grid" timeZone={timeZone} />
+                    <ArticleCard
+                      key={article.id}
+                      article={article}
+                      variant="grid"
+                      timeZone={timeZone}
+                      focused={focusId === article.id}
+                    />
                   ))}
                 </div>
 

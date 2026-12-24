@@ -91,6 +91,49 @@ describe("mergeArticles", () => {
     assert.equal(result.data.articles.length, 1);
   });
 
+  it("retira las noticias reales que superan RETENTION_DAYS y conserva las recientes", () => {
+    const expired = makeArticle({
+      id: "n_old",
+      url_original: "https://example.com/old",
+      fecha_publicacion: "2026-11-01T10:00:00.000Z",
+    });
+    const fresh = makeArticle({
+      id: "n_fresh",
+      url_original: "https://example.com/fresh",
+      fecha_publicacion: "2026-12-10T10:00:00.000Z",
+    });
+    const store = storeWith([expired, fresh]);
+    const now = new Date("2026-12-23T01:00:00.000Z");
+
+    const result = mergeArticles(store, [], now, { retentionDays: 30 });
+    assert.equal(result.changed, true);
+    assert.equal(result.removedExpired, 1);
+    assert.deepEqual(result.data.articles.map((article) => article.id), ["n_fresh"]);
+    assert.equal(result.data.lastUpdated, now.toISOString());
+  });
+
+  it("no caduca noticias con menos de 30 días ni fechas futuras, y las demo no caducan", () => {
+    const justInside = makeArticle({
+      id: "n_29d",
+      url_original: "https://example.com/29d",
+      fecha_publicacion: "2026-11-24T01:00:00.000Z",
+    });
+    const future = makeArticle({
+      id: "n_future",
+      url_original: "https://example.com/future",
+      fecha_publicacion: "2027-02-09T16:00:00.000Z",
+    });
+    const demo = makeArticle({ id: "demo-1", url_original: "https://example.com/demo", demo: true });
+    const now = new Date("2026-12-23T01:00:00.000Z");
+
+    const unchanged = mergeArticles(storeWith([justInside, future]), [], now);
+    assert.equal(unchanged.changed, false);
+
+    const withDemo = mergeArticles(storeWith([demo], true), [], now);
+    assert.equal(withDemo.changed, false);
+    assert.equal(withDemo.data.articles.length, 1);
+  });
+
   it("rechaza noticias nuevas con esquema inválido o marcadas como demo", () => {
     const store = storeWith([]);
     assert.throws(

@@ -92,6 +92,14 @@ describe("matchesPeriod", () => {
     assert.equal(matchesPeriod(localIso(2026, 12, 24, 9, 0), filters, NOW), false);
   });
 
+  it("últimos 30 días incluye hoy y los 29 días anteriores", () => {
+    const filters = { periodo: "30d" as const, fecha: "" };
+    assert.equal(matchesPeriod(today, filters, NOW), true);
+    assert.equal(matchesPeriod(localIso(2026, 11, 24, 0, 5), filters, NOW), true);
+    assert.equal(matchesPeriod(localIso(2026, 11, 23, 23, 55), filters, NOW), false);
+    assert.equal(matchesPeriod(localIso(2026, 12, 24, 9, 0), filters, NOW), false);
+  });
+
   it("fecha exacta compara la clave local", () => {
     const filters = { periodo: "fecha" as const, fecha: "2026-12-22" };
     assert.equal(matchesPeriod(yesterday, filters, NOW), true);

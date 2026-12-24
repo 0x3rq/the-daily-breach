@@ -11,6 +11,8 @@ interface ArticleCardProps {
   variant: ArticleCardVariant;
   /** "UTC" antes de hidratar para que el HTML estático sea determinista. */
   timeZone?: string;
+  /** Resalta la noticia cuando se llega desde un enlace `?noticia=<id>` (widget). */
+  focused?: boolean;
 }
 
 interface MetaProps {
@@ -99,13 +101,19 @@ function OriginalHeadline({ article, variant }: { article: NewsArticle; variant:
  * - secondary: columna lateral de destacadas.
  * - grid: cuadrícula de noticias.
  */
-export default function ArticleCard({ article, variant, timeZone }: ArticleCardProps) {
+export default function ArticleCard({ article, variant, timeZone, focused = false }: ArticleCardProps) {
   const headingId = `article-${article.id}-title`;
   const leadSlug = RELEVANCE_META[article.relevancia].slug;
+  const articleId = `noticia-${article.id}`;
+  const focusedClass = focused ? "article-focused" : undefined;
 
   if (variant === "lead") {
     return (
-      <article aria-labelledby={headingId} className="flex h-full flex-col">
+      <article
+        id={articleId}
+        aria-labelledby={headingId}
+        className={joinClasses("flex h-full flex-col", focusedClass)}
+      >
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="kicker text-accent">{article.categoria}</span>
           <span aria-hidden="true" className="h-3 w-px bg-rule" />
@@ -156,7 +164,7 @@ export default function ArticleCard({ article, variant, timeZone }: ArticleCardP
 
   if (variant === "secondary") {
     return (
-      <article aria-labelledby={headingId} className="flex flex-col">
+      <article id={articleId} aria-labelledby={headingId} className={joinClasses("flex flex-col", focusedClass)}>
         <div className="flex flex-wrap items-center gap-2">
           <span className="kicker text-accent">{article.categoria}</span>
           <span aria-hidden="true" className="h-2.5 w-px bg-rule" />
@@ -196,8 +204,12 @@ export default function ArticleCard({ article, variant, timeZone }: ArticleCardP
 
   return (
     <article
+      id={articleId}
       aria-labelledby={headingId}
-      className="relative flex h-full flex-col overflow-hidden rounded-lg border border-rule bg-surface p-5 pt-6 shadow-[0_1px_0_rgba(30,25,20,0.02)] transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[0_18px_36px_-24px_rgba(30,25,20,0.38)] sm:p-6 sm:pt-7"
+      className={joinClasses(
+        "relative flex h-full flex-col overflow-hidden rounded-lg border border-rule bg-surface p-5 pt-6 shadow-[0_1px_0_rgba(30,25,20,0.02)] transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[0_18px_36px_-24px_rgba(30,25,20,0.38)] sm:p-6 sm:pt-7",
+        focusedClass,
+      )}
     >
       <span aria-hidden="true" className={joinClasses("absolute inset-x-0 top-0 h-[3px]", `relevance-stripe-${leadSlug}`)} />
 

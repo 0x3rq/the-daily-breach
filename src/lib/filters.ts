@@ -1,7 +1,7 @@
 import { CATEGORIES, RELEVANCE_LEVELS, type Category, type NewsArticle, type Relevance } from "../types/news";
 import { RELEVANCE_BY_SLUG, RELEVANCE_META } from "./constants";
 
-export const PERIOD_VALUES = ["todo", "hoy", "ayer", "7d", "fecha"] as const;
+export const PERIOD_VALUES = ["todo", "hoy", "ayer", "7d", "30d", "fecha"] as const;
 export type PeriodValue = (typeof PERIOD_VALUES)[number];
 
 export const SORT_VALUES = ["recientes", "relevancia"] as const;
@@ -85,7 +85,9 @@ export function matchesPeriod(isoDate: string, filters: Pick<NewsFilters, "perio
   if (filters.periodo === "hoy") return difference === 0;
   if (filters.periodo === "ayer") return difference === 1;
   // Últimos 7 días = hoy + los seis días anteriores.
-  return difference >= 0 && difference <= 6;
+  if (filters.periodo === "7d") return difference >= 0 && difference <= 6;
+  // Últimos 30 días = hoy + los 29 días anteriores (el mes del histórico).
+  return difference >= 0 && difference <= 29;
 }
 
 /* ------------------------------------------------------------------ */
