@@ -76,12 +76,17 @@ final class WidgetRepository {
         return items;
     }
 
-    /**
-     * Descarga widget.json en un hilo secundario, actualiza la caché y redibuja
-     * todos los widgets en el hilo principal. Si la descarga falla se mantiene
-     * la última caché disponible.
-     */
     static void refreshAsync(Context context) {
+        refreshAsync(context, null);
+    }
+
+    /**
+     * Descarga widget.json en un hilo secundario, actualiza la caché, redibuja
+     * todos los widgets en el hilo principal y ejecuta `onFinished` (si se
+     * indica) para cerrar un `goAsync()` de BroadcastReceiver. Si la descarga
+     * falla se mantiene la última caché disponible.
+     */
+    static void refreshAsync(Context context, final Runnable onFinished) {
         final Context app = context.getApplicationContext();
         Thread thread = new Thread(() -> {
             boolean success = false;
@@ -103,8 +108,14 @@ final class WidgetRepository {
             }
             final boolean downloaded = success;
             new Handler(Looper.getMainLooper()).post(() -> {
-                if (downloaded) {
-                    BreachWidgetProvider.updateAllWidgets(app);
+                try {
+                    if (downloaded) {
+                        BreachWidgetProvider.updateAllWidgets(app);
+                    }
+                } finally {
+                    if (onFinished != null) {
+                        onFinished.run();
+                    }
                 }
             });
         }, "daily-breach-widget-fetch");

@@ -14,7 +14,8 @@ public class BootReceiver extends BroadcastReceiver {
                 .getAppWidgetIds(new ComponentName(context, BreachWidgetProvider.class)).length > 0;
         if (hasWidget) {
             WidgetAlarmScheduler.scheduleNext(context);
-            WidgetRepository.refreshAsync(context);
+            PendingResult pendingResult = goAsync();
+            WidgetRepository.refreshAsync(context, pendingResult::finish);
         }
     }
 }

@@ -9,6 +9,7 @@ public class WidgetAlarmReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         WidgetAlarmScheduler.scheduleNext(context);
-        WidgetRepository.refreshAsync(context);
+        PendingResult pendingResult = goAsync();
+        WidgetRepository.refreshAsync(context, pendingResult::finish);
     }
 }
