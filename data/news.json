@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-24T05:04:12.440Z",
+  "lastUpdated": "2026-12-24T13:20:54.729Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,265 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_51c0201efa1f95e1",
+      "titulo_es": "Servidores PaperCut NG y MF atacados mediante vulnerabilidades de día cero asistidas por IA",
+      "resumen_es": "La empresa de software de impresión PaperCut ha emitido una advertencia sobre ciberdelincuentes que utilizan herramientas de inteligencia artificial para explotar cadenas complejas de vulnerabilidades de día cero en servidores NG y MF expuestos a internet. El ataque afecta de forma directa a la infraestructura de impresión que utiliza estas aplicaciones. Las organizaciones afectadas deben revisar urgentemente sus sistemas para mitigar el riesgo de intrusión.",
+      "titulo_original": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "url_original": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-24T13:02:50.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:50.331Z"
+    },
+    {
+      "id": "n_ee79d9c6bfcacdea",
+      "titulo_es": "CISA ordena correcciones urgentes para dos vulnerabilidades de día cero en Quantum CatDV",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de Infraestructura de Estados Unidos ha emitido una orden urgente para parchear dos fallos de día cero que afectan a la plataforma Quantum CatDV. Estas vulnerabilidades permiten a actores maliciosos crear cuentas de administrador y obtener acceso no autorizado a la aplicación. Las organizaciones que utilizan este software deben aplicar las actualizaciones de inmediato.",
+      "titulo_original": "CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days",
+      "url_original": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-24T12:34:14.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:50.331Z"
+    },
+    {
+      "id": "n_b0de22d86ab4904c",
+      "titulo_es": "Detectan la explotación activa de tres vulnerabilidades en Movable Type",
+      "resumen_es": "Se ha confirmado la explotación en ataques reales de tres vulnerabilidades de seguridad que afectan al sistema Movable Type. Los fallos permiten a los atacantes ejecutar comandos arbitrarios en el sistema operativo y extraer información confidencial. Se recomienda a los administradores aplicar los parches disponibles lo antes posible.",
+      "titulo_original": "Three Movable Type Vulnerabilities Exploited in Attacks",
+      "url_original": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-24T12:25:47.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:50.331Z"
+    },
+    {
+      "id": "n_287c03578d6af17d",
+      "titulo_es": "Brecha de seguridad en ScyllaDB Cloud expone código fuente y datos de clientes",
+      "resumen_es": "Un atacante logró acceder a los entornos de desarrollo, producción y CI/CD de ScyllaDB tras explotar una vulnerabilidad de día cero. El incidente ha provocado la exposición de datos de clientes y del código fuente de la compañía. La empresa se encuentra investigando el alcance total del compromiso en su infraestructura en la nube.",
+      "titulo_original": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+      "url_original": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-24T12:19:04.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:50.331Z"
+    },
+    {
+      "id": "n_7cabee534e44c8c6",
+      "titulo_es": "Análisis: cuándo es realmente necesario mantener la conexión VPN activa",
+      "resumen_es": "Mantener una red privada virtual conectada de forma continuada no siempre aporta mayor seguridad y puede ralentizar el rendimiento del dispositivo. El uso de la VPN resulta especialmente útil en redes Wi-Fi públicas y al viajar por países con fuertes restricciones de acceso a internet. En la red doméstica o con datos móviles habituales, su aportación a la privacidad suele ser limitada.",
+      "titulo_original": "¿Realmente es necesario tener la VPN conectada las 24 horas? Solo en estos casos",
+      "url_original": "https://www.redeszone.net/noticias/redes/vpn-activa-todo-el-dia-cuando/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-24T11:04:33.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:50.331Z"
+    },
+    {
+      "id": "n_512773064f913250",
+      "titulo_es": "Descubren más de 40 repositorios en Hugging Face utilizados para probar ataques contra IA",
+      "resumen_es": "Investigadores de ciberseguridad han destapado una campaña coordinada que utiliza más de 40 repositorios en Hugging Face para ensayar ataques contra la infraestructura de modelos de inteligencia artificial. Los repositorios maliciosos incluyen cargas útiles de objetos serializados, archivos modificados y sondeos de vulnerabilidades. Esta actividad demuestra el interés de los atacantes por comprometer los ecosistemas de aprendizaje automático.",
+      "titulo_original": "Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure",
+      "url_original": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-24T09:24:19.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:50.331Z"
+    },
+    {
+      "id": "n_ce0a01345b9eb5a2",
+      "titulo_es": "Atacantes explotan tres fallos críticos en dispositivos Trellix HX, incluyendo uno de ejecución remota",
+      "resumen_es": "Agencias de ciberseguridad europeas han alertado sobre la explotación activa de tres fallos críticos en los dispositivos Trellix HX, entre los que destaca una vulnerabilidad de ejecución de comandos con la máxima puntuación de gravedad. Estas fallas permiten omitir controles de autenticación y acceder a información protegida en los sistemas afectados. Se insta a los usuarios a aplicar las actualizaciones de seguridad de forma urgente.",
+      "titulo_original": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "url_original": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-24T09:24:16.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-107101"
+      ],
+      "fecha_ingesta": "2026-12-24T13:20:50.331Z"
+    },
+    {
+      "id": "n_559ab9e6a85025ac",
+      "titulo_es": "Endesa sufre un ciberataque a través de un proveedor externo que compromete datos de clientes",
+      "resumen_es": "Endesa ha denunciado un incidente de seguridad que afectó a los sistemas de una empresa externa encargada de prestar el servicio de firma digital de contratos. El ciberataque provocó la extracción de datos personales y números de teléfono de varios clientes. La compañía ya ha notificado el suceso a la Agencia Española de Protección de Datos y a los afectados.",
+      "titulo_original": "Endesa denuncia el ciberataque a uno de sus proveedores y el robo de datos y números de teléfono de sus clientes",
+      "url_original": "https://www.eldiario.es/tecnologia/endesa-denuncia-ciberataque-proveedores-robo-datos-numeros-telefono-clientes_1_13757707.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-24T09:12:54.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:50.331Z"
+    },
+    {
+      "id": "n_0434b1256df5317d",
+      "titulo_es": "Palo Alto Networks adquiere Terra Security por unos 500 millones de dólares",
+      "resumen_es": "La operación corporativa integrará las capacidades de pruebas de penetración y equipos rojos basadas en inteligencia artificial de Terra en la plataforma Cortex de Palo Alto Networks. El acuerdo refuerza la estrategia de automatización de seguridad de la compañía compradora. Los detalles financieros apuntan a una cifra cercana a los 500 millones de dólares.",
+      "titulo_original": "Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal",
+      "url_original": "https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-24T08:59:53.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:54.729Z"
+    },
+    {
+      "id": "n_3991599a11c1209c",
+      "titulo_es": "Un ciberataque a la DGT paraliza la asignación de matrículas y frena la entrega de coches nuevos",
+      "resumen_es": "La Dirección General de Tráfico sufre un incidente de ciberseguridad que mantiene bloqueada la asignación de números de matrícula, requisito indispensable para emitir los permisos de circulación. La afectación impide formalizar las entregas de vehículos nuevos en los concesionarios y genera retrasos operativos de alcance incierto. Hasta el momento no se ha anunciado una fecha estimada para la recuperación total de los servicios.",
+      "titulo_original": "El hackeo a la DGT provoca el caos: no se asignan matrículas y no se pueden entregar coches nuevos",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/ciberataque-dgt-matriculas-coches-nuevos/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-24T08:49:51.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:54.729Z"
+    },
+    {
+      "id": "n_c134eaef8a87540e",
+      "titulo_es": "Nuevas campañas de malware secuestran sesiones de WhatsApp, cookies y credenciales corporativas",
+      "resumen_es": "Investigadores de seguridad han detectado amenazas que utilizan herramientas legítimas de gestión remota para comprometer sistemas de pequeñas y medianas empresas. Mediante el uso de componentes manipulados, los atacantes despliegan utilidades para extraer sesiones activas de mensajería, credenciales almacenadas y datos de navegación. El objetivo principal de los operadores es el robo de cuentas empresariales para realizar fraudes y suplantaciones.",
+      "titulo_original": "Cuidado con estas nuevas amenazas que roban las sesiones de WhatsApp, cookies y contraseñas",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/wa-sync-wa-extractor-whatsapp-manageengine/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-24T08:07:45.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:54.729Z"
+    },
+    {
+      "id": "n_1d81e82624abee63",
+      "titulo_es": "Microsoft advierte de una vulnerabilidad sin parche en SMB que afecta a Windows 11 y Windows Server",
+      "resumen_es": "La compañía tecnológica ha emitido una alerta sobre un fallo sin corregir en el firmado SMB de los sistemas operativos Windows 11 y Windows Server. Un atac capaz de interceptar una sesión que utilice el algoritmo AES-GMAC podría falsificar el tráfico e interactuar con los archivos accesibles por el usuario. La brecha permite realizar modificaciones o lecturas de datos sin necesidad de contar con una cuenta en el servidor afectado.",
+      "titulo_original": "Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server",
+      "url_original": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-24T06:32:03.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:54.729Z"
+    },
+    {
+      "id": "n_f8eadf7c613b95e2",
+      "titulo_es": "Proyectos de código abierto corrigen 21.000 incidencias detectadas por el escáner de IA de Anthropic",
+      "resumen_es": "Los mantenedores de software libre han solucionado aproximadamente una cuarta parte de los más de 85.000 avisos generados por la herramienta automatizada de Anthropic desde su lanzamiento. La iniciativa busca acelerar la corrección de fallos de seguridad en repositorios de código abierto a gran escala. Este esfuerzo conjunto pone de relieve la utilidad de los escáneres basados en inteligencia artificial para la identificación temprana de errores.",
+      "titulo_original": "Open Source Projects Fix 21,000 Issues Reported by Anthropic’s AI Scanner",
+      "url_original": "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-24T06:29:15.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:54.729Z"
+    },
+    {
+      "id": "n_dfcae2396dd7e94a",
+      "titulo_es": "Endesa sufre un ciberataque que expone datos personales de algunos de sus clientes",
+      "resumen_es": "La compañía eléctrica ha confirmado un incidente de seguridad que ha dejado al descubierto información sensible de un grupo de usuarios, incluyendo nombres, teléfonos y documentos de identidad. La organización mantiene un monitoreo constante de los sistemas afectados para mitigar los riesgos asociados. El suceso ya ha sido notificado formalmente a la Agencia Española de Protección de Datos.",
+      "titulo_original": "Endesa alerta de un ciberataque que deja al descubierto los nombres, teléfonos y DNI de algunos de sus clientes",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/endesa-alerta-ciberataque-deja-descubierto-nombres-telefonos-dni-clientes_7077420_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-24T05:56:42.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:54.729Z"
+    },
+    {
+      "id": "n_345cdcb168dd43d0",
+      "titulo_es": "CISA añade vulnerabilidades críticas con explotación activa a su catálogo de amenazas conocidas",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de las Infraestructuras de Estados Unidos ha incorporado varios fallos graves detectados en productos de software empresarial tras confirmarse su uso malicioso en ataques reales. Entre las fallas se incluyen vulnerabilidades que permiten la creación de cuentas de administrador y la escritura arbitraria de archivos. Las organizaciones afectadas deben aplicar los parches de seguridad de manera urgente.",
+      "titulo_original": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
+      "url_original": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-24T05:48:28.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-156441"
+      ],
+      "fecha_ingesta": "2026-12-24T13:20:54.729Z"
     },
     {
       "id": "n_32f05095932cce3c",
@@ -53,6 +312,23 @@
       "categoria": "Ransomware",
       "cve": [],
       "fecha_ingesta": "2026-12-24T05:04:12.440Z"
+    },
+    {
+      "id": "n_7e4cdd39d8548fee",
+      "titulo_es": "SpaceX admite haber aplicado restricciones de velocidad que afectaron a drones militares ucranianos",
+      "resumen_es": "La compañía aeroespacial ha confirmado que fue la responsable de implementar los límites en las conexiones de internet por satélite que afectaron a equipos en movimiento durante el mes de octubre. La aclaración llega meses después de que los responsables de la firma atribuyeran dichas decisiones directamente al gobierno estadounidense. La medida limitó temporalmente las capacidades operativas de los dispositivos desplegados.",
+      "titulo_original": "SpaceX confirms it imposed speed limit that cut off Ukrainian drones, two months after Musk pointed to Washington",
+      "url_original": "https://therecord.media/spacex-confirms-it-imposed-ukraine-starlink-limits",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-24T00:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Media",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T13:20:54.729Z"
     },
     {
       "id": "n_31a63791d215f879",
