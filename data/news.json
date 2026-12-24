@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-24T14:03:50.093Z",
+  "lastUpdated": "2026-12-24T19:44:30.974Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,91 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_d99f24c7d7d13030",
+      "titulo_es": "PaperCut advierte sobre la explotación activa de vulnerabilidades sin parche en servidores NG/MF",
+      "resumen_es": "PaperCut ha alertado de que actores maliciosos están explotando activamente múltiples vulnerabilidades de tipo zero-day en servidores expuestos a internet que ejecutan su software NG/MF. Los ataques, calificados como de múltiples fases y generados mediante inteligencia artificial, fueron detectados con el apoyo de grupos de inteligencia de amenazas y laboratorios de seguridad. La compañía insta a aplicar las medidas de mitigación pertinentes para proteger los entornos afectados.",
+      "titulo_original": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+      "url_original": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-24T16:02:30.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T19:44:30.974Z"
+    },
+    {
+      "id": "n_500c5ebc8d82d82f",
+      "titulo_es": "El Pentágono recurre al sector privado para potenciar sus capacidades cibernéticas ofensivas",
+      "resumen_es": "El Pentágono ha decidido colaborar estrechamente con el sector privado para reforzar sus operaciones cibernéticas ofensivas. Este cambio de estrategia por parte de la administración estadounidense contrasta con la cautela mantenida por gobiernos anteriores por temor a una escalada geopolítica. La medida busca integrar herramientas y talento comercial en la estrategia de defensa y operaciones en red.",
+      "titulo_original": "Pentagon turns to private sector to bolster offensive cyber capabilities",
+      "url_original": "https://therecord.media/pentagon-turns-to-private-sector-offensive-hacking",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-24T15:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberespionaje",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T19:44:30.974Z"
+    },
+    {
+      "id": "n_8747ceb0ec58a6b9",
+      "titulo_es": "La importancia de la ciberseguridad rutinaria: por qué lo básico sigue marcando la diferencia",
+      "resumen_es": "Una sólida cultura de seguridad depende de mantener los hábitos diarios y las rutinas esenciales de forma sencilla para los usuarios. Los expertos recuerdan que centrarse en los fundamentos técnicos operativos sigue siendo la mejor defensa frente a la mayoría de las amenazas comunes. Este enfoque simplifica la prevención y reduce de forma significativa la superficie de exposición ante incidentes.",
+      "titulo_original": "The Case for Boring Cybersecurity: Why the Basics Still Do the Heavy Lifting",
+      "url_original": "https://www.darkreading.com/cybersecurity-operations/boring-cybersecurity-basics-still-do-heavy-lifting",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-24T14:30:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T19:44:30.974Z"
+    },
+    {
+      "id": "n_355e25057fd518ae",
+      "titulo_es": "Detectan códigos maliciosos de robo de tarjetas en más de 300 páginas de pago y portales oficiales",
+      "resumen_es": "Una campaña global de robo de datos de tarjetas de crédito ha afectado a más de 300 páginas web de pago repartidas en ocho países, incluyendo portales gubernamentales de multas y servicios públicos. Los atacantes han implantado scripts de tipo skimmer para interceptar la información financiera de los usuarios durante los procesos de pago. La investigación revela que la infraestructura forma parte de una única operación a gran escala.",
+      "titulo_original": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
+      "url_original": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-24T14:09:37.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T19:44:30.974Z"
+    },
+    {
+      "id": "n_08ed2dd594a42345",
+      "titulo_es": "Resumen de amenazas: secuestros de líneas de avisos, repositorios maliciosos de IA y una botnet global",
+      "resumen_es": "El último boletín de amenazas recopila múltiples incidentes de seguridad a nivel internacional, incluyendo el secuestro de una línea confidencial de noticias en Australia y ataques a repositorios de inteligencia artificial. Asimismo, se ha monitorizado una amplia botnet con presencia en decenas de países y diversas campañas activas. Los investigadores continúan analizando los patrones de actividad para determinar el alcance total de los incidentes.",
+      "titulo_original": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
+      "url_original": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-24T14:06:20.000Z",
+      "pais": {
+        "codigo": "AU",
+        "nombre": "Australia"
+      },
+      "relevancia": "Media",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T19:44:30.974Z"
     },
     {
       "id": "n_0c8365edb6137202",
@@ -365,6 +450,23 @@
       "fecha_ingesta": "2026-12-24T13:20:54.729Z"
     },
     {
+      "id": "n_9a834a4be6e34e05",
+      "titulo_es": "F5 adquiere la startup Zenity para posicionar el control de intención de agentes de IA como prioridad",
+      "resumen_es": "La compañía F5 ha anunciado la adquisición de la startup Zenity para reforzar la gobernanza y la seguridad en torno a los agentes de inteligencia artificial. Mientras otros competidores se centran en la gestión de permisos, esta operación busca controlar específicamente la intención y el comportamiento de los agentes autónomos. El movimiento refleja la creciente preocupación por asegurar entornos corporativos basados en IA.",
+      "titulo_original": "F5 Bets Agent Intent Will Become a Critical Security Control",
+      "url_original": "https://www.darkreading.com/identity-access-management-security/f5-ai-agent-intent-critical-cybersecurity-control",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-23T22:51:14.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Media",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T19:44:30.974Z"
+    },
+    {
       "id": "n_31a63791d215f879",
       "titulo_es": "MoneyGram acuerda una multa de 5 millones de dólares tras su ciberataque de 2024",
       "resumen_es": "El Departamento de Servicios Financieros del estado de Nueva York señaló que la empresa de pagos digitales incumplió varias normativas de ciberseguridad antes de sufrir el incidente. MoneyGram expresó su satisfacción por haber resuelto la demanda legal derivada del suceso. La sanción pone fin a las investigaciones regulatorias sobre las deficiencias de seguridad previas.",
@@ -465,6 +567,23 @@
       "categoria": "Vulnerabilidad",
       "cve": [],
       "fecha_ingesta": "2026-12-23T23:40:09.162Z"
+    },
+    {
+      "id": "n_e0a038a24d8d3b18",
+      "titulo_es": "El sector sanitario recibe nuevas guías prácticas centradas en la seguridad frente a la inteligencia artificial",
+      "resumen_es": "La Coalición para la Salud y la Inteligencia Artificial ha publicado dos nuevas guías operativas orientadas a las organizaciones sanitarias. Estos manuales buscan ayudar al sector a defenderse frente a amenazas emergentes basadas en IA y a mejorar las operaciones generales de seguridad. Las pautas pretenden mitigar los riesgos específicos en entornos clínicos y de gestión médica.",
+      "titulo_original": "Healthcare Gets New AI-Focused Playbooks",
+      "url_original": "https://www.darkreading.com/cybersecurity-operations/healthcare-new-ai-playbooks",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-23T18:49:38.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-24T19:44:30.974Z"
     },
     {
       "id": "n_8981b27ed3c6419f",
