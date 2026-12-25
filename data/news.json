@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-25T11:08:12.132Z",
+  "lastUpdated": "2026-12-25T17:41:48.542Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,108 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_e4576b350bf5da70",
+      "titulo_es": "Comprender los avisos de seguridad y las métricas de vulnerabilidad en routers",
+      "resumen_es": "Un análisis detallado sobre cómo interpretar las siglas técnicas y las escalas de gravedad en los avisos de seguridad de dispositivos de red. El artículo explica la utilidad de los sistemas de puntuación para priorizar actualizaciones y proteger las conexiones domésticas o profesionales. Se abordan los diferentes criterios que determinan el riesgo real de una vulnerabilidad frente a una falsa alarma.",
+      "titulo_original": "CVE, CVSS y el aviso de «crítico» en tu router: cómo leer un aviso de seguridad y proteger tu red",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/cve-cvss-aviso-seguridad-router/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-25T16:34:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T17:41:48.541Z"
+    },
+    {
+      "id": "n_6db379bbc81eb79d",
+      "titulo_es": "Adminer corrige una vulnerabilidad crítica de ejecución remota de código previa a la autenticación",
+      "resumen_es": "Se ha publicado la versión 6.3.4 de Adminer para solucionar un fallo grave con una puntuación de 9.8 sobre 10 en la escala CVSS. Esta vulnerabilidad permitía a usuarios no autenticados ejecutar código en el servidor web a través de la página de inicio de sesión mediante el código de conexión a PostgreSQL. A pesar de la actualización, se ha detectado que la imagen oficial en Docker continúa distribuyendo una versión vulnerable.",
+      "titulo_original": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "url_original": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-25T15:53:47.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T17:41:48.541Z"
+    },
+    {
+      "id": "n_d729a00ffdc08cd1",
+      "titulo_es": "Qué es el aislamiento de clientes en redes Wi-Fi y cuándo resulta útil",
+      "resumen_es": "El aislamiento de clientes es una función de seguridad integrada en routers y puntos de acceso para impedir la comunicación directa entre dispositivos de la misma red local. Aunque los equipos mantienen el acceso a internet, dejan de verse entre sí, lo que incrementa la privacidad y seguridad. Esta guía repasa los escenarios idóneos para su activación tanto en entornos domésticos como en oficinas.",
+      "titulo_original": "Qué es el aislamiento de clientes en el Wi-Fi y cuándo es útil",
+      "url_original": "https://www.redeszone.net/noticias/wifi/aislamiento-clientes-wifi-cuando-activarlo/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-25T15:07:34.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T17:41:48.541Z"
+    },
+    {
+      "id": "n_471e5121d6b9290a",
+      "titulo_es": "Empresas energéticas polacas sufren ciberataques y detectan un fallo sin parche en Windows SMB",
+      "resumen_es": "Diversas firmas energéticas en Polonia se han visto afectadas por ciberataques recientes en un contexto marcado por múltiples incidentes internacionales. Entre los eventos destacados figuran una brecha en el servicio postal de Estados Unidos y campañas de espionaje dirigidas contra medios de comunicación. Asimismo, se mantiene la alerta por una vulnerabilidad sin parchear en el protocolo SMB de Windows.",
+      "titulo_original": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+      "url_original": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-25T12:33:46.000Z",
+      "pais": {
+        "codigo": "PL",
+        "nombre": "Polonia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T17:41:48.541Z"
+    },
+    {
+      "id": "n_083468c0f880a344",
+      "titulo_es": "Alerta por llamadas fraudulentas de suplantación de identidad que simulan ser Openbank",
+      "resumen_es": "Ciberdelincuentes están realizando llamadas telefónicas haciéndose pasar por la entidad financiera Openbank con el objetivo de engañar a los clientes. Los atacantes intentan convencer a las víctimas para que faciliten sus claves de acceso o autoricen transferencias bancarias no solicitadas. Se recomienda extremar la precaución y no proporcionar ningún dato confidencial por teléfono.",
+      "titulo_original": "No autorices ninguna transferencia si recibes esta llamada: los estafadores se hacen pasar por Openbank",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/no-autorices-ninguna-transferencia-si-recibes-esta-llamada-estafadores-se-hacen-pasar-openbank_7077291_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-25T12:32:00.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T17:41:48.541Z"
+    },
+    {
+      "id": "n_af22fd9522ae09b7",
+      "titulo_es": "Ikea sufre un ciberataque a través de un proveedor externo que expone datos de clientes",
+      "resumen_es": "La multinacional sueca ha informado de un acceso no autorizado a los sistemas de un proveedor externo que gestiona las valoraciones de productos. El incidente ha provocado la exposición y descarga de nombres y direcciones de correo electrónico de clientes que opinaron sobre artículos adquiridos previamente. La compañía ya ha comunicado lo sucedido a los usuarios afectados por esta brecha de seguridad.",
+      "titulo_original": "Ikea informa de un ciberataque que expone nombres y correos electrónicos de sus clientes",
+      "url_original": "https://www.eldiario.es/tecnologia/ikea-sufre-ciberataque-expone-nombres-correos-electronicos-clientes_1_13759101.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-25T11:51:37.000Z",
+      "pais": {
+        "codigo": "SE",
+        "nombre": "Suecia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T17:41:48.541Z"
     },
     {
       "id": "n_1a034c3c76a420e8",
@@ -157,6 +259,23 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-25T11:08:12.132Z"
+    },
+    {
+      "id": "n_184f2d2ee10cea26",
+      "titulo_es": "Felicitación navideña de la comunidad de seguridad",
+      "resumen_es": "Publicación especial de felicitación navideña dirigida a la comunidad de profesionales de la ciberseguridad. La entrada incluye código en lenguaje Haskell y gráficos interactivos como guiño festivo para los lectores. No se reportan incidentes técnicos ni avisos de seguridad en esta publicación de carácter lúdico.",
+      "titulo_original": "¡Feliz Navidad!",
+      "url_original": "https://www.hackplayers.com/2026/12/feliz-navidad.html",
+      "fuente": "Hackplayers",
+      "fecha_publicacion": "2026-12-24T22:59:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T17:41:48.541Z"
     },
     {
       "id": "n_4a4196c09968c552",
