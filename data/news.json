@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-25T17:41:48.542Z",
+  "lastUpdated": "2026-12-25T22:11:26.551Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,57 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_b06e0d0936265cd6",
+      "titulo_es": "Atacantes abusan del cortafuegos de una universidad en una campaña contra más de 350.000 sitios WordPress",
+      "resumen_es": "Investigadores de ciberseguridad han revelado una campaña a gran escala en la que actores maliciosos utilizaron el cortafuegos de una red universitaria en Indonesia como infraestructura de ataque. El dispositivo comprometido fue empleado para escanear y dirigir ataques contra cientos de miles de sitios web basados en WordPress. El incidente demuestra cómo los atacantes secuestran pasarelas de seguridad legítimas para ocultar el origen de sus acciones.",
+      "titulo_original": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+      "url_original": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-25T18:28:52.000Z",
+      "pais": {
+        "codigo": "ID",
+        "nombre": "Indonesia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T22:11:26.551Z"
+    },
+    {
+      "id": "n_16e94512217a20db",
+      "titulo_es": "Qué es un proxy inverso y por qué es fundamental para proteger tus servicios domésticos",
+      "resumen_es": "Alojar servicios en casa como servidores multimedia o sistemas domóticos requiere centralizar el acceso para evitar abrir múltiples puertos en el router. Un proxy inverso actúa como intermediario aplicando cifrado HTTPS y ocultando la infraestructura interna bajo un único dominio. Gestionar un entorno doméstico abriendo un puerto por cada aplicación supone un riesgo innecesario para la seguridad.",
+      "titulo_original": "Qué es un proxy inverso y por qué lo necesitas si tienes servicios en casa",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/proxy-inverso-servicios-casa/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-25T18:08:41.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T22:11:26.551Z"
+    },
+    {
+      "id": "n_29356c40f4d45a35",
+      "titulo_es": "Piratas informáticos explotan un fallo en el procesamiento de depósitos de Coinbase para sustraer fondos corporativos",
+      "resumen_es": "La plataforma de criptomonedas Coinbase sufrió el robo de una pequeña cantidad de fondos corporativos tras la explotación de un error en el procesamiento de depósitos. La compañía confirmó que el fallo ya ha sido solucionado y que los fondos de los clientes no se vieron afectados. Asimismo, descartó que se produjera un acceso no autorizado a sus sistemas principales o cuentas de usuarios.",
+      "titulo_original": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "url_original": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-25T17:19:21.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T22:11:26.551Z"
     },
     {
       "id": "n_e4576b350bf5da70",
