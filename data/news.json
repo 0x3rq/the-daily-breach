@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-24T23:47:26.908Z",
+  "lastUpdated": "2026-12-25T11:08:12.132Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,144 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_1a034c3c76a420e8",
+      "titulo_es": "Lazarus despliega una nueva versión de BLINDINGCAN con capacidad para robar credenciales",
+      "resumen_es": "Investigadores de ciberseguridad han detectado una nueva generación de la puerta trasera BLINDINGCAN utilizada por el grupo norcoreano Lazarus. El malware ha sido reescrito desde cero e incorpora modernos algoritmos de cifrado y herramientas para descifrar contraseñas de los navegadores Chrome y Edge. El ataque documentado afectó a una máquina en Japón a finales de 2026.",
+      "titulo_original": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+      "url_original": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-25T10:01:01.000Z",
+      "pais": {
+        "codigo": "JP",
+        "nombre": "Japón"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberespionaje",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T11:08:12.132Z"
+    },
+    {
+      "id": "n_40359872c2c152d7",
+      "titulo_es": "ZeroTier sufre una brecha de seguridad y aconseja recrear todas las redes y dispositivos",
+      "resumen_es": "La plataforma ZeroTier ha sufrido un acceso no autorizado a sus sistemas internos que afectó a bases de datos, repositorios de código y claves de los controladores. La compañía recomienda a sus usuarios eliminar las redes existentes, crear nuevas, migrar los dispositivos y reconfigurar la autenticación multifactor. El incidente se produjo debido a una intrusión detectada a finales de diciembre de 2026.",
+      "titulo_original": "ZeroTier sufre un hackeo grave: pide eliminar todas las redes, volverlas a crear y reconfigurar todos los equipos",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/zerotier-hackeo-recrear-redes-mfa/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-25T09:37:06.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T11:08:12.132Z"
+    },
+    {
+      "id": "n_b53c2986a4bf29d6",
+      "titulo_es": "Descubren tres fallos de elusión de certificados de cliente en la biblioteca wolfSSL",
+      "resumen_es": "Un investigador de seguridad ha descubierto tres métodos diferentes para sortear la autenticación por certificado de cliente en la biblioteca TLS wolfSSL, utilizada en servidores y dispositivos embebidos. Los problemas permitían que peticiones fallidas alteraran las autoridades de certificación de confianza del servidor. Las vulnerabilidades ya han sido corregidas por los desarrolladores sin la asignación de códigos CVE.",
+      "titulo_original": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+      "url_original": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-25T09:15:38.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T11:08:12.132Z"
+    },
+    {
+      "id": "n_d10cf2ea5592f9e0",
+      "titulo_es": "Analizan los riesgos y beneficios de aislar la domótica local de Internet para ganar privacidad",
+      "resumen_es": "Configurar sistemas domóticos para que funcionen de manera exclusiva dentro de la red local reduce notablemente la fuga de datos hacia servidores externos. Sin embargo, los expertos advierten que esta medida no elimina todos los riesgos, ya que la seguridad de la red propia pasa a ser la única barrera frente a intrusiones en cámaras y sensores inteligentes. Los usuarios deben sopesar la pérdida de funciones remotas frente al control absoluto de su información.",
+      "titulo_original": "¿Es mejor usar la domótica local sin acceso a Internet para mejorar mi privacidad?",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/domotica-local-sin-internet-privacidad-riesgos/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-25T08:05:49.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T11:08:12.132Z"
+    },
+    {
+      "id": "n_959925edd58a1037",
+      "titulo_es": "Una falla en iOS permitía a atacantes cercanos forzar la apertura de archivos PDF por AirDrop",
+      "resumen_es": "Una vulnerabilidad en el manejo de certificados de iOS permitía a un atacante en las proximidades suplantar al propietario de un iPhone y enviar un archivo mediante AirDrop que se abría de forma automática sin interacción del usuario. El fallo afectaba incluso a dispositivos configurados para recibir contenido exclusivamente de contactos. Apple solucionó el problema con el lanzamiento de la actualización iOS 27.3.1.",
+      "titulo_original": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "url_original": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-25T06:53:34.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-114015"
+      ],
+      "fecha_ingesta": "2026-12-25T11:08:12.132Z"
+    },
+    {
+      "id": "n_7817774d5d0affaa",
+      "titulo_es": "Una clave filtrada de Eclipse Adoptium altera brevemente un enlace de descarga de Temurin 17",
+      "resumen_es": "Una cuenta automatizada de Eclipse Adoptium redirigió temporalmente el enlace de descarga para una versión de Linux de su popular kit de desarrollo Java hacia un servidor externo no autorizado. El listado modificado contaba con firmas válidas generadas con una clave de mercado del proyecto que había sido comprometida previamente. El incidente fue solventado pocos minutos después de su detección.",
+      "titulo_original": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+      "url_original": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-25T06:09:38.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T11:08:12.132Z"
+    },
+    {
+      "id": "n_b9ca2ca4fb5a1a14",
+      "titulo_es": "Google descubre una puerta trasera en el paquete anacron incluido en Ubuntu y Debian",
+      "resumen_es": "Investigadores de seguridad de Google han revelado la presencia de una puerta trasera insertada en el paquete anacron de Debian, capaz de ejecutar cargas maliciosas con privilegios de superusuario. La modificación no autorizada afecta a diversas versiones distribuidas para sistemas Linux basadas en este software de tareas programadas. Las autoridades del proyecto ya han sido informadas para mitigar la amenaza.",
+      "titulo_original": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "url_original": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-25T05:46:28.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T11:08:12.132Z"
+    },
+    {
+      "id": "n_c654d154dac8923b",
+      "titulo_es": "Explicación técnica sobre la recomendación de reiniciar el móvil diariamente frente al spyware",
+      "resumen_es": "Diversos especialistas aconsejan apagar y encender los teléfonos inteligentes de forma periódica para dificultar la persistencia de determinadas amenazas de software espía. Este tipo de código malicioso opera a menudo en la memoria RAM del dispositivo, por lo que un reinicio rutinario puede interrumpir temporalmente sus operaciones y limitar la recopilación de datos.",
+      "titulo_original": "Por qué los expertos aconsejan apagar el móvil 5 minutos al día para evitar ciberataques",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/por-que-expertos-recomiendan-apagar-movil-5-minutos-dia-evitar-ciberataques_5142207_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-25T04:00:02.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-25T11:08:12.132Z"
     },
     {
       "id": "n_4a4196c09968c552",
