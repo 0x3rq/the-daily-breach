@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-26T02:18:38.611Z",
+  "lastUpdated": "2026-12-26T08:51:52.686Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,57 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_ae7e46dbea821d3f",
+      "titulo_es": "Un skimmer en WebRTC compromete los datos de tarjetas de más de 32.000 clientes de Supré",
+      "resumen_es": "La cadena minorista australiana Supré ha informado de un ataque de skimming en su pasarela de pago que afectó a más de 32.000 clientes. El código malicioso permaneció activo en la página de pago desde el 10 de noviembre hasta el 24 de diciembre de 2026. Los atacantes habrían interceptado información de tarjetas de crédito durante este periodo.",
+      "titulo_original": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+      "url_original": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-26T06:46:11.000Z",
+      "pais": {
+        "codigo": "AU",
+        "nombre": "Australia"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T08:51:52.686Z"
+    },
+    {
+      "id": "n_892cc2d9aae906ca",
+      "titulo_es": "Un investigador descubre fallos de seguridad que afectan a 37 millones de dispositivos inteligentes de Govee",
+      "resumen_es": "Un investigador de ciberseguridad con sede en Barcelona ha identificado múltiples vulnerabilidades en los sistemas de la marca Govee. Los fallos de seguridad detectados ponen en riesgo potencial a 37 millones de dispositivos inteligentes conectados. La investigación destaca los riesgos de seguridad en el ecosistema de productos de Internet de las Cosas.",
+      "titulo_original": "Un informático descubre desde Barcelona un fallo de seguridad que pone en riesgo 37 millones de dispositivos inteligentes",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/informatico-descubre-desde-barcelona-fallo-seguridad-pone-riesgo-37-millones-dispositivos-inteligentes_7076161_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-26T06:00:00.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T08:51:52.686Z"
+    },
+    {
+      "id": "n_f2cd40aa75224c2b",
+      "titulo_es": "Fraude de cambio de IBAN en facturas: el método de los ciberdelincuentes para desviar pagos corporativos",
+      "resumen_es": "Los ciberdelincuentes utilizan técnicas de suplantación de identidad para modificar los números de cuenta en facturas legítimas de proveedores de confianza. Este tipo de estafa busca desviar los pagos de las empresas hacia cuentas controladas por los atacantes. El fraude afecta directamente a la tesorería de las compañías que no verifican los cambios por canales seguros.",
+      "titulo_original": "La factura es real, pero el IBAN no: así consiguen los ciberdelincuentes robar miles de euros a las empresas",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/factura-es-real-pero-iban-no-asi-consiguen-ciberdelincuentes-robar-miles-euros-empresas_7077330_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-26T06:00:00.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T08:51:52.686Z"
     },
     {
       "id": "n_b1b86a7fbec937cb",
