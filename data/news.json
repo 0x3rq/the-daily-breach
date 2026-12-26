@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-26T19:31:39.825Z",
+  "lastUpdated": "2026-12-26T23:00:12.854Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,23 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_1bf3a492478d2b98",
+      "titulo_es": "La ola de ciberataques pone a prueba el escudo digital del Gobierno",
+      "resumen_es": "Diversos informes señalan que las medidas y presupuestos anunciados para reforzar la ciberseguridad nacional se han encontrado con retrasos en su ejecución y adjudicación. La falta de algunas normativas clave y el volumen de incidentes complican la protección efectiva de las infraestructuras críticas y del sector empresarial. Las fuerzas de seguridad y los organismos de inteligencia afrontan un incremento en la complejidad de las amenazas digitales.",
+      "titulo_original": "La ola de ciberataques desborda el \"escudo digital\" del Gobierno",
+      "url_original": "https://www.eldiario.es/tecnologia/ola-ciberataques-desborda-escudo-digital-gobierno_1_13757653.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-26T20:29:35.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T23:00:12.854Z"
     },
     {
       "id": "n_dbce3177dea4d811",
