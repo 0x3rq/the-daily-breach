@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-26T08:51:52.686Z",
+  "lastUpdated": "2026-12-26T15:25:48.869Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,57 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_832c5d19389e6b32",
+      "titulo_es": "Cómo reducir el rastro digital y proteger la privacidad al navegar por Internet",
+      "resumen_es": "La invisibilidad total en internet es técnicamente inalcanzable debido a la recopilación de datos por parte de operadores y anunciantes. Sin embargo, combinar herramientas como redes virtuales privadas, redes de anonimato y navegadores seguros ayuda a limitar sustancialmente la exposición. El artículo repasa los límites de estas tecnologías y ofrece pautas para dificultar el seguimiento de la actividad en línea.",
+      "titulo_original": "Navegar por Internet siendo invisible, ¿qué tienes que hacer?",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/navegar-invisible-internet-privacidad/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-26T15:04:47.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T15:25:48.869Z"
+    },
+    {
+      "id": "n_8d209055c1c5b5fc",
+      "titulo_es": "Lanzamiento de Kali Linux 2026.4 con cinco nuevas herramientas y entorno GNOME 51",
+      "resumen_es": "La distribución de seguridad Kali Linux ha publicado su última actualización del año, la versión 2026.4. La nueva entrega incorpora cinco herramientas de auditoría y pruebas de intrusión, el entorno de escritorio GNOME 51 y mejoras en el soporte para smartwatches mediante Kali NetHunter. Asimismo, incluye diversas actualizaciones de seguridad para el ecosistema.",
+      "titulo_original": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "url_original": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-26T14:31:40.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T15:25:48.869Z"
+    },
+    {
+      "id": "n_e2f7fc1710f01712",
+      "titulo_es": "Una brecha en el grupo de pagos Nexi expone datos de tarjetas de unas 42.000 transacciones",
+      "resumen_es": "El grupo de pagos italiano Nexi ha sufrido un acceso no autorizado a sus sistemas que permitió a atacantes extraer datos de transacciones de un número limitado de clientes. El incidente, detectado el pasado 10 de diciembre, comprometió detalles de tarjetas bancarias e incluyó códigos de verificación CVV en un pequeño porcentaje de los casos. La compañía ya ha tomado medidas para contener y evaluar el impacto de la brecha.",
+      "titulo_original": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "url_original": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-26T08:47:44.000Z",
+      "pais": {
+        "codigo": "IT",
+        "nombre": "Italia"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T15:25:48.869Z"
     },
     {
       "id": "n_ae7e46dbea821d3f",
