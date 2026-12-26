@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-26T15:25:48.869Z",
+  "lastUpdated": "2026-12-26T19:31:39.825Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,57 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_dbce3177dea4d811",
+      "titulo_es": "La Policía Nacional advierte sobre una táctica en móviles para robar dinero",
+      "resumen_es": "Los ciberdelincuentes continúan buscando métodos para comprometer teléfonos móviles y acceder a datos personales o cuentas bancarias. La Policía Nacional ha emitido alertas sobre tácticas habituales orientadas al robo de dinero y extorsión. Se recomienda a los usuarios revisar sus cuentas ante comportamientos extraños en sus dispositivos.",
+      "titulo_original": "Si tu teléfono móvil comienza a hacer esto revisa corriendo tu cuenta bancaria",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/hace-esto-tu-movil-revisa-rapido-cuenta-bancaria-estafa_5182615_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-26T17:00:02.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Media",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T19:31:39.824Z"
+    },
+    {
+      "id": "n_dd704162d8d25a65",
+      "titulo_es": "Orlando Health confirma interrupciones causadas por un ciberataque de ARTEX con IA",
+      "resumen_es": "El sistema sanitario estadounidense Orlando Health ha confirmado que sus recientes interrupciones operativas se debieron a un ciberataque impulsado por inteligencia artificial denominado ARTEX. Este incidente obligó a la organización a desconectar varios sistemas informáticos de forma preventiva. La brecha afecta a la infraestructura del sector sanitario en Florida.",
+      "titulo_original": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "url_original": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-26T16:49:38.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T19:31:39.824Z"
+    },
+    {
+      "id": "n_ea8530cbf9c9473f",
+      "titulo_es": "Coinbase confirma un ataque en Navidad que resultó en retiros de criptomonedas por 80 millones de dólares",
+      "resumen_es": "La plataforma de intercambio de criptomonedas Coinbase ha confirmado que actores maliciosos explotaron una vulnerabilidad en su sistema durante el día de Navidad. El ataque permitió sustraer fondos corporativos tras detectarse más de 80 millones de dólares en retiros sospechosos. La compañía ya se encuentra investigando el incidente de seguridad.",
+      "titulo_original": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "url_original": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-26T15:32:34.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-26T19:31:39.824Z"
     },
     {
       "id": "n_832c5d19389e6b32",
