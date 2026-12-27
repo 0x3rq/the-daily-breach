@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-27T09:05:43.102Z",
+  "lastUpdated": "2026-12-27T16:05:37.654Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,57 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_f478afc2d3a38b0c",
+      "titulo_es": "Rogers advierte sobre una brecha de datos que afecta a clientes de internet y televisión",
+      "resumen_es": "La compañía de telecomunicaciones Rogers Communications ha alertado a sus usuarios sobre un incidente de seguridad tras detectarse un acceso no autorizado a un sistema interno. La brecha expone información de clientes de servicios de internet y televisión. La empresa ya se encuentra tomando medidas para evaluar el alcance de la afectación.",
+      "titulo_original": "Rogers warns of data breach impacting internet and TV customers",
+      "url_original": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-27T15:37:46.000Z",
+      "pais": {
+        "codigo": "CA",
+        "nombre": "Canadá"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-27T16:05:37.654Z"
+    },
+    {
+      "id": "n_308d68717c0820b2",
+      "titulo_es": "Cuándo merece la pena comprar un NAS para tener copias de seguridad",
+      "resumen_es": "Un dispositivo NAS se convierte en una opción útil cuando se requiere centralizar copias de seguridad desde múltiples equipos en la red local. La conveniencia de adquirir uno depende del flujo de trabajo real y de la cantidad de archivos que se manejan. Para usuarios con necesidades básicas, un disco duro externo o el almacenamiento en nube suelen ser suficientes.",
+      "titulo_original": "Cuándo merece la pena comprar un NAS para tener copias de seguridad",
+      "url_original": "https://www.redeszone.net/noticias/redes/cuando-merece-pena-comprar-nas-copias-seguridad/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-27T15:04:22.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-27T16:05:37.654Z"
+    },
+    {
+      "id": "n_dea1b54cb0b23118",
+      "titulo_es": "Consejos de seguridad para la compra y configuración de dispositivos inteligentes",
+      "resumen_es": "Al adquirir aparatos IoT para el hogar es fundamental revisar las políticas de actualización del fabricante y la reputación de la marca. Se recomienda configurar contraseñas robustas, verificar el doble factor de autenticación y aislar estos gadgets en una red separada. Un dispositivo desprotegido puede comprometer la seguridad de toda la red doméstica.",
+      "titulo_original": "Seguridad al comprar dispositivos inteligentes: todo lo que debes tener en cuenta",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/seguridad-comprar-dispositivos-inteligentes/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-27T10:34:46.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-27T16:05:37.654Z"
     },
     {
       "id": "n_8b4fe212e68d4abd",
