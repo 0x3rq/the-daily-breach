@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-26T23:00:12.854Z",
+  "lastUpdated": "2026-12-27T09:05:43.102Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,57 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_8b4fe212e68d4abd",
+      "titulo_es": "Alternativas digitales para evitar dar el número de tarjeta en reservas online y prevenir cargos no deseados",
+      "resumen_es": "El uso de tarjetas prepago y servicios intermediarios se presenta como una solución eficaz para proteger los datos bancarios al realizar reservas en internet. Estas herramientas evitan la exposición directa de información financiera sensible ante posibles brechas o cargos fraudulentos. La medida busca minimizar los riesgos asociados al comercio electrónico.",
+      "titulo_original": "Alternativas digitales a dar tu número de tarjeta cuando haces una reserva para evitar cargos no deseados",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/alternativas-digitales-numero-tarjeta-reserva-online_5169463_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-27T07:03:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-27T09:05:43.102Z"
+    },
+    {
+      "id": "n_d352a3b4937e1328",
+      "titulo_es": "Un descuido en los permisos de enlaces compartidos en la nube puede exponer información privada",
+      "resumen_es": "Compartir enlaces en la nube sin revisar adecuadamente los permisos de acceso puede dejar documentos confidenciales expuestos durante meses. Este error común facilita el acceso no autorizado a información privada sin que los usuarios sean conscientes del riesgo. La revisión periódica de la configuración de privacidad es fundamental para evitar filtraciones.",
+      "titulo_original": "El descuido habitual que puede facilitar un ciberataque y exponer tu información privada sin que te des cuenta",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/descuido-habitual-facilitar-ciberataque-exponer-informacion-privada_7077240_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-27T05:01:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-27T09:05:43.102Z"
+    },
+    {
+      "id": "n_0384430a47c02c2d",
+      "titulo_es": "Telefónica y la Policía Nacional prueban nueva tecnología para proteger comunicaciones críticas",
+      "resumen_es": "Telefónica y la Policía Nacional han puesto en marcha una prueba piloto para asegurar las comunicaciones frente a futuros ciberataques. Las pruebas se están llevando a cabo entre dos centros de datos situados en El Escorial y Canillas, en Madrid. Esta iniciativa busca reforzar la infraestructura frente a amenazas avanzadas.",
+      "titulo_original": "Telefónica y la Policía Nacional prueban una tecnología para proteger sus comunicaciones de futuros ciberataques",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/telefonica-policia-nacional-prueban-tecnologia-proteger-sus-comunicaciones-futuros-ciberataques_7077264_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-27T04:01:00.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-27T09:05:43.102Z"
     },
     {
       "id": "n_1bf3a492478d2b98",
