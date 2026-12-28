@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-28T07:06:15.479Z",
+  "lastUpdated": "2026-12-28T17:42:46.257Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,431 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_9bcaf571f7b7e7c4",
+      "titulo_es": "Ciberataque contra conferencia de hackers en Hamburgo envía alertas de seguridad falsas",
+      "resumen_es": "Un ataque cibernético dirigido a la 40.ª edición del Chaos Communication Congress (40C3) en Hamburgo envió correos fraudulentos en alemán e inglés a los asistentes. Los mensajes falsos alertaban sobre supuestas amenazas de seguridad en el evento. Las autoridades y los organizadores investigan el origen de la campaña de suplantación.",
+      "titulo_original": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees",
+      "url_original": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-28T17:15:00.000Z",
+      "pais": {
+        "codigo": "DE",
+        "nombre": "Alemania"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:15.814Z"
+    },
+    {
+      "id": "n_4992e6b346a413bb",
+      "titulo_es": "Guía para verificar la correcta restauración de copias de seguridad",
+      "resumen_es": "Contar con un mensaje de copia correcta no garantiza la recuperación efectiva de los archivos ante un incidente. Los expertos recuerdan que es necesario realizar pruebas de restauración en entornos aislados para comprobar que los datos son legibles y las aplicaciones arrancan correctamente. Una copia que no se ha restaurado previamente es solo una teoría y no una prueba de respaldo.",
+      "titulo_original": "Cómo puedes comprobar la restauración de copias de seguridad y ver si están disponibles al 100%",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/comprobar-restauracion-copia-seguridad/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-28T17:14:37.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:15.814Z"
+    },
+    {
+      "id": "n_1601dee3a8acf977",
+      "titulo_es": "Coinbase confirma incidente de seguridad tras el robo de 84 millones de dólares en Navidad",
+      "resumen_es": "La plataforma de criptomonedas Coinbase sufrió una brecha de seguridad durante el día de Navidad que resultó en el robo de más de 80 millones de dólares en activos digitales. La compañía ha confirmado el incidente y se encuentra evaluando el impacto y los vectores de acceso utilizados. Este ataque representa uno de los robos de criptomonedas más sonados de la temporada festiva.",
+      "titulo_original": "Coinbase confirms security incident after $84 million stolen on Christmas Day",
+      "url_original": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-28T16:45:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:15.814Z"
+    },
+    {
+      "id": "n_25cd586db4c24d28",
+      "titulo_es": "Atacantes de React2Shell roban clave maestra de LiteLLM y crean una llave virtual millonaria",
+      "resumen_es": "Investigadores de ciberseguridad han detallado una campaña dirigida contra infraestructuras de inteligencia artificial para robar credenciales y comprometer cuentas en la nube. Durante los ataques, los actores maliciosos lograron sustraer la clave maestra de LiteLLM y generar una clave virtual con un presupuesto de un millón de dólares. La actividad fue detectada y analizada por la división de seguridad de Broadcom.",
+      "titulo_original": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+      "url_original": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T16:27:40.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:15.814Z"
+    },
+    {
+      "id": "n_4f0ea43b164b5f1a",
+      "titulo_es": "Hackers introducen código malicioso en nueve versiones de AdalFlow en PyPI",
+      "resumen_es": "Actores maliciosos lograron publicar nueve versiones troyanizadas de la biblioteca de Python adalflow en el repositorio PyPI en cuestión de horas. Las versiones afectadas incluían un robacredenciales diseñado para sustraer claves de API de inteligencia artificial, credenciales en la nube y claves SSH de los sistemas afectados. El incidente subraya los crecientes riesgos de seguridad en la cadena de suministro de software de IA.",
+      "titulo_original": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+      "url_original": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T16:09:24.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:15.814Z"
+    },
+    {
+      "id": "n_574c930342af3379",
+      "titulo_es": "Campaña CryRaster oculta instalador de RAT para Windows en el logotipo SVG de paquetes npm",
+      "resumen_es": "Investigadores de seguridad han descubierto una sofisticada campaña de malware denominada CryRaster que utiliza paquetes npm aparentemente inofensivos para distribuir un troyano de acceso remoto. El código malicioso se divide entre varios paquetes para eludir los controles de seguridad y ensamblarse en el sistema de la víctima. Los paquetes afectados ya han sido retirados del repositorio oficial.",
+      "titulo_original": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+      "url_original": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T16:04:50.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:15.814Z"
+    },
+    {
+      "id": "n_49fdd605ecb553e7",
+      "titulo_es": "Google prohíbe el uso de Gemini para descifrar esquemas criptográficos",
+      "resumen_es": "Google ha comenzado a implementar nuevas salvaguardas en sus modelos de inteligencia artificial Gemini para evitar su uso en la ruptura de sistemas criptográficos. La medida sigue los pasos adoptados previamente por Anthropic y OpenAI para restringir el uso indebido de la tecnología generativa. La política de uso prohibido se ha actualizado explícitamente para impedir que la IA reduzca la seguridad de esquemas de cifrado.",
+      "titulo_original": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
+      "url_original": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T15:47:05.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Media",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:15.814Z"
+    },
+    {
+      "id": "n_3f6abbc5b364413f",
+      "titulo_es": "Mistral AI sufre una brecha de seguridad y pide a los usuarios rotar sus credenciales",
+      "resumen_es": "La empresa de inteligencia artificial Mistral AI, con sede en París, notificó a sus clientes sobre una brecha de seguridad ocurrida tras un acceso no autorizado a sus entornos Vibe sandboxes a principios de noviembre. La compañía ha instado a todos los usuarios afectados a cambiar y rotar sus credenciales de acceso de forma inmediata. La investigación del incidente sigue su curso para determinar el alcance total del acceso.",
+      "titulo_original": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url_original": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-28T15:45:22.000Z",
+      "pais": {
+        "codigo": "FR",
+        "nombre": "Francia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:15.814Z"
+    },
+    {
+      "id": "n_9582152fbbfece64",
+      "titulo_es": "Anthropic retira el escáner del sistema en su aplicación Claude tras las críticas de privacidad",
+      "resumen_es": "Anthropic ha desactivado un mecanismo de huella digital de dispositivos en la aplicación de escritorio de Claude para Windows y macOS. La medida se tomó después de que un investigador descubriera un extenso módulo de recopilación de datos denominado Umber Finch. Este mecanismo generó una fuerte reacción negativa entre los usuarios por cuestiones de privacidad.",
+      "titulo_original": "Anthropic removes Claude app system scanner after privacy backlash",
+      "url_original": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-28T15:23:54.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:36.338Z"
+    },
+    {
+      "id": "n_dd47c738f7add23d",
+      "titulo_es": "Un destacado bufete de abogados francés confirma haber sufrido un ciberataque",
+      "resumen_es": "Un bufete de abogados en Francia, que ha representado a figuras como el fundador de Telegram Pavel Durov y el ex presidente Nicolas Sarkozy, confirmó un ciberataque. El incidente se hizo público después de que un grupo de ransomware reclamara la autoría del ataque. La firma se encuentra evaluando el impacto de la brecha en sus sistemas.",
+      "titulo_original": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
+      "url_original": "https://therecord.media/france-cyberattack-ransomware-anubis",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-28T14:45:00.000Z",
+      "pais": {
+        "codigo": "FR",
+        "nombre": "Francia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ransomware",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:36.338Z"
+    },
+    {
+      "id": "n_0791b0e2b5bd5f80",
+      "titulo_es": "Microsoft desactivará la autenticación básica en Exchange Online por defecto a partir de enero",
+      "resumen_es": "Microsoft ha advertido a sus clientes que comenzará a deshabilitar la autenticación básica SMTP para Exchange Online de forma predeterminada a finales de enero de 2027. La medida busca mejorar la seguridad general de las cuentas corporativas frente a ataques de fuerza bruta y credenciales comprometidas. Los administradores deben migrar a métodos de autenticación modernos antes de la fecha límite.",
+      "titulo_original": "Microsoft to disable Exchange Online basic auth by default in January",
+      "url_original": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-28T14:39:18.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:36.338Z"
+    },
+    {
+      "id": "n_37103eed9316a0ed",
+      "titulo_es": "Reevaluación de las predicciones de ciberseguridad: ¿cumplió 2026 las expectativas?",
+      "resumen_es": "Un análisis retrospectivo sobre las tendencias de ciberseguridad proyectadas para 2026 muestra qué previsiones se aceleraron y cuáles se estancaron. El informe destaca el impacto real de la inteligencia artificial en el sector, señalando que transformó el panorama sin alterar los fundamentos de la seguridad. El estudio ofrece una perspectiva sobre la evolución de las amenazas durante el año.",
+      "titulo_original": "Re-Evaluating the Cyber Crystal Ball: Did 2026 Live Up to Expectations?",
+      "url_original": "https://www.darkreading.com/threat-intelligence/cyber-crystal-ball-2026-expectation",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-28T14:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:36.338Z"
+    },
+    {
+      "id": "n_9fd0660c0887b457",
+      "titulo_es": "Microsoft Teams permite a los administradores bloquear extensiones de archivos personalizadas",
+      "resumen_es": "Los administradores de Microsoft Teams ya pueden modificar la lista de extensiones de archivos asociadas con riesgos de seguridad según las políticas corporativas. Esta nueva función permite adaptar las restricciones de transferencia de archivos para cumplir con los requisitos específicos de cada organización. El objetivo es mitigar la propagación de amenazas a través de la plataforma de colaboración.",
+      "titulo_original": "Microsoft Teams now lets admins block custom file extensions",
+      "url_original": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-28T13:28:56.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:36.338Z"
+    },
+    {
+      "id": "n_2debd9d5b5748a06",
+      "titulo_es": "La empresa de alarmas ADT pide a sus clientes en España que cambien sus credenciales tras un ciberataque",
+      "resumen_es": "La compañía de seguridad ADT ha solicitado a sus usuarios en España que actualicen sus claves de acceso tras sufrir un incidente de ciberseguridad. La empresa aseguró que el error de configuración que permitió el acceso ya ha sido corregido. Asimismo, informaron que se han reforzado los procedimientos internos de identificación y seguridad.",
+      "titulo_original": "La empresa de alarmas ADT pide a sus clientes en España que cambien sus claves tras un ciberataque",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/empresa-alarmas-adt-pide-clientes-espana-cambien-claves-tras-ciberataque_7078226_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-28T13:03:38.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:36.338Z"
+    },
+    {
+      "id": "n_ab42d85396559c21",
+      "titulo_es": "Un ciberataque contra el ayuntamiento de Cracovia interrumpe los servicios municipales y pagos de aparcamiento",
+      "resumen_es": "Un ataque informático dirigido a la administración de Cracovia, la segunda ciudad más grande de Polonia, ha paralizado la mayoría de sus servicios electrónicos. Los ciudadanos enfrentan dificultades para tramitar documentos oficiales, realizar pagos y acceder al transporte público. Las autoridades municipales trabajan para restablecer los sistemas afectados.",
+      "titulo_original": "Cyberattack on Krakow disrupts parking payments, municipal services",
+      "url_original": "https://therecord.media/krakow-poland-cyberattack-outages",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-28T13:00:00.000Z",
+      "pais": {
+        "codigo": "PL",
+        "nombre": "Polonia"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:36.338Z"
+    },
+    {
+      "id": "n_da45d5d3ef0ea4ea",
+      "titulo_es": "El gigante editorial académico Springer Nature sufre un ciberataque",
+      "resumen_es": "La editorial académica Springer Nature ha desconectado varios de sus sistemas y plataformas digitales tras detectar un ciberataque en Nochebuena. La compañía se encuentra investigando el alcance del incidente junto con expertos en seguridad. Por el momento, algunos servicios en línea permanecen interrumpidos mientras continúan las labores de análisis.",
+      "titulo_original": "Academic publishing giant Springer Nature hit by cyberattack",
+      "url_original": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-28T12:23:41.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:36.338Z"
+    },
+    {
+      "id": "n_fcd12dc7422604a9",
+      "titulo_es": "Graves incidentes de seguridad en ZeroTier y Shelly exponen los riesgos de la domótica en la nube",
+      "resumen_es": "Recientes incidentes de seguridad en las plataformas ZeroTier y Shelly han obligado a los fabricantes a recomendar el restablecimiento de redes y el cambio masivo de contraseñas. Estos sucesos ponen de manifiesto la vulnerabilidad de los sistemas domóticos que dependen de servicios en la nube de terceros. Los expertos aconsejan reforzar el control local para mitigar riesgos similares.",
+      "titulo_original": "Los hackeos a ZeroTier y Shelly me han convencido: así blindo mi domótica para no depender de la nube",
+      "url_original": "https://www.redeszone.net/noticias/hogar/hackeos-zerotier-shelly-domotica-control-local/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-28T12:04:12.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:41.533Z"
+    },
+    {
+      "id": "n_4cc5ee1940d3eb8b",
+      "titulo_es": "Vodafone sufre un ciberataque que afecta a su negocio digital en el Reino Unido",
+      "resumen_es": "La filial británica de telecomunicaciones Vodafone ha confirmado un ciberataque que ha comprometido información limitada de algunos de sus clientes. Los usuarios afectados han sido notificados directamente por correo electrónico. La compañía se encuentra investigando el alcance exacto del incidente.",
+      "titulo_original": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
+      "url_original": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-28T09:57:23.000Z",
+      "pais": {
+        "codigo": "GB",
+        "nombre": "Reino Unido"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:41.533Z"
+    },
+    {
+      "id": "n_5430fa5ad4bd3e41",
+      "titulo_es": "Un ciberataque a la DGT paraliza la matriculación y entrega de vehículos en España",
+      "resumen_es": "Un ciberataque contra la Dirección General de Tráfico ha interrumpido sus servicios telemáticos, bloqueando las operaciones de matriculación y transferencia. Este parón está retrasando la entrega de miles de vehículos a los compradores en pleno periodo de alta actividad comercial. El sector del automóvil lamenta el impacto de la incidencia en el cierre del ejercicio.",
+      "titulo_original": "El'apagón' digital de la DGT por un ciberataque paraliza la entrega de vehículos",
+      "url_original": "https://www.eldiario.es/motor/tecnologia/apagon-digital-dgt-ciberataque-paraliza-entrega-vehiculos_1_13761320.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-28T09:33:37.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:41.533Z"
+    },
+    {
+      "id": "n_33024e28a4161b60",
+      "titulo_es": "Detectan un nuevo troyano de acceso remoto en Rust bautizado como ZR agent para espiar Windows",
+      "resumen_es": "El grupo de ciberdelincuencia UAC-0184 está empleando una nueva herramienta maliciosa escrita en Rust conocida como ZR agent. Este malware permite vigilar de forma continua la actividad de los usuarios en equipos Windows, incluyendo documentos abiertos y chats. La amenaza fue descubierta tras campañas de infección recientes detectadas a finales de diciembre.",
+      "titulo_original": "Están usando una nueva amenaza que permite hackear Windows y espiar a los usuarios y controlar los equipos",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/zr-agent-malware-windows/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-28T09:06:01.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:41.533Z"
+    },
+    {
+      "id": "n_249f3643d3be4c97",
+      "titulo_es": "Una brecha de seguridad en Blackboard provoca una caída global en su plataforma de aprendizaje",
+      "resumen_es": "Una brecha de seguridad en el sistema Blackboard ha ocasionado una interrupción global del servicio que afecta a usuarios en América, Europa, Oriente Medio, África y Asia-Pacífico. La incidencia también ha impactado a la nube gubernamental de la compañía en Estados Unidos. Los equipos técnicos trabajan en la resolución del problema y la restauración de la plataforma.",
+      "titulo_original": "Blackboard Breach Triggers Global Learning Platform Outage",
+      "url_original": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-28T09:04:53.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:41.533Z"
+    },
+    {
+      "id": "n_f794d5554d49fbdd",
+      "titulo_es": "Aviso de vulnerabilidad crítica por reflexión insegura en Apache ActiveMQ Classic",
+      "resumen_es": "Se ha identificado una vulnerabilidad de severidad crítica por reflexión insegura en las versiones 5.x y 6.x de Apache ActiveMQ Classic. Un atacante remoto sin autenticación podría llegar a ejecutar código arbitrario si tiene acceso a un conector WebSocket habilitado. Los desarrolladores recomiendan actualizar urgentemente el software a las versiones corregidas.",
+      "titulo_original": "Reflexión insegura en ActiveMQ Classic de Apache",
+      "url_original": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/reflexion-insegura-en-activemq-classic-de-apache",
+      "fuente": "INCIBE-CERT",
+      "fecha_publicacion": "2026-12-28T09:01:11.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:41.533Z"
+    },
+    {
+      "id": "n_9a171c0f50347d25",
+      "titulo_es": "Meta fija finales de 2027 para completar la protección postcuántica en WhatsApp",
+      "resumen_es": "Meta ha comenzado a desplegar cifrado híbrido postcuántico en los chats individuales de WhatsApp para proteger las comunicaciones frente a futuros descifrados mediante computación cuántica. La compañía prevé extender estas medidas de seguridad a más superficies y plataformas durante el primer semestre de 2027. El proceso completo de mitigación se alargará hasta finales de dicho año.",
+      "titulo_original": "Meta indica que WhatsApp no estará preparado para los ataques del futuro hasta final de 2027",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/whatsapp-cifrado-postcuantico-meta-2027/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-28T08:04:52.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:41.533Z"
+    },
+    {
+      "id": "n_4f1bc1b0aff9f3f3",
+      "titulo_es": "Un tribunal holandés prohíbe la venta de gafas inteligentes de Meta por motivos de privacidad",
+      "resumen_es": "La justicia de Países Bajos ha ordenado la prohibición de las ventas de las gafas inteligentes de Meta en el país. El tribunal considera que el uso de estos dispositivos con cámaras integradas puede provocar violaciones de privacidad a gran escala. La medida responde a los riesgos estructurales detectados en la protección de datos personales.",
+      "titulo_original": "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns",
+      "url_original": "https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-28T07:50:08.000Z",
+      "pais": {
+        "codigo": "NL",
+        "nombre": "Países Bajos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:41.533Z"
+    },
+    {
+      "id": "n_7e95831135813b1e",
+      "titulo_es": "NACEX advierte de un ciberataque que pudo exponer documentos de identidad y direcciones de clientes",
+      "resumen_es": "La empresa de mensajería exprés NACEX ha sufrido un ciberataque que podría haber comprometido datos sensibles de sus usuarios, incluyendo números de DNI y direcciones postales. Los equipos técnicos de la compañía se encuentran investigando el alcance exacto del incidente de seguridad. Hasta el momento se evalúan los daños para determinar cuántos clientes han resultado afectados por esta exposición de información personal.",
+      "titulo_original": "NACEX alerta de un ciberataque que ha podido exponer los DNI y las direcciones de sus clientes",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/nacex-alerta-ciberataque-ha-podido-exponer-dni-direcciones-clientes_7078169_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-28T07:30:16.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T17:42:46.257Z"
     },
     {
       "id": "n_fe5e5d7699d51489",
