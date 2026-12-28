@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-27T20:38:01.482Z",
+  "lastUpdated": "2026-12-28T07:06:15.479Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,110 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_fe5e5d7699d51489",
+      "titulo_es": "Una vulnerabilidad crítica en Cacti permite crear cuentas de administrador sin autenticación",
+      "resumen_es": "Un fallo de seguridad detectado en las versiones de Cacti entre la 1.2.0 y la 1.2.31 permite a usuarios no autenticados crear cuentas de administrador permanente. El error se manifiesta en configuraciones específicas de Nginx con PHP-FPM que no validan la existencia del archivo solicitado. Los administradores deben aplicar los parches publicados en el repositorio oficial del proyecto.",
+      "titulo_original": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+      "url_original": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T05:46:55.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T07:06:15.479Z"
+    },
+    {
+      "id": "n_05659b62cb5c4a19",
+      "titulo_es": "La teleco canadiense Rogers sufre su segunda filtración de datos en lo que va de año",
+      "resumen_es": "Ciberdelincuentes lograron acceder a un sistema interno de la compañía Rogers que almacena información de clientes de internet y televisión en tres provincias de Canadá. Este incidente representa la segunda brecha de seguridad que la empresa de telecomunicaciones comunica públicamente durante este año. Las autoridades y la compañía investigan el alcance de la exposición de datos.",
+      "titulo_original": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
+      "url_original": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-28T05:41:08.000Z",
+      "pais": {
+        "codigo": "CA",
+        "nombre": "Canadá"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T07:06:15.479Z"
+    },
+    {
+      "id": "n_c9236509423e6aa4",
+      "titulo_es": "Intrusos acceden a los espacios de trabajo en la nube de Mistral AI",
+      "resumen_es": "Una empresa de inteligencia artificial sufrió el acceso no autorizado a un número limitado de sus entornos temporales de trabajo a principios de noviembre. El incidente pudo exponer código fuente proveniente de repositorios de GitHub y archivos subidos por los usuarios para tareas de asistencia técnica. La compañía notificó de forma privada a los clientes afectados mientras evalúa la total resolución del caso.",
+      "titulo_original": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+      "url_original": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T04:34:56.000Z",
+      "pais": {
+        "codigo": "FR",
+        "nombre": "Francia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T07:06:15.479Z"
+    },
+    {
+      "id": "n_7554ecbe47e372d1",
+      "titulo_es": "Detectan una vulnerabilidad crítica de ejecución remota de código en Apache ActiveMQ",
+      "resumen_es": "Un fallo grave en el intermediario de mensajes Apache ActiveMQ Classic permite a atacantes no autenticados ejecutar código en instalaciones con conectores WebSocket habilitados. El proyecto ha publicado las versiones corregidas 5.19.13 y 6.4.1 para mitigar la amenaza. Se recomienda a los administradores actualizar los servidores afectados de manera urgente.",
+      "titulo_original": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+      "url_original": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T04:16:20.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T07:06:15.479Z"
+    },
+    {
+      "id": "n_6b6899539012a119",
+      "titulo_es": "Halo desconecta su plataforma de gestión tras la publicación de un exploit sin autenticación",
+      "resumen_es": "La compañía Halo ha desactivado temporalmente su plataforma alojada de gestión de servicios profesionales tras hacerse público un código de explotación para HaloPSA. La vulnerabilidad permite a los atacantes ejecutar código de forma remota en los servidores sin necesidad de iniciar sesión. MSPs y equipos de TI utilizan habitualmente esta herramienta para la gestión de incidencias y facturación.",
+      "titulo_original": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "url_original": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T03:49:24.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-28T07:06:15.479Z"
+    },
+    {
+      "id": "n_a7016433e97b5adc",
+      "titulo_es": "Una vulnerabilidad en Vim permite ejecutar comandos al abrir archivos de texto maliciosos",
+      "resumen_es": "El editor de texto Vim sufre una vulnerabilidad que posibilita la ejecución de comandos del sistema operativo al abrir archivos especialmente diseñados, eludiendo las restricciones de seguridad configuradas. El proyecto ha lanzado el parche 9.2.1608 para solucionar este fallo clasificado con alta gravedad. Los usuarios de versiones vulnerables deben actualizar el software lo antes posible.",
+      "titulo_original": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
+      "url_original": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T03:04:29.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-160591"
+      ],
+      "fecha_ingesta": "2026-12-28T07:06:15.479Z"
     },
     {
       "id": "n_77701c97e932ccf6",
