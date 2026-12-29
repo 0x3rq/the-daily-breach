@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-29T01:16:48.127Z",
+  "lastUpdated": "2026-12-29T08:33:04.247Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,195 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_61c646f9a13470ce",
+      "titulo_es": "El gigante de la automatización industrial Phoenix Contact sufre un ciberataque",
+      "resumen_es": "La empresa alemana Phoenix Contact ha desconectado sus sistemas informáticos tras sufrir un robo de datos. El incidente apunta a una preparación para un posible ataque de ransomware. Los equipos técnicos trabajan en la evaluación de los daños y la recuperación de la infraestructura.",
+      "titulo_original": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
+      "url_original": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-29T08:22:46.000Z",
+      "pais": {
+        "codigo": "DE",
+        "nombre": "Alemania"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:02.105Z"
+    },
+    {
+      "id": "n_706ac1002f012978",
+      "titulo_es": "Citrix sufre una brecha de seguridad y pide a sus clientes rotar credenciales",
+      "resumen_es": "Citrix ha advertido a sus usuarios que los atacantes lograron acceder a su servicio en la nube Endpoint Management en Nochebuena. Durante el asalto, sustrajeron datos confidenciales, incluyendo credenciales y claves API. Se recomienda encarecidamente a los afectados renovar todas las claves de acceso de inmediato.",
+      "titulo_original": "Citrix discloses breach, urges customers to rotate credentials",
+      "url_original": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-29T08:14:58.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:02.105Z"
+    },
+    {
+      "id": "n_bb9e9b75010e6edc",
+      "titulo_es": "Un atacante explota Ansible Galaxy y compromete tokens de GitHub",
+      "resumen_es": "Un atacante ejecutó código en los servidores de Ansible Galaxy y accedió a su base de datos para obtener tokens OAuth de GitHub y credenciales administrativas. El registro público de Ansible permanece fuera de servicio tras detectarse la intrusión. La investigación apunta a que también habrían quedado expuestas claves de Amazon Web Services.",
+      "titulo_original": "Un atacante aprovecha una vulnerabilidad y pone en riesgo tokens de GitHub",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/ansible-galaxy-ataque-tokens-github/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-29T08:06:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:02.105Z"
+    },
+    {
+      "id": "n_342f77946780c1c8",
+      "titulo_es": "Explotan activamente una vulnerabilidad crítica de gravedad máxima en ByteDance UI-TARS",
+      "resumen_es": "Se ha detectado la explotación activa de una falla de seguridad con puntuación CVSS 10.0 en el agente de inteligencia artificial ByteDance UI-TARS. La vulnerabilidad permite la ejecución arbitraria de comandos debido a una falta de autenticación en una función crítica. Afecta a tres paquetes npm que aún no cuentan con parche oficial.",
+      "titulo_original": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+      "url_original": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T07:50:25.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-81735"
+      ],
+      "fecha_ingesta": "2026-12-29T08:33:02.105Z"
+    },
+    {
+      "id": "n_456897b9712a47f6",
+      "titulo_es": "Halo confirma ataques activos aprovechando una vulnerabilidad zero-day en servidores HaloPSA",
+      "resumen_es": "La plataforma HaloPSA ha advertido sobre el uso activo de una falla crítica de seguridad denominada Halo2Shell en instancias autohospedadas. Los atacantes están explotando la vulnerabilidad zero-day en servidores que aún no han sido actualizados. Las versiones alojadas en la nube de la compañía ya se encuentran parcheadas.",
+      "titulo_original": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "url_original": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T04:18:04.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:02.105Z"
+    },
+    {
+      "id": "n_3bc5bd7cdf774012",
+      "titulo_es": "Una brecha en Lantern VPN expone claves de firma de Android y Linux",
+      "resumen_es": "La red VPN Lantern mantuvo expuesta una clave de firma para su aplicación de Android tras sufrir una brecha de seguridad en diciembre. Las descargas directas de APK en su canal oficial todavía utilizan dicha firma en una versión de prueba reciente. No existen evidencias públicas de que se haya utilizado la clave para distribuir actualizaciones maliciosas.",
+      "titulo_original": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+      "url_original": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T04:07:44.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:02.105Z"
+    },
+    {
+      "id": "n_25292a9e203e600b",
+      "titulo_es": "Citrix confirma robo de datos de clientes en su servicio cloud Endpoint Management",
+      "resumen_es": "Un atacante vulneró el servicio en la nube Citrix Endpoint Management y copió información confidencial de los usuarios. Aunque el robo afectó directamente a un grupo específico de clientes, la compañía aconseja a todos los usuarios rotar sus credenciales. La plataforma almacena secretos corporativos utilizados para la gestión de dispositivos.",
+      "titulo_original": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation",
+      "url_original": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T03:48:40.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:02.105Z"
+    },
+    {
+      "id": "n_2eedbe0bb410e440",
+      "titulo_es": "PaperCut lanza parches urgentes tras ataques que encadenan cuatro vulnerabilidades",
+      "resumen_es": "La compañía PaperCut ha publicado actualizaciones de seguridad para sus programas de gestión de impresión NG y MF. Los atacantes lograron encadenar hasta cuatro vulnerabilidades para ejecutar código de manera remota en servidores expuestos a internet. Se han registrado ataques dirigidos limitados que motivaron el lanzamiento de los parches.",
+      "titulo_original": "PaperCut Ships Urgent Patches After Attackers Chain Up to 4 Flaws for Remote Code Execution",
+      "url_original": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T03:36:54.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:02.105Z"
+    },
+    {
+      "id": "n_507c76e35e2e8a71",
+      "titulo_es": "El impacto de otorgar objetivos autónomos a la inteligencia artificial en ciberseguridad",
+      "resumen_es": "Los atacantes utilizan sistemas de inteligencia artificial capaces de ejecutar campañas automatizadas completas, desde la búsqueda de vulnerabilidades hasta la explotación y adaptación de código sin intervención humana. Mientras tanto, los equipos de defensa suelen emplear agentes de IA limitados a tareas individuales como resumir avisos o buscar firmas. Esta asimetría operativa plantea nuevos retos para la contención de amenazas en tiempo real.",
+      "titulo_original": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+      "url_original": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T03:18:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:04.247Z"
+    },
+    {
+      "id": "n_4421ce592d73d19d",
+      "titulo_es": "Atacantes comprometen Ansible Galaxy para robar tokens OAuth de GitHub de los usuarios",
+      "resumen_es": "Ciberdelincuentes lograron vulnerar el registro público Ansible Galaxy y subieron colecciones maliciosas diseñadas para ejecutarse en sus servidores. El código malicioso recopila tokens de acceso de GitHub OAuth de los usuarios registrados en la plataforma. Esta brecha afecta a los equipos que confían en este repositorio para descargar código de automatización compartido.",
+      "titulo_original": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens",
+      "url_original": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T03:17:05.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:04.247Z"
+    },
+    {
+      "id": "n_cd012c811f7ff589",
+      "titulo_es": "Mailcow advierte sobre ataques activos contra una vulnerabilidad en SOGo que expone buzones",
+      "resumen_es": "Los responsables de mailcow han emitido una alerta tras detectarse ataques dirigidos a un fallo en SOGo, el servicio de correo web y calendario integrado por defecto en la plataforma. La vulnerabilidad permite a actores maliciosos leer archivos internos sin autenticación, exponiendo información que concede acceso a todos los buzones del servidor. Los equipos afectados deben aplicar las actualizaciones de seguridad disponibles con urgencia.",
+      "titulo_original": "mailcow Warns of Attacks Targeting SOGo Flaw That Can Expose Every Mailbox on a Server",
+      "url_original": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T03:01:25.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T08:33:04.247Z"
     },
     {
       "id": "n_c3b4ffbcb00f4c52",
