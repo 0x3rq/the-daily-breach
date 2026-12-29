@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-29T08:33:04.247Z",
+  "lastUpdated": "2026-12-29T16:58:20.098Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,467 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_8c3ab011ef7d20a1",
+      "titulo_es": "Wyoming declara el estado de emergencia tras una oleada de ciberataques",
+      "resumen_es": "El estado de Wyoming ha declarado el estado de emergencia tras sufrir múltiples incidentes cibernéticos recientes que afectaron a los sistemas gubernamentales. La medida busca movilizar recursos para reforzar la seguridad y responder a la crisis. Esta decisión subraya la creciente presión sobre la infraestructura pública local.",
+      "titulo_original": "Wyoming declares state of emergency after flood of cyberattacks",
+      "url_original": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-29T16:32:43.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:57:41.932Z"
+    },
+    {
+      "id": "n_c31ad91e91a56981",
+      "titulo_es": "Google confirma el robo del código del modelo de inteligencia artificial Gemini 4 en un ciberataque navideño",
+      "resumen_es": "Google ha revelado que un atacante desconocido aprovechó unas credenciales de empleado para vulnerar un entorno de pruebas en la nube. Durante los días de Navidad, el intruso logró sustraer copias del código fuente de los modelos Gemini 4 Hydrogen y Carbon. La compañía investiga el incidente para determinar el alcance total de la brecha.",
+      "titulo_original": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+      "url_original": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T16:11:48.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:57:41.932Z"
+    },
+    {
+      "id": "n_de87d45eda48046e",
+      "titulo_es": "Anthropic elimina un módulo oculto de rastreo en Claude Desktop y desactiva código similar en móviles",
+      "resumen_es": "Anthropic ha retirado un módulo intrusivo integrado discretamente en la aplicación de escritorio de Claude y ha anunciado planes para eliminarlo en Android e iOS. La empresa describió el mecanismo como una prueba piloto para la prevención de fraude que afectó a menos del diez por ciento de los usuarios. La compañía aseguró que está tomando medidas para abordar la preocupación generada.",
+      "titulo_original": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+      "url_original": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T16:11:45.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:57:41.932Z"
+    },
+    {
+      "id": "n_809908d1d23c763b",
+      "titulo_es": "Una vulnerabilidad de escape de máquinas virtuales en QEMU obliga a reiniciar servidores privados virtuales",
+      "resumen_es": "Los clientes del proveedor alemán netcup deben apagar y encender físicamente sus servidores virtuales para aplicar un parche contra una grave vulnerabilidad en QEMU. El fallo permite que un atacante con privilegios administrativos en una máquina virtual ejecute código en el sistema host subyacente. Los reinicios lógicos realizados desde el interior del servidor no son suficientes para solucionar el problema.",
+      "titulo_original": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren't Enough",
+      "url_original": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T16:07:53.000Z",
+      "pais": {
+        "codigo": "DE",
+        "nombre": "Alemania"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:57:41.932Z"
+    },
+    {
+      "id": "n_bcc0bd04d583f161",
+      "titulo_es": "Un atacante penetra en el entorno de pruebas de Google y accede a dos modelos de inteligencia artificial",
+      "resumen_es": "Un intruso informático logró explotar una vulnerabilidad vinculada a las credenciales de un empleado de Google. Como resultado, consiguió sustraer copias de los modelos de inteligencia artificial Gemini 4 Hydrogen y Gemini 4 Carbon desde un entorno de pruebas. Google confirmó la intrusión tras detectar el acceso no autorizado a sus sistemas aislados.",
+      "titulo_original": "Testing environment for two AI models penetrated by attacker, Google says",
+      "url_original": "https://therecord.media/google-gemini-cyberattack-ai",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-29T15:45:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:57:41.932Z"
+    },
+    {
+      "id": "n_f4b9785fb07af4b4",
+      "titulo_es": "Anthropic confirma que el recolector de datos oculto en Claude afectó a menos del diez por ciento de los usuarios",
+      "resumen_es": "Anthropic confirmó la eliminación de un mecanismo de huella digital de dispositivos presente en la aplicación Claude Desktop y aseguró que borrará todos los datos recopilados durante la prueba. El código formaba parte de un experimento de prevención de fraude que impactó a una pequeña fracción de cuentas gratuitas y de pago. La organización aclaró que la herramienta ya ha sido completamente desactivada.",
+      "titulo_original": "Hidden Claude Code data collector used on less than 10% of users",
+      "url_original": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-29T14:43:10.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:57:41.932Z"
+    },
+    {
+      "id": "n_42e23def283d45fa",
+      "titulo_es": "Tres riesgos clave en la adopción de inteligencia artificial que las empresas deben corregir de inmediato",
+      "resumen_es": "La rápida implementación de herramientas de inteligencia artificial ha ampliado la superficie de ataque empresarial debido a servidores MCP inseguros y agentes con privilegios excesivos. Los ciberdelincuentes están buscando activamente explotar estas debilidades en los entornos corporativos actuales. Los expertos recomiendan tomar medidas correctivas urgentes para mitigar posibles brechas.",
+      "titulo_original": "3 AI Adoption Risks That Can Be Corrected — If You Act Now",
+      "url_original": "https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-29T14:30:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:57:41.932Z"
+    },
+    {
+      "id": "n_5c81b3c668925733",
+      "titulo_es": "La paradoja de la prevención de crisis: pánico, preparación y la ausencia de incidentes mayores",
+      "resumen_es": "Un análisis sobre la gestión de riesgos destaca que la principal lección de eventos históricos como el efecto Y2K no es la falta de fallos, sino cómo la acción temprana logró contenerlos. Ante la inminente transición hacia la criptografía poscuántica, los expertos recalcan la necesidad de mantener esa misma disciplina preventiva. La preparación anticipada sigue siendo la clave para evitar desastres a gran escala.",
+      "titulo_original": "Panic, Prepare & Nothing Happens: The Paradox of Crisis Prevention",
+      "url_original": "https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-29T14:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:57:41.932Z"
+    },
+    {
+      "id": "n_a867c9b175e64475",
+      "titulo_es": "Una brecha en Citrix expone credenciales de gestión de dispositivos de clientes",
+      "resumen_es": "Citrix informó que un atacante irrumpió en uno de sus servicios en nube en Nochebuena y robó datos de clientes. El incidente podría haber expuesto contraseñas y claves organizativas utilizadas para administrar teléfonos y portátiles de empleados. La compañía se encuentra investigando el alcance de la exposición de credenciales.",
+      "titulo_original": "Citrix says breach exposed customers’ device management credentials",
+      "url_original": "https://therecord.media/citrix-cyberattack-breach-cloud",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-29T13:30:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:01.758Z"
+    },
+    {
+      "id": "n_6728a53f02e685c1",
+      "titulo_es": "Yale New Haven Health pagará 7 millones de dólares por fallos de seguridad que causaron una brecha",
+      "resumen_es": "Los fiscales generales de Nueva York, Connecticut y Massachusetts acordaron un pago de siete millones de dólares con el sistema de salud académico. La sanción deriva de un incidente en 2025 que afectó a casi seis millones de pacientes, provocado por la desactivación temporal de la autenticación multifactor en una VPN.",
+      "titulo_original": "Yale New Haven Health to pay $7 million for cybersecurity failings leading to 2025 breach",
+      "url_original": "https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-29T13:27:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:01.758Z"
+    },
+    {
+      "id": "n_6fec3bddfdc3d9c7",
+      "titulo_es": "Conversaciones con CISO: Entrevista a James Blake",
+      "resumen_es": "Un análisis y entrevista de perfil con el experto británico en ciberseguridad James Blake. El artículo explora su trayectoria y visión dentro del sector de la gestión de la seguridad de la información. Se trata de un contenido de divulgación y contexto profesional.",
+      "titulo_original": "CISO Conversations: James Blake, CISO of CISOs",
+      "url_original": "https://www.securityweek.com/ciso-conversations-james-blake-ciso-of-cisos/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-29T13:02:30.000Z",
+      "pais": {
+        "codigo": "GB",
+        "nombre": "Reino Unido"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:01.758Z"
+    },
+    {
+      "id": "n_c9a6ef880560b07d",
+      "titulo_es": "Rusia detiene a un ejecutivo de ciberseguridad sospechoso de espionaje para Ucrania",
+      "resumen_es": "El Servicio Federal de Seguridad de Rusia arrestó al máximo responsable de una empresa de ciberseguridad nacional. Las autoridades le acusan de haber utilizado su acceso profesional a redes informáticas para realizar labores de espionaje en favor de Ucrania. La investigación sigue su curso bajo acusaciones de traición.",
+      "titulo_original": "Russia arrests cybersecurity executive suspected of spying for Ukraine",
+      "url_original": "https://therecord.media/russia-ukraine-cyber-arrest-fsb",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-29T13:00:00.000Z",
+      "pais": {
+        "codigo": "RU",
+        "nombre": "Rusia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberespionaje",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:01.758Z"
+    },
+    {
+      "id": "n_de7af41a0586752a",
+      "titulo_es": "Una nueva falla en el kernel de Linux permite sortear reglas de cortafuegos IPv6",
+      "resumen_es": "Investigadores de seguridad demostraron una vulnerabilidad en el núcleo de Linux, bautizada como BunkerBuster, que afecta al tráfico IPv6. El fallo permite que solicitudes externas alcancen servicios como SSH a pesar de estar bloqueados por las propias reglas del cortafuegos del servidor. Requiere una actualización de seguridad específica para mitigar el riesgo.",
+      "titulo_original": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+      "url_original": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T12:46:39.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-157642"
+      ],
+      "fecha_ingesta": "2026-12-29T16:58:01.758Z"
+    },
+    {
+      "id": "n_5e9c3f8a389005dc",
+      "titulo_es": "La DGT bloquea el acceso a su web por tareas de actualización tras sufrir un ciberataque",
+      "resumen_es": "La Dirección General de Tráfico interrumpió el acceso a su portal digital debido a un ciberataque que afectó a servicios clave de matriculación y pago de multas. El sitio oficial muestra mensajes de mantenimiento técnico mientras se intenta restablecer la plataforma de forma progresiva. El organismo no ha concretado una fecha definitiva para la normalización total.",
+      "titulo_original": "La DGT bloquea el acceso a su web por \"tareas de actualización\" tras el ciberataque",
+      "url_original": "https://www.eldiario.es/motor/tecnologia/web-dgt-cae-ciberataque_1_13764241.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-29T12:39:40.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:01.758Z"
+    },
+    {
+      "id": "n_9b064897a592f374",
+      "titulo_es": "Laravel Livewire corrige una vulnerabilidad crítica de ejecución remota de código",
+      "resumen_es": "Los responsables del framework Livewire para Laravel han publicado parches de seguridad para solucionar un fallo crítico. La vulnerabilidad, rastreada bajo el identificador de GitHub GHSA-cj62-77f8-5j8p, podría permitir a atacantes no autenticados ejecutar código PHP remoto. Se recomienda a los desarrolladores actualizar de inmediato.",
+      "titulo_original": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+      "url_original": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T12:31:15.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:01.758Z"
+    },
+    {
+      "id": "n_ca9850e7629c14c1",
+      "titulo_es": "Red Hat suspende Ansible Galaxy tras una brecha de seguridad",
+      "resumen_es": "Red Hat ha desconectado temporalmente su plataforma comunitaria Ansible Galaxy mientras investiga un incidente de seguridad reportado recientemente por una firma externa. La compañía trabaja para esclarecer el alcance del acceso no autorizado detectado en el servicio. Los detalles sobre datos comprometidos se darán a conocer conforme avance la auditoría.",
+      "titulo_original": "Red Hat takes Ansible Galaxy offline following security breach",
+      "url_original": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-29T12:28:42.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:01.758Z"
+    },
+    {
+      "id": "n_be18a232f8b69f2f",
+      "titulo_es": "Un marco defensivo para mitigar los ataques impulsados por agentes de IA",
+      "resumen_es": "Los atacantes están delegando procesos de intrusión completos en software automatizado mediante marcos ofensivos basados en agentes de inteligencia artificial. Estos agentes escanean sistemas, prueban vulnerabilidades y evalúan resultados de manera continuada bajo la coordinación de un planificador. Esta evolución táctica exige nuevas estrategias defensivas para contrarrestar amenazas automatizadas y persistentes.",
+      "titulo_original": "A Defensive Framework to Mitigate Agentic Attacks",
+      "url_original": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T12:15:11.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:13.091Z"
+    },
+    {
+      "id": "n_2bd19f0e36a1be73",
+      "titulo_es": "OpenSSH 10.7 prioriza la criptografía poscuántica e introduce numerosos arreglos",
+      "resumen_es": "El proyecto OpenSSH ha lanzado la versión 10.7, que modifica sus valores predeterminados hacia la criptografía poscuántica y deja de generar claves Ed25519 por defecto en favor de ECDSA P-384. Esta actualización incorpora además un número histórico de correcciones de errores y mejoras internas de seguridad. Afecta a administradores de sistemas y usuarios que gestionan conexiones seguras mediante SSH.",
+      "titulo_original": "OpenSSH 10.7 prioriza la criptografía poscuántica y llega con un aluvión de correcciones",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/openssh-10-7-poscuantica-correcciones/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-29T12:04:03.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:13.091Z"
+    },
+    {
+      "id": "n_d64f7e627609de26",
+      "titulo_es": "CISA advierte sobre la explotación activa de vulnerabilidades en SonicWall, Movable Type y Rocket Software",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de Infraestructuras de Estados Unidos ha añadido tres fallos de seguridad a su catálogo de vulnerabilidades explotadas conocidas. Los problemas afectan a dispositivos SonicWall SMA 1000, Six Apart Movable Type y Rocket Terminal Emulator. Se insta a las organizaciones a aplicar los parches con urgencia para evitar brechas.",
+      "titulo_original": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
+      "url_original": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-29T12:03:05.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:13.091Z"
+    },
+    {
+      "id": "n_04b170fb41f68a87",
+      "titulo_es": "Cinco claves para identificar vulnerabilidades ocultas en equipos con Windows",
+      "resumen_es": "El mantenimiento deficiente del sistema operativo, el uso de software sin soporte como Windows 10 y una configuración negligente exponen los equipos a ataques informáticos. Las recomendaciones incluyen revisar la versión del sistema, mantener las aplicaciones actualizadas y comprobar el estado de herramientas como el antivirus y el escritorio remoto. Estas medidas ayudan a mitigar riesgos cotidianos de seguridad.",
+      "titulo_original": "5 claves para saber si tu Windows puede ser vulnerable a ataques y no lo sabías",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/claves-windows-vulnerable-ataques/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-29T11:07:13.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:13.091Z"
+    },
+    {
+      "id": "n_e7e5ba8153ba69e4",
+      "titulo_es": "Corea del Norte alcanza un récord histórico con más de 6.500 millones de euros robados en criptomonedas",
+      "resumen_es": "El Servicio Nacional de Inteligencia de Corea del Sur ha alertado de que Pionyang sustrajo más de 6.550 millones de euros en criptomonedas durante 2026 a través de ataques a diversas plataformas extranjeras. Esta campaña forma parte de la estrategia del régimen para eludir sanciones internacionales, destacando operaciones masivas contra empresas como Binance.",
+      "titulo_original": "Corea del Norte bate su récord con más de 6.500 millones de euros robados en criptomonedas en 2026, según Seúl",
+      "url_original": "https://www.eldiario.es/tecnologia/corea-norte-bate-record-6-500-millones-euros-robados-criptomonedas-2026-seul_1_13763886.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-29T11:06:26.000Z",
+      "pais": {
+        "codigo": "KR",
+        "nombre": "Corea del Sur"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:13.091Z"
+    },
+    {
+      "id": "n_8870d47363dd2bd2",
+      "titulo_es": "Microsoft Defender presenta fallos al bloquear sitios maliciosos en dispositivos iPhone con iOS 27",
+      "resumen_es": "Microsoft ha confirmado que los usuarios de iPhone que han actualizado a iOS 27 pueden acceder a sitios web maliciosos que previamente habían sido bloqueados por los equipos de TI mediante Microsoft Defender for Endpoint Web Protection. El fallo afecta temporalmente a la protección web en entornos corporativos móviles de Apple. Se espera una solución técnica por parte de los fabricantes.",
+      "titulo_original": "Microsoft Defender fails to block malicious sites on iPhones",
+      "url_original": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-29T10:56:50.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:13.091Z"
+    },
+    {
+      "id": "n_0e400fe3fefcb30f",
+      "titulo_es": "El servicio en nube de Citrix sufre una brecha tras explotarse una vulnerabilidad conocida en Apache",
+      "resumen_es": "Un atacante vulneró el servicio de gestión de puntos finales en la nube de Citrix mediante la explotación de un fallo conocido en Apache Axis, logrando sustraer datos de clientes. El incidente subraya el riesgo asociado a la falta de actualización rápida en componentes de terceros utilizados por infraestructuras corporativas. La compañía afectada trabaja en la contención del impacto.",
+      "titulo_original": "Citrix Cloud Service Hacked via Known Apache Vulnerability",
+      "url_original": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-29T10:50:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:13.091Z"
+    },
+    {
+      "id": "n_341a54d59d9a7d58",
+      "titulo_es": "Explotan en un día una vulnerabilidad de día cero denominada Halo2Shell en HaloPSA",
+      "resumen_es": "Los ciberdelincuentes han comenzado a explotar activamente una vulnerabilidad de día cero en HaloPSA apenas un día después de su divulgación pública. Aunque las instancias alojadas en la nube ya han sido parcheadas por el proveedor, las implementaciones locales o autohospedadas siguen expuestas a ataques. Se recomienda actualizar los despliegues propios de forma inmediata.",
+      "titulo_original": "HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure",
+      "url_original": "https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-29T10:25:43.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:13.091Z"
+    },
+    {
+      "id": "n_ab77e0d68a72e77f",
+      "titulo_es": "CISA confirma la explotación activa de vulnerabilidad de autenticación en SonicWall",
+      "resumen_es": "La CISA ha confirmado que una falla de omisión de autenticación en dispositivos SonicWall ya está siendo explotada en ataques cibernéticos. Las agencias federales de Estados Unidos han recibido la orden de asegurar sus sistemas afectados urgentemente. La brecha requiere la aplicación inmediata de los parches oficiales de seguridad.",
+      "titulo_original": "CISA confirms SonicWall auth bypass now exploited in attacks",
+      "url_original": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-29T09:16:32.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:20.098Z"
+    },
+    {
+      "id": "n_697315861a68c4d0",
+      "titulo_es": "Investigadores logran acceso root remoto en antenas de Starlink mediante red local",
+      "resumen_es": "Estudiantes de la Universidad Técnica de Viena han demostrado una cadena de ataques capaces de obtener control total y acceso root sin restricciones en terminales de usuario de Starlink a través de la red local. El fallo permitía la explotación remota sin manipulación física del hardware. SpaceX implementó mitigaciones rápidamente tras recibir la notificación de seguridad.",
+      "titulo_original": "Hackean la antena de Starlink desde la red local con acceso root sin restricciones",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/antena-starlink-exploit-remoto-root/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-29T09:04:49.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:20.098Z"
+    },
+    {
+      "id": "n_52943b2c3cf8ffd7",
+      "titulo_es": "PaperCut lanza parches urgentes para corregir zero-days explotados activamente",
+      "resumen_es": "PaperCut ha solucionado siete vulnerabilidades de seguridad, alertando de que los atacantes han encadenado hasta cuatro de ellas para lograr ejecución remota de código. Las fallas estaban siendo utilizadas activamente en ataques informáticos antes del despliegue de las actualizaciones. Se recomienda a los administradores aplicar los parches con la máxima urgencia.",
+      "titulo_original": "PaperCut Rolls Out Patches for Exploited Zero-Days",
+      "url_original": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-29T08:42:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T16:58:20.098Z"
     },
     {
       "id": "n_61c646f9a13470ce",
