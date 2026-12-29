@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-29T16:58:20.098Z",
+  "lastUpdated": "2026-12-29T22:31:09.159Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,112 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_78b87d37d63a4c3a",
+      "titulo_es": "Sony notifica a los jugadores que sus datos podrían usarse para entrenar inteligencia artificial",
+      "resumen_es": "Sony actualizó discretamente su política de privacidad para permitir el uso de los datos personales de los clientes de PlayStation en el entrenamiento de sistemas de inteligencia artificial. Esta modificación afecta potencialmente a la privacidad de los usuarios de la plataforma de videojuegos. La compañía ha comenzado a notificar formalmente a los jugadores sobre esta medida meses después del cambio en sus condiciones.",
+      "titulo_original": "Sony notifies players their data may be used for AI training, months after changing privacy policy",
+      "url_original": "https://therecord.media/playstation-privacy-policy-ai",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-29T19:45:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T22:31:09.159Z"
+    },
+    {
+      "id": "n_0e645039714e81f2",
+      "titulo_es": "Hackers explotan una vulnerabilidad crítica RCE en el agente de IA de ByteDance",
+      "resumen_es": "Ciberdelincuentes están explotando activamente una vulnerabilidad crítica de ejecución remota de comandos en UI-TARS, el proyecto de agente de inteligencia artificial de código abierto de ByteDance. El fallo permite a atacantes no autenticados ejecutar comandos en los sistemas afectados. Las organizaciones que utilicen este software deben aplicar parches o medidas de mitigación urgentes.",
+      "titulo_original": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "url_original": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-29T19:17:32.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-81735"
+      ],
+      "fecha_ingesta": "2026-12-29T22:31:09.159Z"
+    },
+    {
+      "id": "n_2c44cbcd5c5e9b87",
+      "titulo_es": "Google revela que sufrió un ciberataque durante las festividades navideñas",
+      "resumen_es": "Google informó a través de un documento regulatorio que sufrió una intrusión informática en un entorno de pruebas en la nube durante los días 24 y 25 de diciembre. Un atacante aprovechó las credenciales comprometidas de un empleado para sustraer copias del código de dos modelos de inteligencia artificial de Gemini. El incidente afectó a un entorno independiente y no comprometió los sistemas de producción principales.",
+      "titulo_original": "Google revela que sufrió un ciberataque los pasados 24 y 25 de diciembre",
+      "url_original": "https://www.eldiario.es/tecnologia/google-revela-sufrio-ciberataque-pasados-24-25-diciembre_1_13765220.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-29T17:46:41.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T22:31:09.159Z"
+    },
+    {
+      "id": "n_a921e091ecb744cf",
+      "titulo_es": "Google sufre un ciberataque navideño con el robo de código fuente de sus IA Gemini",
+      "resumen_es": "La compañía tecnológica Google reconoció haber sufrido un acceso no autorizado a sus sistemas en plena Navidad. Los atacantes lograron robar copias del código fuente correspondientes a dos modelos de su inteligencia artificial Gemini tras comprometer credenciales internas. Por el momento, la empresa no ha especificado el volumen exacto de código sustraído ni las partes afectadas.",
+      "titulo_original": "Google sufre un ciberataque en Navidad y le roban código de dos modelos de su IA Gemini",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/google-sufre-ciberataque-navidad-roban-codigo-dos-modelos-su-ia-gemini_7078837_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-29T17:30:23.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T22:31:09.159Z"
+    },
+    {
+      "id": "n_f901c502e9a2e8fa",
+      "titulo_es": "Detectan una nueva vulnerabilidad grave llamada BunkerBuster en el kernel de Linux",
+      "resumen_es": "Investigadores de seguridad han descubierto una segunda vulnerabilidad en el kernel de Linux, denominada BunkerBuster y registrada como CVE-2026-157642, que afecta al tráfico IPv6. El fallo permite que conexiones externas salten los cortafuegos y alcancen servicios como SSH que deberían estar bloqueados. Principales distribuciones como Ubuntu, Debian, Red Hat y Amazon Linux todavía carecen de parches estables para corregirlo.",
+      "titulo_original": "Nuevo fallo de seguridad en el kernel de Linux: afecta a IPv6 y su nombre es BunkerBuster",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/bunkerbuster-kernel-linux-cortafuegos-ipv6/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-29T17:01:58.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-157642"
+      ],
+      "fecha_ingesta": "2026-12-29T22:31:09.159Z"
+    },
+    {
+      "id": "n_656fb6683595766d",
+      "titulo_es": "Dos estudiantes universitarios hackean una antena Starlink y obtienen una recompensa de SpaceX",
+      "resumen_es": "Dos estudiantes de Viena lograron tomar el control del sistema operativo de una terminal satelital Starlink comprada de segunda mano. Este hallazgo demostró una vulnerabilidad física y lógica en el hardware de las antenas de la compañía aeroespacial. Gracias a su descubrimiento responsable, SpaceX les otorgó una recompensa de 100.000 dólares dentro de su programa de reporte de fallos.",
+      "titulo_original": "Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty",
+      "url_original": "https://therecord.media/starlink-hack-vienna-students",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-29T16:45:00.000Z",
+      "pais": {
+        "codigo": "AT",
+        "nombre": "Austria"
+      },
+      "relevancia": "Media",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T22:31:09.159Z"
     },
     {
       "id": "n_8c3ab011ef7d20a1",
