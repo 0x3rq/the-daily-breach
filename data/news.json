@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-28T17:42:46.257Z",
+  "lastUpdated": "2026-12-29T01:16:48.127Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,125 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_c3b4ffbcb00f4c52",
+      "titulo_es": "Japón suspende servicios online tras una brecha en el Portal My Number",
+      "resumen_es": "La Agencia Digital de Japón ha revelado un incidente de ciberseguridad que implicó un acceso no autorizado a los sistemas de aplicaciones gubernamentales. Este fallo ha puesto en riesgo la información personal de unas 300.000 personas. Como medida de precaución, se han suspendido temporalmente varios servicios online oficiales.",
+      "titulo_original": "Japan suspends some online services after My Number Portal breach",
+      "url_original": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-28T22:51:08.000Z",
+      "pais": {
+        "codigo": "JP",
+        "nombre": "Japón"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T01:16:46.954Z"
+    },
+    {
+      "id": "n_969cc6d00b169af3",
+      "titulo_es": "Blackboard confirma una brecha de seguridad tras una caída global de su plataforma educativo",
+      "resumen_es": "La compañía Blackboard ha confirmado que tuvo que desconectar su servicio de Sistema de Gestión de Aprendizaje tras sufrir una brecha de seguridad. Este incidente afectó directamente a diversos entornos de clientes a nivel global. La compañía se encuentra trabajando en la resolución del problema y en la restauración segura de los servicios.",
+      "titulo_original": "Blackboard confirms security breach behind global LMS outage",
+      "url_original": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-28T21:37:41.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T01:16:46.954Z"
+    },
+    {
+      "id": "n_da746692348b554c",
+      "titulo_es": "HaloPSA insta a los usuarios de despliegues locales a desconectarse ante ataques zero-day",
+      "resumen_es": "Los ciberdelincuentes están explotando activamente una vulnerabilidad crítica en plataformas HaloPSA autoalojadas que no han sido parcheadas. La alerta se emitió después de que el código de explotación estuviera disponible públicamente en internet. Los proveedores de servicios de TI afectados deben desconectar sus sistemas para mitigar el riesgo.",
+      "titulo_original": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "url_original": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-28T19:59:35.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T01:16:46.954Z"
+    },
+    {
+      "id": "n_761fe952185b6e72",
+      "titulo_es": "La Universidad de Arizona aplaza sus clases tras sufrir un ciberataque",
+      "resumen_es": "Un ciberataque ha obligado a la Universidad de Arizona a apagar la mayoría de los sistemas de su campus. Como consecuencia directa de la incidencia, la institución ha tenido que retrasar el inicio de las clases de invierno. Los equipos técnicos continúan evaluando el alcance y recuperando la normalidad de la red.",
+      "titulo_original": "University of Arizona delays classes after cyberattack",
+      "url_original": "https://therecord.media/arizona-cyberattack-university-ai",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-28T19:15:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T01:16:46.954Z"
+    },
+    {
+      "id": "n_42e497a13746593b",
+      "titulo_es": "Un ciberataque interrumpe el acceso a cientos de revistas científicas",
+      "resumen_es": "Springer Nature, una de las editoriales científicas más grandes del mundo, ha sufrido un ciberataque que ha dejado sus plataformas fuera de servicio. La compañía ha indicado que, según los datos preliminares, no hay evidencias de que los registros de investigación se hayan visto comprometidos. El incidente afecta temporalmente a la consulta de publicaciones académicas.",
+      "titulo_original": "Cyberattack disrupts access to hundreds of scientific journals",
+      "url_original": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-28T18:59:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T01:16:46.954Z"
+    },
+    {
+      "id": "n_7b0a30b8be2bd8a2",
+      "titulo_es": "Guía sobre por qué evitar la nube en cámaras de vigilancia y apostar por el control local",
+      "resumen_es": "Diversos incidentes de seguridad y brechas en servicios en nube han puesto de relieve los riesgos de exponer las cámaras de vigilancia a internet. Expertos en redes recomiendan utilizar protocolos locales como RTSP y ONVIF integrados en sistemas propios para proteger la privacidad. Esta alternativa permite mantener el control de las grabaciones sin depender de servidores de terceros.",
+      "titulo_original": "Por qué no deberías usar la nube de tu cámara de vigilancia y cómo pasar al control local",
+      "url_original": "https://www.redeszone.net/tutoriales/domotica/camaras-vigilancia-local-home-assistant-rtsp-onvif/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-28T18:05:39.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T01:16:46.954Z"
+    },
+    {
+      "id": "n_85af79e74ebee913",
+      "titulo_es": "Las webs de Nature sufren un ciberataque y permanecen fuera de servicio",
+      "resumen_es": "Las plataformas digitales de Nature, una de las referencias científicas internacionales más importantes, han quedado inaccesibles debido a un ciberataque. En las páginas afectadas solo se muestra un aviso de servicio no disponible de forma temporal. Los equipos responsables trabajan para esclarecer el suceso y restablecer la normalidad.",
+      "titulo_original": "Las webs de Nature, una de las mayores referencias científicas, sufren un ciberataque y permanecen fuera de servicio",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/las-webs-nature-mayores-referencias-cientificas-sufren-ciberataque-permanecen-fuera-servicio_7078474_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-28T17:42:34.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T01:16:46.954Z"
     },
     {
       "id": "n_9bcaf571f7b7e7c4",
@@ -53,6 +172,23 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-28T17:42:15.814Z"
+    },
+    {
+      "id": "n_38d99e058ae28099",
+      "titulo_es": "Resumen semanal de ciberseguridad: zero-days, brechas y ataques destacados",
+      "resumen_es": "Repaso a los incidentes de ciberseguridad más relevantes de la semana a nivel internacional. Se abordan casos recientes que incluyen vulnerabilidades críticas, ataques a organizaciones y fallos en herramientas corporativas. El análisis destaca cómo los atacantes continúan aprovechando fallos de software para infiltrarse en redes críticas.",
+      "titulo_original": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+      "url_original": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-28T17:00:39.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T01:16:46.954Z"
     },
     {
       "id": "n_1601dee3a8acf977",
@@ -206,6 +342,23 @@
       "categoria": "Regulación",
       "cve": [],
       "fecha_ingesta": "2026-12-28T17:42:36.338Z"
+    },
+    {
+      "id": "n_6d3f92b81276034a",
+      "titulo_es": "Un recorrido por el hacktivismo en Estados Unidos",
+      "resumen_es": "Expertos en el panorama de amenazas analizan el estado actual del hacktivismo en Estados Unidos en un nuevo episodio especializado. El debate aborda la definición precisa de estas actividades y detalla qué organizaciones deben prestar atención a este fenómeno. Se ofrece una visión general sobre las motivaciones y el impacto de estos grupos en el país.",
+      "titulo_original": "A Tour of Hacktivism in the United States",
+      "url_original": "https://www.darkreading.com/cyber-risk/tour-of-hacktivism-united-states",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-28T14:30:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-29T01:16:48.127Z"
     },
     {
       "id": "n_37103eed9316a0ed",
