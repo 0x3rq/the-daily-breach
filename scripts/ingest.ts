@@ -6,10 +6,10 @@ import { parseEnv } from "node:util";
 import type { FeedArticle, NewsArticle, NewsData } from "../src/types/news";
 import { ConfigError, FEEDS, loadConfig, type FeedSource, type IngestConfig } from "./lib/config";
 import { articleId, DedupeIndex } from "./lib/dedupe";
-import { isFatalLlmError, LlmApiError, summarizeArticles } from "./lib/llm";
+import { isFatalLlmError, LlmApiError, summarizeArticles, type ProcessedItem } from "./lib/llm";
 import { fetchFeedXml, parseFeed } from "./lib/rss";
 import { toNewsArticle } from "./lib/schemas";
-import { emptyStore, mergeArticles, readStore, writeStoreAtomic } from "./lib/store";
+import { emptyStore, mergeArticles, readStore, writeStoreAtomic, type SourceAddition } from "./lib/store";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -92,15 +92,30 @@ function errorMessage(error: unknown): string {
   return String(error);
 }
 
+interface CollectResult {
+  candidates: FeedArticle[];
+  stats: FeedStat[];
+  /** Fuentes adicionales detectadas en esta ejecución para candidatas ya incluidas. */
+  attachedSources: Map<string, FeedArticle[]>;
+  /** Coberturas nuevas para noticias ya presentes en el histórico. */
+  historyCoverage: Map<string, FeedArticle[]>;
+}
+
 /**
  * Descarga todos los feeds en paralelo (aislando fallos con allSettled),
  * aplica ventana temporal, límite por feed y deduplicación.
+ *
+ * Además de descartar duplicados exactos, conserva los enlaces de coberturas
+ * del mismo incidente: si una entrada es casi idéntica a otra candidata de esta
+ * ejecución se adjunta como fuente de esa noticia; si coincide con una noticia
+ * guardada, se añade a sus `fuentes` en lugar de perder el enlace.
  */
 async function collectCandidates(
   config: IngestConfig,
   index: DedupeIndex,
   now: Date,
-): Promise<{ candidates: FeedArticle[]; stats: FeedStat[] }> {
+  existingIds: Set<string>,
+): Promise<CollectResult> {
   const cutoff = now.getTime() - config.maxAgeDays * DAY_MS;
 
   const settled = await Promise.allSettled(
@@ -116,6 +131,10 @@ async function collectCandidates(
 
   const stats: FeedStat[] = [];
   const candidates: FeedArticle[] = [];
+  const attachedSources = new Map<string, FeedArticle[]>();
+  const historyCoverage = new Map<string, FeedArticle[]>();
+  /** id de candidata o cobertura actual -> id de la candidata principal en esta ejecución. */
+  const sourceToPrimary = new Map<string, string>();
 
   for (let feedIndex = 0; feedIndex < FEEDS.length; feedIndex += 1) {
     const feed = FEEDS[feedIndex];
@@ -161,28 +180,49 @@ async function collectCandidates(
         stat.duplicates += 1;
         continue;
       }
-      if (index.findSimilarTitle(item.title)) {
-        stat.duplicates += 1;
-        continue;
-      }
 
-      // Añadimos al índice en el acto para deduplicar también dentro de esta ejecución.
-      index.add(item.url, item.title);
-      candidates.push({
+      const article: FeedArticle = {
         id: articleId(item.url),
         titulo_original: item.title,
         url_original: item.url,
         fuente: feed.name,
         fecha_publicacion: new Date(publishedAt).toISOString(),
         extracto_original: item.summary,
-      });
+      };
+
+      const match = index.findSimilarTitleMatch(item.title);
+      if (match) {
+        stat.duplicates += 1;
+        if (match.ref && sourceToPrimary.has(match.ref)) {
+          const primaryId = sourceToPrimary.get(match.ref)!;
+          const list = attachedSources.get(primaryId);
+          if (list) list.push(article);
+          else attachedSources.set(primaryId, [article]);
+          index.add(item.url, item.title, article.id);
+          sourceToPrimary.set(article.id, primaryId);
+          continue;
+        }
+        if (match.ref && existingIds.has(match.ref)) {
+          const list = historyCoverage.get(match.ref);
+          if (list) list.push(article);
+          else historyCoverage.set(match.ref, [article]);
+          index.add(item.url, item.title, match.ref);
+          continue;
+        }
+        continue;
+      }
+
+      // Añadimos al índice en el acto para deduplicar también dentro de esta ejecución.
+      index.add(item.url, item.title, article.id);
+      sourceToPrimary.set(article.id, article.id);
+      candidates.push(article);
       stat.candidates += 1;
     }
   }
 
   // Los feeds ya vienen ordenados por fecha; reordenamos el conjunto por si acaso.
   candidates.sort((a, b) => Date.parse(b.fecha_publicacion) - Date.parse(a.fecha_publicacion));
-  return { candidates, stats };
+  return { candidates, stats, attachedSources, historyCoverage };
 }
 
 function printStats(stats: FeedStat[], candidates: FeedArticle[], config: IngestConfig, deferred: number): void {
@@ -249,12 +289,43 @@ async function run(): Promise<number> {
     );
   }
 
-  const index = new DedupeIndex(
-    (existing?.articles ?? []).map((article) => ({ url: article.url_original, title: article.titulo_original, demo: article.demo })),
-    config.dedupeThreshold,
-  );
+  const existingArticles = existing?.articles ?? [];
+  const indexEntries = existingArticles.flatMap((article) => {
+    const entries = [
+      { url: article.url_original, title: article.titulo_original, demo: article.demo, ref: article.id },
+    ];
+    for (const source of article.fuentes ?? []) {
+      if (source.url === article.url_original) continue;
+      entries.push({
+        url: source.url,
+        title: source.titular_original ?? article.titulo_original,
+        demo: article.demo,
+        ref: article.id,
+      });
+    }
+    return entries;
+  });
+  const index = new DedupeIndex(indexEntries, config.dedupeThreshold);
+  const existingIds = new Set(existingArticles.filter((article) => !article.demo).map((article) => article.id));
 
-  const { candidates, stats } = await collectCandidates(config, index, now);
+  const { candidates, stats, attachedSources, historyCoverage } = await collectCandidates(
+    config,
+    index,
+    now,
+    existingIds,
+  );
+  const sourceAdditions: SourceAddition[] = [];
+  for (const [articleId, sources] of historyCoverage) {
+    for (const source of sources) {
+      sourceAdditions.push({
+        articleId,
+        medio: source.fuente,
+        url: source.url_original,
+        titular_original: source.titulo_original,
+        fecha_publicacion: source.fecha_publicacion,
+      });
+    }
+  }
   const toProcess = candidates.slice(0, config.maxNewPerRun);
   const deferred = Math.max(0, candidates.length - toProcess.length);
   printStats(stats, candidates, config, deferred);
@@ -270,15 +341,35 @@ async function run(): Promise<number> {
     return 0;
   }
 
+  const expandSources = (item: ProcessedItem): FeedArticle[] => {
+    const ordered: FeedArticle[] = [];
+    const seenIds = new Set<string>();
+    const add = (source: FeedArticle) => {
+      if (seenIds.has(source.id)) return;
+      seenIds.add(source.id);
+      ordered.push(source);
+    };
+    add(item.input);
+    for (const source of item.sources) add(source);
+    for (const source of item.sources) {
+      for (const extra of attachedSources.get(source.id) ?? []) add(extra);
+    }
+    return ordered;
+  };
+
   if (toProcess.length === 0) {
-    // Sin noticias nuevas, pero puede haber noticias caducadas que retirar.
+    // Sin noticias nuevas, pero puede haber fuentes nuevas o noticias caducadas.
     const pruned = mergeArticles(existing ?? emptyStore(), [], new Date(), {
       retentionDays: config.retentionDays,
+      sourceAdditions,
     });
     if (pruned.changed) {
       await writeStoreAtomic(config.dataFile, pruned.data);
+      const extras: string[] = [];
+      if (pruned.sourcesAdded > 0) extras.push(`${pruned.sourcesAdded} fuentes nuevas en noticias existentes`);
+      if (pruned.removedExpired > 0) extras.push(`${pruned.removedExpired} noticias caducadas retiradas (más de ${config.retentionDays} días)`);
       log(
-        `Sin noticias nuevas; se retiraron ${pruned.removedExpired} noticias caducadas (más de ${config.retentionDays} días). Total histórico: ${pruned.data.articles.length}.`,
+        `Sin noticias nuevas; ${extras.join(" y ") || "actualización de metadatos"}. Total histórico: ${pruned.data.articles.length}.`,
       );
       return 0;
     }
@@ -294,9 +385,12 @@ async function run(): Promise<number> {
       log,
       onItems: async (items) => {
         const ingestedAt = new Date().toISOString();
-        const newArticles: NewsArticle[] = items.map(({ input, ai }) => toNewsArticle(input, ai, ingestedAt));
+        const newArticles: NewsArticle[] = items.map((item) =>
+          toNewsArticle(item.input, item.ai, ingestedAt, expandSources(item)),
+        );
         const merged = mergeArticles(workingStore, newArticles, new Date(), {
           retentionDays: config.retentionDays,
+          sourceAdditions,
         });
         if (!merged.changed) return;
         await writeStoreAtomic(config.dataFile, merged.data);
@@ -309,6 +403,9 @@ async function run(): Promise<number> {
           log(
             `Se retiraron ${merged.removedExpired} noticias caducadas (más de ${config.retentionDays} días).`,
           );
+        }
+        if (merged.sourcesAdded > 0) {
+          log(`Se añadieron ${merged.sourcesAdded} fuentes nuevas a noticias existentes del mismo incidente.`);
         }
         log(
           `Guardadas ${merged.added.length} noticias nuevas en ${path.relative(PROJECT_ROOT, config.dataFile) || config.dataFile} (total histórico: ${merged.data.articles.length}).`,

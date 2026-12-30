@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { NewsArticle, Relevance } from "../src/types/news";
+import { getArticleSources, getOtherSources } from "../src/lib/coverage";
 import { buildWidgetPayload, selectWidgetStories, WIDGET_TOP_LIMIT } from "../src/lib/widget";
 
 function article(index: number, overrides: Partial<NewsArticle> = {}): NewsArticle {
@@ -22,6 +23,37 @@ function article(index: number, overrides: Partial<NewsArticle> = {}): NewsArtic
 }
 
 const NOW = new Date("2026-12-24T06:00:00.000Z");
+
+describe("fuentes de un incidente agrupado", () => {
+  it("coloca la fuente principal primero y elimina duplicados por URL", () => {
+    const grouped = article(1, {
+      fuente: "The Hacker News",
+      url_original: "https://example.com/primary",
+      titulo_original: "Primary headline",
+      fuentes: [
+        { medio: "BleepingComputer", url: "https://example.com/other", principal: false },
+        { medio: "The Hacker News", url: "https://example.com/primary/", principal: true },
+        { medio: "Duplicado", url: "https://example.com/other#top", principal: false },
+      ],
+    });
+
+    const sources = getArticleSources(grouped);
+    assert.equal(sources.length, 2);
+    assert.equal(sources[0].medio, "The Hacker News");
+    assert.equal(sources[0].principal, true);
+    assert.equal(sources[1].medio, "BleepingComputer");
+    assert.equal(sources[1].principal, false);
+    assert.deepEqual(getOtherSources(grouped).map((source) => source.medio), ["BleepingComputer"]);
+  });
+
+  it("trata las noticias históricas sin fuentes como una única cobertura", () => {
+    const legacy = article(2);
+    const sources = getArticleSources(legacy);
+    assert.equal(sources.length, 1);
+    assert.equal(sources[0].url, legacy.url_original);
+    assert.deepEqual(getOtherSources(legacy), []);
+  });
+});
 
 describe("widget diario de Android", () => {
   it("elige como máximo 5 noticias, las más relevantes de las últimas 24 h", () => {
@@ -65,6 +97,40 @@ describe("widget diario de Android", () => {
 
     const picked = selectWidgetStories(articles, NOW);
     assert.deepEqual(picked.map((item) => item.id), ["n_0002", "n_0003"]);
+  });
+
+  it("no repite el mismo incidente en el top 5 aunque haya noticias duplicadas en el histórico", () => {
+    const articles: NewsArticle[] = [
+      article(1, {
+        relevancia: "Crítica",
+        fecha_publicacion: "2026-12-24T05:00:00.000Z",
+        titulo_es: "Brecha masiva en Acme",
+        fuentes: [
+          { medio: "The Hacker News", url: "https://example.com/1", principal: true },
+          { medio: "BleepingComputer", url: "https://example.com/shared", principal: false },
+        ],
+      }),
+      article(2, {
+        relevancia: "Alta",
+        fecha_publicacion: "2026-12-24T04:00:00.000Z",
+        titulo_es: "Otra cobertura de la brecha",
+        url_original: "https://example.com/shared",
+      }),
+      article(3, {
+        relevancia: "Alta",
+        fecha_publicacion: "2026-12-24T03:00:00.000Z",
+        titulo_es: "Brecha masiva en Acme",
+        url_original: "https://example.com/otra",
+      }),
+      article(4, {
+        relevancia: "Media",
+        fecha_publicacion: "2026-12-24T02:00:00.000Z",
+        titulo_es: "Noticia distinta",
+      }),
+    ];
+
+    const picked = selectWidgetStories(articles, NOW);
+    assert.deepEqual(picked.map((item) => item.id), ["n_0001", "n_0004"]);
   });
 
   it("genera enlaces profundos a la portada con el id de la noticia", () => {

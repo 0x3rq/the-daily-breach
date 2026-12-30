@@ -1,8 +1,10 @@
-import { RELEVANCE_META } from "@/lib/constants";
+import { RELEVANCE_META, resolveMeAfecta, resolveSeverity, SEVERITY_META } from "@/lib/constants";
+import { getArticleSources } from "@/lib/coverage";
 import { countryFlag, formatDateTime, joinClasses } from "@/lib/format";
 import type { NewsArticle } from "@/types/news";
 import { ArrowUpRightIcon, ChevronRightIcon } from "./Icons";
 import RelevanceBadge from "./RelevanceBadge";
+import SeverityBadge from "./SeverityBadge";
 
 export type ArticleCardVariant = "lead" | "secondary" | "grid";
 
@@ -68,6 +70,65 @@ function CveList({ cves, limit }: { cves: string[]; limit?: number }) {
   );
 }
 
+function MeAfectaBlock({ article, variant }: { article: NewsArticle; variant: ArticleCardVariant }) {
+  const severity = resolveSeverity(article);
+  const meta = SEVERITY_META[severity];
+  return (
+    <div
+      className={joinClasses(
+        "me-afecta",
+        `me-afecta--${meta.slug}`,
+        variant === "lead" ? "mt-5 px-4 py-3" : "mt-3.5 px-3 py-2.5",
+      )}
+    >
+      <p className={joinClasses("kicker text-ink-soft", variant === "lead" ? "text-[0.66rem]" : "text-[0.6rem]")}>
+        ¿Me afecta?
+      </p>
+      <p
+        className={joinClasses(
+          "mt-1 text-ink-soft",
+          variant === "lead" ? "font-serif text-[1rem] leading-[1.55]" : "text-[0.8rem] leading-[1.5]",
+        )}
+      >
+        {resolveMeAfecta(article)}
+      </p>
+    </div>
+  );
+}
+
+function CoverageDetails({ article }: { article: NewsArticle }) {
+  const sources = getArticleSources(article);
+  if (sources.length <= 1) return null;
+  const others = sources.slice(1);
+
+  return (
+    <details className="original-details coverage-details group mt-3">
+      <summary className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink">
+        <ChevronRightIcon className="h-3 w-3 shrink-0 transition-transform duration-150 group-open:rotate-90" />
+        Cobertura en {sources.length} medios
+      </summary>
+      <ul className="mt-2.5 space-y-2 border-l-2 border-rule pl-3">
+        {others.map((source) => (
+          <li key={source.url} className="text-[0.78rem] leading-snug">
+            <a
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-ink-soft underline-offset-2 transition-colors hover:text-accent hover:underline"
+            >
+              {source.medio}
+              <ArrowUpRightIcon className="h-3 w-3 shrink-0" />
+            </a>
+            {source.titular_original && (
+              <span className="mt-0.5 block text-[0.7rem] leading-snug text-muted">{source.titular_original}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function OriginalHeadline({ article, variant }: { article: NewsArticle; variant: ArticleCardVariant }) {
   return (
     <details className="original-details group mt-3">
@@ -106,6 +167,7 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
   const leadSlug = RELEVANCE_META[article.relevancia].slug;
   const articleId = `noticia-${article.id}`;
   const focusedClass = focused ? "article-focused" : undefined;
+  const severity = resolveSeverity(article);
 
   if (variant === "lead") {
     return (
@@ -118,6 +180,7 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
           <span className="kicker text-accent">{article.categoria}</span>
           <span aria-hidden="true" className="h-3 w-px bg-rule" />
           <RelevanceBadge relevance={article.relevancia} />
+          <SeverityBadge severity={severity} />
         </div>
 
         <h2
@@ -138,11 +201,15 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
           {article.resumen_es}
         </p>
 
+        <MeAfectaBlock article={article} variant="lead" />
+
         {article.cve.length > 0 && (
           <div className="mt-5">
             <CveList cves={article.cve} />
           </div>
         )}
+
+        <CoverageDetails article={article} />
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-rule pt-4">
           <Meta article={article} timeZone={timeZone} large />
@@ -169,6 +236,7 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
           <span className="kicker text-accent">{article.categoria}</span>
           <span aria-hidden="true" className="h-2.5 w-px bg-rule" />
           <RelevanceBadge relevance={article.relevancia} size="sm" />
+          <SeverityBadge severity={severity} size="sm" />
         </div>
 
         <h3
@@ -187,6 +255,8 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
 
         <p className="mt-2.5 line-clamp-3 text-[0.87rem] leading-[1.6] text-muted">{article.resumen_es}</p>
 
+        <MeAfectaBlock article={article} variant="secondary" />
+
         <div className="mt-3">
           <Meta article={article} timeZone={timeZone} />
         </div>
@@ -196,6 +266,8 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
             <CveList cves={article.cve} limit={2} />
           </div>
         )}
+
+        <CoverageDetails article={article} />
 
         <OriginalHeadline article={article} variant="secondary" />
       </article>
@@ -217,6 +289,7 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
         <span className="kicker text-accent">{article.categoria}</span>
         <span aria-hidden="true" className="h-2.5 w-px bg-rule" />
         <RelevanceBadge relevance={article.relevancia} size="sm" />
+        <SeverityBadge severity={severity} size="sm" />
       </div>
 
       <h3
@@ -234,6 +307,10 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
       </h3>
 
       <p className="mt-3 line-clamp-4 text-[0.88rem] leading-[1.65] text-muted">{article.resumen_es}</p>
+
+      <MeAfectaBlock article={article} variant="grid" />
+
+      <CoverageDetails article={article} />
 
       <div className="flex-1" aria-hidden="true" />
 

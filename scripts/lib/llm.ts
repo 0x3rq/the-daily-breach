@@ -1,4 +1,4 @@
-import { CATEGORIES, RELEVANCE_LEVELS, type FeedArticle } from "../../src/types/news";
+import { CATEGORIES, RELEVANCE_LEVELS, SEVERITY_LEVELS, type FeedArticle } from "../../src/types/news";
 import type { IngestConfig } from "./config";
 import { buildBatchUserPrompt, RESPONSE_JSON_EXAMPLE, SYSTEM_PROMPT } from "./prompts";
 import { LlmResponseError, parseLlmResponse, type LlmItem } from "./schemas";
@@ -110,6 +110,7 @@ const GEMINI_RESPONSE_SCHEMA = {
         type: "OBJECT",
         properties: {
           id: { type: "STRING" },
+          fuentes: { type: "ARRAY", items: { type: "STRING" } },
           titulo_es: { type: "STRING" },
           resumen_es: { type: "STRING" },
           pais: {
@@ -121,11 +122,35 @@ const GEMINI_RESPONSE_SCHEMA = {
             required: ["codigo", "nombre"],
           },
           relevancia: { type: "STRING", enum: [...RELEVANCE_LEVELS] },
+          gravedad: { type: "STRING", enum: [...SEVERITY_LEVELS] },
+          me_afecta: { type: "STRING" },
           categoria: { type: "STRING", enum: [...CATEGORIES] },
           cve: { type: "ARRAY", items: { type: "STRING" } },
         },
-        required: ["id", "titulo_es", "resumen_es", "pais", "relevancia", "categoria", "cve"],
-        propertyOrdering: ["id", "titulo_es", "resumen_es", "pais", "relevancia", "categoria", "cve"],
+        required: [
+          "id",
+          "fuentes",
+          "titulo_es",
+          "resumen_es",
+          "pais",
+          "relevancia",
+          "gravedad",
+          "me_afecta",
+          "categoria",
+          "cve",
+        ],
+        propertyOrdering: [
+          "id",
+          "fuentes",
+          "titulo_es",
+          "resumen_es",
+          "pais",
+          "relevancia",
+          "gravedad",
+          "me_afecta",
+          "categoria",
+          "cve",
+        ],
       },
     },
   },
@@ -358,8 +383,17 @@ export async function callLlm(
 }
 
 export interface ProcessedItem {
+  /** Noticia principal del incidente (coincide con `ai.id`). */
   input: FeedArticle;
+  /** Todas las noticias agrupadas en el incidente; la principal va primero. */
+  sources: FeedArticle[];
   ai: LlmItem;
+}
+
+interface AlignedGroup {
+  ai: LlmItem;
+  primary: FeedArticle;
+  sources: FeedArticle[];
 }
 
 export type SummarizeStopReason = "rate_limit" | "transient" | null;
@@ -384,14 +418,41 @@ function llmRequestFor(articles: FeedArticle[]): { system: string; user: string 
   };
 }
 
-function alignItems(rawText: string, requested: FeedArticle[]): { valid: Map<string, LlmItem>; invalid: number } {
+function alignItems(
+  rawText: string,
+  requested: FeedArticle[],
+): { groups: AlignedGroup[]; covered: Set<string>; invalid: number } {
   const parsed = parseLlmResponse(rawText);
-  const requestedIds = new Set(requested.map((article) => article.id));
-  const valid = new Map<string, LlmItem>();
+  const byId = new Map(requested.map((article) => [article.id, article]));
+  const claimed = new Set<string>();
+  const groups: AlignedGroup[] = [];
+  let invalid = parsed.invalidItems;
+
   for (const item of parsed.items) {
-    if (requestedIds.has(item.id) && !valid.has(item.id)) valid.set(item.id, item);
+    const primary = byId.get(item.id);
+    if (!primary || claimed.has(primary.id)) {
+      invalid += 1;
+      continue;
+    }
+
+    // `fuentes` ya incluye el id principal tras la validación Zod. Descartamos
+    // ids desconocidos o ya reclamados por un grupo anterior para no duplicar
+    // noticias entre dos incidentes.
+    const sources: FeedArticle[] = [primary];
+    const seen = new Set<string>([primary.id]);
+    for (const sourceId of item.fuentes) {
+      if (seen.has(sourceId)) continue;
+      const source = byId.get(sourceId);
+      if (!source || claimed.has(source.id)) continue;
+      seen.add(source.id);
+      sources.push(source);
+    }
+
+    for (const source of sources) claimed.add(source.id);
+    groups.push({ ai: item, primary, sources });
   }
-  return { valid, invalid: parsed.invalidItems };
+
+  return { groups, covered: claimed, invalid };
 }
 
 /**
@@ -433,16 +494,18 @@ export async function summarizeArticles(
 
   for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex += 1) {
     const chunk = chunks[chunkIndex];
-    const valid = new Map<string, LlmItem>();
+    let batchGroups: AlignedGroup[] = [];
+    let covered = new Set<string>();
 
     try {
       const rawText = await callLlm(config, llmRequestFor(chunk), callDeps);
       const aligned = alignItems(rawText, chunk);
-      for (const [id, item] of aligned.valid) valid.set(id, item);
-      const missingCount = chunk.length - valid.size;
+      batchGroups = aligned.groups;
+      covered = aligned.covered;
+      const missingCount = chunk.length - covered.size;
       if (aligned.invalid > 0 || missingCount > 0) {
         log(
-          `Lote ${chunkIndex + 1}/${chunks.length}: ${valid.size}/${chunk.length} válidas; se reintentarán ${missingCount} individualmente.`,
+          `Lote ${chunkIndex + 1}/${chunks.length}: ${batchGroups.length} incidentes válidos (${covered.size}/${chunk.length} noticias); se reintentarán ${missingCount} individualmente.`,
         );
       }
     } catch (error) {
@@ -463,15 +526,17 @@ export async function summarizeArticles(
       }
     }
 
+    const singleGroups: AlignedGroup[] = [];
     if (!stopReason) {
-      const missing = chunk.filter((article) => !valid.has(article.id));
+      const missing = chunk.filter((article) => !covered.has(article.id));
       for (const article of missing) {
         try {
           const rawText = await callLlm(config, llmRequestFor([article]), callDeps);
           const single = alignItems(rawText, [article]);
-          const item = single.valid.get(article.id);
-          if (item) {
-            valid.set(article.id, item);
+          const group = single.groups[0];
+          if (group) {
+            singleGroups.push(group);
+            for (const source of group.sources) covered.add(source.id);
           } else {
             failed.push({ article, reason: "La respuesta individual del LLM no superó la validación." });
             handled.add(article.id);
@@ -504,14 +569,17 @@ export async function summarizeArticles(
       }
     }
 
-    const results: ProcessedItem[] = [];
-    for (const article of chunk) {
-      const ai = valid.get(article.id);
-      if (ai) {
-        results.push({ input: article, ai });
-        handled.add(article.id);
-      }
-    }
+    const order = new Map(chunk.map((article, index) => [article.id, index]));
+    const combined = [...batchGroups, ...singleGroups].sort((a, b) => {
+      const aIndex = Math.min(...a.sources.map((source) => order.get(source.id) ?? Number.MAX_SAFE_INTEGER));
+      const bIndex = Math.min(...b.sources.map((source) => order.get(source.id) ?? Number.MAX_SAFE_INTEGER));
+      return aIndex - bIndex;
+    });
+    const results: ProcessedItem[] = combined.map((group) => {
+      for (const source of group.sources) handled.add(source.id);
+      return { input: group.primary, sources: group.sources, ai: group.ai };
+    });
+    const groupedSources = results.reduce((total, item) => total + item.sources.length, 0);
 
     if (results.length > 0) {
       await deps.onItems?.(results);
@@ -519,7 +587,9 @@ export async function summarizeArticles(
     }
 
     if (stopReason) break;
-    log(`Lote ${chunkIndex + 1}/${chunks.length}: ${results.length}/${chunk.length} noticias procesadas.`);
+    log(
+      `Lote ${chunkIndex + 1}/${chunks.length}: ${results.length} incidentes guardados (${groupedSources}/${chunk.length} noticias procesadas).`,
+    );
   }
 
   // Todo lo que no llegó a procesarse ni a fallar explícitamente queda pendiente.

@@ -1,5 +1,6 @@
 import type { NewsArticle, Relevance } from "../types/news";
 import { RELEVANCE_META } from "./constants";
+import { getArticleSources } from "./coverage";
 
 /** Número de noticias que muestra el widget de Android. */
 export const WIDGET_TOP_LIMIT = 5;
@@ -49,6 +50,43 @@ function compareImportance(a: NewsArticle, b: NewsArticle): number {
   return a.id.localeCompare(b.id);
 }
 
+function sourceKey(url: string): string {
+  return url.trim().replace(/#.*$/, "").replace(/\/+$/, "").toLowerCase();
+}
+
+function titleKey(title: string): string {
+  return title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/**
+ * Evita que un mismo incidente ocupe dos puestos del widget: descarta noticias
+ * que comparten alguna URL de cobertura o un titular equivalente. Al recibir
+ * las noticias ya ordenadas por importancia, se conserva la de mayor prioridad.
+ */
+function uniqueStories(ranked: NewsArticle[]): NewsArticle[] {
+  const seenUrls = new Set<string>();
+  const seenTitles = new Set<string>();
+  const unique: NewsArticle[] = [];
+
+  for (const article of ranked) {
+    const urls = getArticleSources(article)
+      .map((source) => sourceKey(source.url))
+      .filter(Boolean);
+    const key = titleKey(article.titulo_es);
+    if (urls.some((url) => seenUrls.has(url)) || (key !== "" && seenTitles.has(key))) continue;
+    for (const url of urls) seenUrls.add(url);
+    if (key !== "") seenTitles.add(key);
+    unique.push(article);
+  }
+
+  return unique;
+}
+
 /**
  * Elige las noticias más importantes para el widget diario:
  * 1. De las publicadas en las últimas 24 h, las de mayor relevancia
@@ -68,7 +106,7 @@ export function selectWidgetStories(
     const published = Date.parse(article.fecha_publicacion);
     return Number.isFinite(published) && published <= nowMs;
   });
-  const ranked = [...eligible].sort(compareImportance);
+  const ranked = uniqueStories([...eligible].sort(compareImportance));
 
   const dayCutoff = nowMs - DAY_MS;
   const recent = ranked.filter((article) => Date.parse(article.fecha_publicacion) >= dayCutoff);

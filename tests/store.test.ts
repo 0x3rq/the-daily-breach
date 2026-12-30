@@ -142,6 +142,49 @@ describe("mergeArticles", () => {
     );
     assert.throws(() => mergeArticles(store, [makeArticle({ demo: true })]), StoreError);
   });
+
+  it("no vuelve a añadir una cobertura cuya URL ya está en las fuentes de otra noticia", () => {
+    const grouped = makeArticle({
+      id: "n_grouped",
+      url_original: "https://example.com/a",
+      fuentes: [
+        { medio: "A", url: "https://example.com/a", principal: true },
+        { medio: "B", url: "https://example.com/b", principal: false },
+      ],
+    });
+    const duplicate = makeArticle({ id: "n_b", url_original: "https://example.com/b" });
+
+    const result = mergeArticles(storeWith([grouped]), [duplicate], new Date("2026-12-23T01:00:00.000Z"));
+    assert.equal(result.changed, false);
+    assert.equal(result.added.length, 0);
+    assert.equal(result.data.articles.length, 1);
+  });
+
+  it("amplía las fuentes de una noticia existente con coberturas nuevas sin duplicarlas", () => {
+    const existing = makeArticle({ id: "n_old", url_original: "https://example.com/old" });
+    const store = storeWith([existing]);
+    const addition = {
+      articleId: existing.id,
+      medio: "BleepingComputer",
+      url: "https://example.com/coverage",
+      titular_original: "Same incident, another outlet",
+    };
+    const now = new Date("2026-12-23T01:00:00.000Z");
+
+    const first = mergeArticles(store, [], now, { sourceAdditions: [addition, addition] });
+    assert.equal(first.changed, true);
+    assert.equal(first.sourcesAdded, 1);
+    assert.equal(first.data.articles.length, 1);
+    const fuentes = first.data.articles[0].fuentes ?? [];
+    assert.equal(fuentes.length, 2);
+    assert.equal(fuentes[0].principal, true);
+    assert.equal(fuentes[1].url, addition.url);
+    assert.equal(fuentes[1].principal, false);
+
+    const second = mergeArticles(first.data, [], now, { sourceAdditions: [addition] });
+    assert.equal(second.changed, false);
+    assert.equal(second.sourcesAdded, 0);
+  });
 });
 
 describe("readStore / writeStoreAtomic", () => {

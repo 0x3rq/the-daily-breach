@@ -8,10 +8,11 @@
 [![Updated hourly](https://img.shields.io/badge/updated-every%20hour-2E7D32?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/update-news.yml)
 [![Android widget](https://img.shields.io/badge/Android-widget%20APK-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/0x3rq/the-daily-breach/releases/tag/android-widget-latest)
 
-**The Daily Breach** is an automated international cybersecurity newspaper published in Spanish. A scheduled GitHub Action pulls twelve RSS feeds every hour, deduplicates the stories, and asks an LLM (Google Gemini or any OpenAI-compatible endpoint) to write a Spanish headline, a 2–4 sentence summary, and classify each story by country, relevance, category and CVEs. The results are committed as a single JSON file, and a static Next.js site is exported and published to GitHub Pages.
+**The Daily Breach** is an automated international cybersecurity newspaper published in Spanish. A scheduled GitHub Action pulls twelve RSS feeds every hour, deduplicates the stories, and asks an LLM (Google Gemini or any OpenAI-compatible endpoint) to group coverage of the same incident, write a Spanish headline, a 2–4 sentence summary, a reader-facing severity (`Informativo` / `Importante` / `Crítico`) and a practical "¿Me afecta?" note, and classify each story by country, relevance, category and CVEs. The results are committed as a single JSON file, and a static Next.js site is exported and published to GitHub Pages.
 
 - **Hourly ingestion** via GitHub Actions (and runnable locally).
-- **Spanish summaries** with a translated headline, 2–4 sentence summary, country, relevance, category and detected CVEs.
+- **One story per incident**: when several feeds cover the same incident, the LLM merges them into a single entry that keeps every source link.
+- **Spanish summaries** with a translated headline, 2–4 sentence summary, country, relevance, traffic-light severity, "¿Me afecta?" advice, category and detected CVEs.
 - **Editorial front page** with a lead story, secondaries, a grid, real-time filters and light/dark modes.
 - **100 % static and free**: Next.js exported to HTML/CSS/JS (`out/`), no server or database.
 - **World + Spain coverage**: international sources plus dedicated Spanish media.
@@ -122,25 +123,41 @@ The last four rows are Spanish media (INCIBE-CERT was already the Spanish author
    - Secondary containment rule (coverage ≥ 0.6 with at least 3 shared informative tokens).
    - Blocked if two headlines mention different CVEs or numeric quantities.
    - Demo stories (`demo`) never count as duplicates.
-4. Processes candidates in batches with the LLM (`LLM_BATCH_SIZE`), up to `MAX_NEW_PER_RUN` per run; the rest stays queued for the next hour.
-5. Validates the response with Zod and saves **incrementally** per batch (`data/news.json` is written atomically). **One bad item does not break the batch**: the problematic story is discarded and the rest are saved. On provider 429/5xx/timeout the request is retried with exponential backoff and jitter; if the quota runs out, saved progress is kept and ingestion resumes on the next run.
+   - Near-duplicate entries are not lost: their links are attached to the surviving story's `fuentes` (or appended to an existing story's `fuentes` in later runs), so every outlet covering an incident stays available.
+4. Processes candidates in batches with the LLM (`LLM_BATCH_SIZE`), up to `MAX_NEW_PER_RUN` per run; the rest stays queued for the next hour. Within each batch the LLM groups stories that describe the same incident (same entity, event and timeframe) into one item; thematic similarity alone is not enough to merge.
+5. Validates the response with Zod and saves **incrementally** per batch (`data/news.json` is written atomically). **One bad item does not break the batch**: invalid or missing items are retried individually; if `gravedad`, `me_afecta` or `fuentes` are omitted or malformed, safe defaults are filled in (severity derived from relevance and a generic "¿Me afecta?" sentence) instead of discarding the story. On provider 429/5xx/timeout the request is retried with exponential backoff and jitter; if the quota runs out, saved progress is kept and ingestion resumes on the next run.
 6. When the first real stories arrive, demo stories are removed and `esDemo` becomes `false`. Real stories are kept for `RETENTION_DAYS` (30 by default): on every run, stories older than that window are pruned from `data/news.json` even if no new stories arrive. Demo stories never expire by this rule.
 7. **Daily widget feed:** the static build also exports `out/widget.json` with the Top 5 stories for the Android widget (highest relevance in the last 24 h, filled with the next most important recent stories if needed; never future-dated). Each item links to the front page with `?noticia=<id>`.
 
 ### LLM output (strict JSON)
 
-For each story the following fields are generated and validated:
+For each incident the following fields are generated and validated:
 
 | Field | Description |
 | --- | --- |
-| `titulo_es` | Headline translated and edited into Spanish |
+| `id` | ID of the primary story of the incident (unchanged from the input) |
+| `fuentes` | Array of input IDs covering the same incident, including the primary ID (one entry when the story is not grouped) |
+| `titulo_es` | Headline translated and edited into Spanish (synthesizing the group when grouped) |
 | `resumen_es` | Objective summary of 2–4 sentences |
 | `pais` | `{ codigo, nombre }`: uppercase ISO 3166-1 alpha-2, or `{ "codigo": "GLOBAL", "nombre": "Global" }` when multiple countries are involved |
 | `relevancia` | `Crítica`, `Alta`, `Media` or `Informativa` |
+| `gravedad` | Reader-facing traffic light: `Informativo`, `Importante` or `Crítico` |
+| `me_afecta` | Short, practical answer to "¿Me afecta?" (who is affected and what to do) |
 | `categoria` | `Vulnerabilidad`, `Ransomware`, `Brecha de datos`, `Ciberespionaje`, `Ciberataque`, `Fraude`, `Regulación` or `Otras` |
 | `cve` | List of CVEs in `CVE-AAAA-NNNN` format (may be empty) |
 
-The following are also preserved: `titulo_original`, `url_original`, `fuente` and `fecha_publicacion` (ISO 8601 UTC), plus `id`, `fecha_ingesta` and file `version: 1`.
+The stored article keeps `titulo_original`, `url_original`, `fuente` and `fecha_publicacion` (ISO 8601 UTC) of the primary story, plus `id`, `fecha_ingesta` and file `version: 1`. It also adds a `fuentes` array of coverage objects resolved from the input feeds:
+
+```json
+"fuentes": [
+  { "medio": "The Hacker News", "url": "https://...", "titular_original": "...", "fecha_publicacion": "...", "principal": true },
+  { "medio": "BleepingComputer", "url": "https://...", "titular_original": "...", "fecha_publicacion": "...", "principal": false }
+]
+```
+
+`gravedad`, `me_afecta` and `fuentes` are optional in stored history for backward compatibility: older articles without them render with a severity derived from `relevancia` and a generic "¿Me afecta?" sentence. Existing fields (`id`, `titulo_es`, `resumen_es`, `titulo_original`, `url_original`, `fuente`, `fecha_publicacion`, `pais`, `relevancia`, `categoria`, `cve`, `fecha_ingesta`, `demo`) and the `widget.json` payload are unchanged.
+
+**Token limits:** with `LLM_BATCH_SIZE=8` and `maxOutputTokens: 8192`, a batch of 8 stories (including `me_afecta` and `fuentes`) uses roughly 2–3k output tokens, so no change is required. If you raise `LLM_BATCH_SIZE`, keep it at 8 or lower it to 6 when responses are truncated (`finishReason: MAX_TOKENS`); truncated batches are automatically retried story by story.
 
 ### LLM providers
 
@@ -195,7 +212,7 @@ npx tsx scripts/ingest.ts --help
 
 - **Classic masthead** with the paper's name, edition date in Spanish and "Actualizado hace X min" (refreshes every 30 s).
 - **Editorial hierarchy**: lead story (most recent `Crítica` or `Alta`; with relevance sorting, the highest-ranked one), up to two secondaries and a grid of 12 stories with "Cargar más" (+12).
-- **Cards** with the Spanish headline, summary, local date/time, country with flag, source, category, relevance badge and CVE chips. The original English headline unfolds under "Titular original", and external links open in a new tab (`rel="noopener noreferrer"`).
+- **Cards** with the Spanish headline, summary, local date/time, country with flag, source, category, relevance badge, traffic-light severity badge (`Informativo` / `Importante` / `Crítico`) and CVE chips. Below the summary every card shows **"¿Me afecta?"** with a short practical note. When other outlets cover the same incident, a **"Cobertura en X medios"** disclosure lists their links while the headline and main button still point to the primary source. The original English headline unfolds under "Titular original", and external links open in a new tab (`rel="noopener noreferrer"`).
 - **Spanish coverage in one click**: the **🇪🇸 España** button in the filter bar toggles `?pais=ES` (and off again when clicked); it is also available in the country dropdown.
 - **Light and dark mode** (paper `#FAF9F6` by default, dark follows the system), with a theme button and persistence in `localStorage` (`daily-breach-theme`). The theme is applied before first paint to avoid flicker.
 - **Text-first design, no images**: feeds do not provide images reliably; visual hierarchy comes from serif/sans typography, rules, whitespace and a semantic color bar per relevance level.
@@ -233,13 +250,13 @@ The `android/` folder contains a small native Android app (minSdk 26 / Android 8
 ## Local testing
 
 ```bash
-npm test             # 79 unit tests (node:test + tsx)
+npm test             # 87 unit tests (node:test + tsx)
 npm run typecheck    # TypeScript in strict mode
 npm run build        # Static export into out/
 npm run check        # typecheck + test + build
 ```
 
-Tests cover source configuration and the topic filter (`tests/config.test.ts`), deduplication (`tests/dedupe.test.ts`), RSS/Atom parsing (`tests/rss.test.ts`), history merge, demo removal and retention pruning (`tests/store.test.ts`), the LLM client with batching and isolated failures (`tests/llm.test.ts`), filters/URL state (`tests/filters.test.ts`) and the daily widget Top 5 selection (`tests/widget.test.ts`).
+Tests cover source configuration and the topic filter (`tests/config.test.ts`), deduplication (`tests/dedupe.test.ts`), RSS/Atom parsing (`tests/rss.test.ts`), history merge, coverage additions, demo removal and retention pruning (`tests/store.test.ts`), the LLM client with batching, incident grouping, severity defaults and isolated failures (`tests/llm.test.ts`), filters/URL state (`tests/filters.test.ts`) and the daily widget Top 5 selection without duplicate incidents (`tests/widget.test.ts`).
 
 To inspect the exported site as it will be published:
 
@@ -249,7 +266,7 @@ python -m http.server 4173 --directory out
 # Open http://127.0.0.1:4173/
 ```
 
-Suggested manual checks: combined filters and URL reload, search, "Cargar más", empty state, theme switch (no flicker on reload) and mobile view.
+Suggested manual checks: combined filters and URL reload, search, "Cargar más", empty state, theme switch (no flicker on reload), "¿Me afecta?" and "Cobertura en X medios" disclosures, and mobile view. Real ingestion can be tested without touching history by backing up `data/news.json` and running `npm run ingest`; `npm run ingest:dry` checks feeds and deduplication without calling the LLM.
 
 To simulate a deployment under a subdirectory (like a GitHub Pages project site):
 
@@ -307,6 +324,7 @@ Pushes from the GitHub Actions bot do reach Git integrations on these platforms 
 
 - **No `LLM_API_KEY`:** `npm run ingest` exits with an explanatory configuration error. Use `npm run ingest:dry` to test the feeds without AI.
 - **LLM quota or rate limit (429):** ingestion retries with backoff; if exhausted, it keeps what was already saved and exits with code 1 so you see it in Actions. Lower `MAX_NEW_PER_RUN` or `LLM_BATCH_SIZE`, or use a lighter model such as `gemini-3.5-flash-lite`.
+- **Truncated LLM responses (`MAX_TOKENS`):** the batch is retried story by story. Keep `LLM_BATCH_SIZE` at 8 (or lower it to 6) instead of raising it; the 8192-token output cap is enough for the grouped schema at those batch sizes.
 - **One feed fails:** the others are processed normally; the per-source summary marks it with `✗` in the log. If all feeds fail, the history is not modified.
 - **The cron is delayed:** GitHub Actions may delay or skip scheduled runs at peak times (often around the top of the hour), which is why the workflow is scheduled every 15 minutes. `concurrency` prevents two ingestions from overlapping and overwriting `data/news.json`. For guaranteed hourly timing, trigger `workflow_dispatch` from an external cron service.
 - **History retention:** `data/news.json` keeps a rolling window of `RETENTION_DAYS` (30 by default); older real stories are pruned automatically on the next run, even when no new stories arrive. Demo stories are only removed by the first real ingestion.

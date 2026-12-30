@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { type NewsArticle, type NewsData, type Relevance } from "../../src/types/news";
+import { type NewsArticle, type NewsData, type NewsSource, type Relevance } from "../../src/types/news";
 import { normalizeUrl } from "./dedupe";
 import { NewsArticleSchema, NewsDataSchema } from "./schemas";
 
@@ -95,12 +95,23 @@ export interface MergeResult {
   removedDemo: number;
   /** Noticias reales retiradas por superar `retentionDays`. */
   removedExpired: number;
+  /** Fuentes nuevas añadidas a noticias ya guardadas (cobertura del mismo incidente). */
+  sourcesAdded: number;
   changed: boolean;
 }
 
 /** Días que se conservan las noticias reales si no se indica otra cosa. */
 export const DEFAULT_RETENTION_DAYS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Fuente detectada en una ejecución posterior que amplía un incidente ya guardado. */
+export interface SourceAddition {
+  articleId: string;
+  medio: string;
+  url: string;
+  titular_original?: string;
+  fecha_publicacion?: string;
+}
 
 export interface MergeOptions {
   /**
@@ -109,15 +120,83 @@ export interface MergeOptions {
    * nuevas. Las noticias de muestra (demo) nunca caducan por esta vía.
    */
   retentionDays?: number;
+  /** Coberturas nuevas para noticias ya presentes en el histórico. */
+  sourceAdditions?: SourceAddition[];
+}
+
+function primarySource(article: NewsArticle): NewsSource {
+  return {
+    medio: article.fuente,
+    url: article.url_original,
+    titular_original: article.titulo_original,
+    fecha_publicacion: article.fecha_publicacion,
+    principal: true,
+  };
+}
+
+function articleUrlKeys(article: NewsArticle): string[] {
+  const urls = new Set<string>();
+  const primary = normalizeUrl(article.url_original);
+  if (primary) urls.add(primary);
+  for (const source of article.fuentes ?? []) {
+    const key = normalizeUrl(source.url);
+    if (key) urls.add(key);
+  }
+  return [...urls];
+}
+
+function applySourceAdditions(
+  articles: NewsArticle[],
+  additions: SourceAddition[],
+): { articles: NewsArticle[]; added: number } {
+  if (additions.length === 0) return { articles, added: 0 };
+  const byArticle = new Map<string, SourceAddition[]>();
+  for (const addition of additions) {
+    const list = byArticle.get(addition.articleId);
+    if (list) list.push(addition);
+    else byArticle.set(addition.articleId, [addition]);
+  }
+
+  let added = 0;
+  const updated = articles.map((article) => {
+    const candidates = byArticle.get(article.id);
+    if (!candidates || candidates.length === 0) return article;
+
+    const fuentes = article.fuentes?.length ? [...article.fuentes] : [primarySource(article)];
+    const seen = new Set(fuentes.map((source) => normalizeUrl(source.url)));
+    let changed = false;
+
+    for (const candidate of candidates) {
+      const key = normalizeUrl(candidate.url);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      fuentes.push({
+        medio: candidate.medio,
+        url: candidate.url,
+        titular_original: candidate.titular_original,
+        fecha_publicacion: candidate.fecha_publicacion,
+        principal: false,
+      });
+      added += 1;
+      changed = true;
+    }
+
+    if (!changed) return article;
+    return { ...article, fuentes };
+  });
+
+  return { articles: updated, added };
 }
 
 /**
  * Incorpora noticias nuevas al histórico sin pisar las anteriores:
  * - Conserva los artículos reales existentes (aunque ya no estén en los feeds)
  *   mientras no superen `retentionDays`; los más antiguos se retiran.
- * - Descarta duplicados por id o por URL normalizada.
+ * - Descarta duplicados por id o por URL normalizada (incluidas las URLs de
+ *   todas las fuentes de un incidente agrupado).
+ * - Amplía `fuentes` de noticias ya guardadas si llegan coberturas nuevas.
  * - Las noticias de muestra (demo) se retiran en cuanto llega la primera noticia real.
- * - Si no hay noticias nuevas ni caducadas, devuelve el histórico intacto y changed=false.
+ * - Si no hay noticias nuevas, fuentes nuevas ni caducadas, devuelve el histórico intacto y changed=false.
  */
 export function mergeArticles(
   store: NewsData,
@@ -135,11 +214,16 @@ export function mergeArticles(
 
   const demoArticles = store.articles.filter((article) => article.demo);
   const realArticles = store.articles.filter((article) => !article.demo);
-  const keptReal = realArticles.filter((article) => !isExpired(article));
-  const removedExpired = realArticles.length - keptReal.length;
+  const keptRealRaw = realArticles.filter((article) => !isExpired(article));
+  const removedExpired = realArticles.length - keptRealRaw.length;
+  const updatedSources = applySourceAdditions(keptRealRaw, options.sourceAdditions ?? []);
+  const keptReal = updatedSources.articles;
 
   const seenIds = new Set(keptReal.map((article) => article.id));
-  const seenUrls = new Set(keptReal.map((article) => normalizeUrl(article.url_original)));
+  const seenUrls = new Set<string>();
+  for (const article of keptReal) {
+    for (const key of articleUrlKeys(article)) seenUrls.add(key);
+  }
   const added: NewsArticle[] = [];
 
   for (const candidate of incoming) {
@@ -152,18 +236,18 @@ export function mergeArticles(
     if (article.demo) {
       throw new StoreError("Las noticias de muestra no pueden incorporarse mediante la ingesta real.");
     }
-    const urlKey = normalizeUrl(article.url_original);
-    if (seenIds.has(article.id) || seenUrls.has(urlKey)) continue;
+    const urlKeys = articleUrlKeys(article);
+    if (seenIds.has(article.id) || urlKeys.some((key) => seenUrls.has(key))) continue;
     seenIds.add(article.id);
-    seenUrls.add(urlKey);
+    for (const key of urlKeys) seenUrls.add(key);
     added.push(article);
   }
 
   const removedDemo = added.length > 0 ? demoArticles.length : 0;
   const keptDemos = added.length > 0 ? [] : demoArticles;
 
-  if (added.length === 0 && removedExpired === 0) {
-    return { data: store, added: [], removedDemo: 0, removedExpired: 0, changed: false };
+  if (added.length === 0 && removedExpired === 0 && updatedSources.added === 0) {
+    return { data: store, added: [], removedDemo: 0, removedExpired: 0, sourcesAdded: 0, changed: false };
   }
 
   const articles = [...keptDemos, ...keptReal, ...added].sort(compareByDateDesc);
@@ -179,6 +263,7 @@ export function mergeArticles(
     added,
     removedDemo,
     removedExpired,
+    sourcesAdded: updatedSources.added,
     changed: true,
   };
 }

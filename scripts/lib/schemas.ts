@@ -1,12 +1,18 @@
 import { z } from "zod";
 import {
   CATEGORIES,
+  FALLBACK_ME_AFECTA,
   RELEVANCE_LEVELS,
+  SEVERITY_LEVELS,
+  severityFromRelevance,
   type Category,
   type Country,
+  type FeedArticle,
   type NewsArticle,
   type NewsData,
+  type NewsSource,
   type Relevance,
+  type Severity,
 } from "../../src/types/news";
 
 export class LlmResponseError extends Error {
@@ -26,6 +32,24 @@ const RELEVANCE_KEYS: Record<string, Relevance> = {
   informativa: "Informativa",
   informativo: "Informativa",
   low: "Informativa",
+};
+
+const SEVERITY_KEYS: Record<string, Severity> = {
+  critico: "Crítico",
+  critica: "Crítico",
+  critical: "Crítico",
+  grave: "Crítico",
+  importante: "Importante",
+  important: "Importante",
+  alto: "Importante",
+  alta: "Importante",
+  medio: "Importante",
+  informativo: "Informativo",
+  informativa: "Informativo",
+  info: "Informativo",
+  low: "Informativo",
+  bajo: "Informativo",
+  baja: "Informativo",
 };
 
 const CATEGORY_KEYS: Record<string, Category> = {
@@ -71,6 +95,39 @@ function normalizeRelevance(value: unknown): unknown {
   if (typeof value !== "string") return value;
   const key = stripAccents(value).toLowerCase().trim();
   return RELEVANCE_KEYS[key] ?? value.trim();
+}
+
+function normalizeSeverity(value: unknown): unknown {
+  if (typeof value !== "string") return undefined;
+  const key = stripAccents(value).toLowerCase().trim();
+  return SEVERITY_KEYS[key];
+}
+
+/** Respuesta de «¿Me afecta?» tolerante: vacía, corta o larga cae al texto de respaldo. */
+function normalizeMeAfecta(value: unknown): unknown {
+  if (typeof value !== "string") return undefined;
+  const text = cleanText(value);
+  if (typeof text !== "string" || text.length < 8) return undefined;
+  return text.length > 400 ? `${text.slice(0, 399).trimEnd()}…` : text;
+}
+
+function normalizeSourceIds(value: unknown): unknown {
+  if (value === undefined || value === null) return undefined;
+  const pieces: unknown[] = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? value.split(/[\s,;]+/)
+      : [value];
+  const seen = new Set<string>();
+  const ids: string[] = [];
+  for (const piece of pieces) {
+    if (typeof piece !== "string") continue;
+    const id = piece.trim();
+    if (!id || id.length > 64 || seen.has(id)) continue;
+    seen.add(id);
+    ids.push(id);
+  }
+  return ids.length > 0 ? ids : undefined;
 }
 
 function normalizeCategory(value: unknown): unknown {
@@ -139,12 +196,16 @@ const cleanString = (min: number, max: number) =>
   );
 
 /**
- * Esquema estricto de cada elemento devuelto por el LLM. Los preprocesos solo
- * corrigen variantes equivalentes (acentos, mayúsculas, categorías sin tilde).
+ * Esquema de cada incidente devuelto por el LLM. Los preprocesos corrigen
+ * variantes equivalentes (acentos, mayúsculas, categorías sin tilde) y aplican
+ * valores de respaldo seguros si el modelo omite `fuentes`, `gravedad` o
+ * `me_afecta`, de modo que un fallo parcial nunca rompa el lote completo.
  */
-export const LlmItemSchema = z
+const LlmItemBaseSchema = z
   .object({
     id: z.string().trim().min(1).max(64),
+    /** IDs de las noticias del lote agrupadas en este incidente (incluye `id`). */
+    fuentes: z.preprocess(normalizeSourceIds, z.array(z.string().min(1).max(64)).max(50).optional()),
     titulo_es: cleanString(8, 240),
     resumen_es: cleanString(30, 1200),
     pais: z.preprocess(normalizeCountry, z.object({ codigo: z.string(), nombre: z.string().min(1).max(80) }).strict()).refine(
@@ -152,10 +213,23 @@ export const LlmItemSchema = z
       { message: "pais.codigo debe ser un código ISO 3166-1 alfa-2 o GLOBAL." },
     ),
     relevancia: z.preprocess(normalizeRelevance, z.enum(RELEVANCE_LEVELS)),
+    gravedad: z.preprocess(normalizeSeverity, z.enum(SEVERITY_LEVELS).optional()),
+    me_afecta: z.preprocess(normalizeMeAfecta, z.string().min(8).max(400).optional()),
     categoria: z.preprocess(normalizeCategory, z.enum(CATEGORIES)),
     cve: z.preprocess(normalizeCves, z.array(z.string().regex(/^CVE-\d{4}-\d{4,7}$/))),
   })
   .strict();
+
+export const LlmItemSchema = LlmItemBaseSchema.transform((item) => {
+  const gravedad = item.gravedad ?? severityFromRelevance(item.relevancia);
+  const fuentes = [...new Set([item.id, ...(item.fuentes ?? [])])];
+  return {
+    ...item,
+    fuentes,
+    gravedad,
+    me_afecta: item.me_afecta ?? FALLBACK_ME_AFECTA[gravedad],
+  };
+});
 
 export type LlmItem = z.infer<typeof LlmItemSchema>;
 
@@ -242,6 +316,16 @@ const httpUrl = z.string().refine(
   { message: "La URL debe usar http o https." },
 );
 
+export const NewsSourceSchema: z.ZodType<NewsSource> = z
+  .object({
+    medio: z.string().min(1).max(120),
+    url: httpUrl,
+    titular_original: z.string().min(1).max(500).optional(),
+    fecha_publicacion: isoDateString.optional(),
+    principal: z.boolean().optional(),
+  })
+  .strict();
+
 export const NewsArticleSchema: z.ZodType<NewsArticle> = z
   .object({
     id: z.string().min(1),
@@ -256,6 +340,9 @@ export const NewsArticleSchema: z.ZodType<NewsArticle> = z
       nombre: z.string().min(1),
     }),
     relevancia: z.enum(RELEVANCE_LEVELS),
+    gravedad: z.enum(SEVERITY_LEVELS).optional(),
+    me_afecta: z.string().min(1).max(400).optional(),
+    fuentes: z.array(NewsSourceSchema).min(1).optional(),
     categoria: z.enum(CATEGORIES),
     cve: z.array(z.string().regex(/^CVE-\d{4}-\d{4,7}$/)),
     fecha_ingesta: isoDateString,
@@ -274,10 +361,27 @@ export const NewsDataSchema: z.ZodType<NewsData> = z
 
 /** Construye el objeto final que se guarda en data/news.json a partir del LLM. */
 export function toNewsArticle(
-  input: { id: string; titulo_original: string; url_original: string; fuente: string; fecha_publicacion: string },
+  input: FeedArticle,
   ai: LlmItem,
   fechaIngesta: string,
+  groupSources: FeedArticle[] = [input],
 ): NewsArticle {
+  const fuentes: NewsSource[] = [];
+  const seenUrls = new Set<string>();
+  const addSource = (source: FeedArticle, principal: boolean) => {
+    if (!source || seenUrls.has(source.url_original)) return;
+    seenUrls.add(source.url_original);
+    fuentes.push({
+      medio: source.fuente,
+      url: source.url_original,
+      titular_original: source.titulo_original,
+      fecha_publicacion: source.fecha_publicacion,
+      principal,
+    });
+  };
+  addSource(input, true);
+  for (const source of groupSources) addSource(source, source.id === input.id);
+
   const article: NewsArticle = {
     id: input.id,
     titulo_es: ai.titulo_es,
@@ -288,6 +392,9 @@ export function toNewsArticle(
     fecha_publicacion: input.fecha_publicacion,
     pais: ai.pais as Country,
     relevancia: ai.relevancia,
+    gravedad: ai.gravedad,
+    me_afecta: ai.me_afecta,
+    fuentes,
     categoria: ai.categoria,
     cve: ai.cve,
     fecha_ingesta: fechaIngesta,

@@ -1,4 +1,11 @@
-import type { Category, Relevance } from "../types/news";
+import {
+  FALLBACK_ME_AFECTA,
+  severityFromRelevance,
+  type Category,
+  type NewsArticle,
+  type Relevance,
+  type Severity,
+} from "../types/news";
 
 export interface RelevanceMeta {
   label: Relevance;
@@ -37,6 +44,45 @@ export const RELEVANCE_META: Record<Relevance, RelevanceMeta> = {
 export const RELEVANCE_BY_SLUG = Object.fromEntries(
   Object.values(RELEVANCE_META).map((meta) => [meta.slug, meta.label]),
 ) as Record<RelevanceMeta["slug"], Relevance>;
+
+export interface SeverityMeta {
+  label: Severity;
+  slug: "informativo" | "importante" | "critico";
+  rank: number;
+  description: string;
+}
+
+export const SEVERITY_META: Record<Severity, SeverityMeta> = {
+  Informativo: {
+    label: "Informativo",
+    slug: "informativo",
+    rank: 1,
+    description: "Contexto, guías o anuncios sin riesgo inmediato para la mayoría.",
+  },
+  Importante: {
+    label: "Importante",
+    slug: "importante",
+    rank: 2,
+    description: "Riesgo real para usuarios o sectores concretos; conviene actuar.",
+  },
+  Crítico: {
+    label: "Crítico",
+    slug: "critico",
+    rank: 3,
+    description: "Explotación activa, brecha masiva o riesgo amplio e inmediato.",
+  },
+};
+
+/** Gravedad efectiva de una noticia, con compatibilidad para datos históricos. */
+export function resolveSeverity(article: Pick<NewsArticle, "gravedad" | "relevancia">): Severity {
+  return article.gravedad ?? severityFromRelevance(article.relevancia);
+}
+
+/** Texto de «¿Me afecta?», con frase de respaldo para noticias sin el campo. */
+export function resolveMeAfecta(article: Pick<NewsArticle, "me_afecta" | "gravedad" | "relevancia">): string {
+  const custom = article.me_afecta?.trim();
+  return custom ? custom : FALLBACK_ME_AFECTA[resolveSeverity(article)];
+}
 
 export const CATEGORY_SHORT: Record<Category, string> = {
   Vulnerabilidad: "Vulnerabilidad",

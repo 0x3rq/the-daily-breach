@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import type { FeedArticle } from "../src/types/news";
 import { ConfigError, loadConfig, type IngestConfig } from "../scripts/lib/config";
 import { callLlm, LlmApiError, summarizeArticles, type ProcessedItem } from "../scripts/lib/llm";
-import { extractJsonPayload, LlmResponseError, parseLlmResponse } from "../scripts/lib/schemas";
+import { extractJsonPayload, LlmResponseError, parseLlmResponse, toNewsArticle } from "../scripts/lib/schemas";
 
 function makeConfig(env: Record<string, string> = {}): IngestConfig {
   return loadConfig({
@@ -127,6 +127,70 @@ describe("parseLlmResponse y validación estricta", () => {
     assert.throws(() => parseLlmResponse("Lo siento, no puedo ayudar con eso."), LlmResponseError);
     assert.throws(() => parseLlmResponse('{"result": []}'), LlmResponseError);
     assert.throws(() => extractJsonPayload("   "), LlmResponseError);
+  });
+
+  it("completa gravedad, me_afecta y fuentes con valores seguros sin invalidar el elemento", () => {
+    const parsed = parseLlmResponse(
+      JSON.stringify({
+        items: [
+          aiItem("n_1", { relevancia: "Crítica" }),
+          aiItem("n_2", {
+            gravedad: "critico",
+            me_afecta: "Corto.",
+            fuentes: "n_2, n_3",
+          }),
+          aiItem("n_3", {
+            gravedad: "gravedad inventada",
+            me_afecta: "x".repeat(500),
+            fuentes: ["n_3", "n_3"],
+          }),
+        ],
+      }),
+    );
+
+    assert.equal(parsed.invalidItems, 0);
+    assert.equal(parsed.items.length, 3);
+
+    const [first, second, third] = parsed.items;
+    assert.equal(first.gravedad, "Crítico");
+    assert.match(first.me_afecta, /medidas urgentes/);
+    assert.deepEqual(first.fuentes, ["n_1"]);
+
+    assert.equal(second.gravedad, "Crítico");
+    assert.match(second.me_afecta, /medidas urgentes/);
+    assert.deepEqual(second.fuentes, ["n_2", "n_3"]);
+
+    assert.equal(third.gravedad, "Importante");
+    assert.equal(third.me_afecta.length, 400);
+    assert.ok(third.me_afecta.endsWith("…"));
+    assert.deepEqual(third.fuentes, ["n_3"]);
+  });
+});
+
+describe("toNewsArticle", () => {
+  it("guarda todas las fuentes del incidente con la principal primero", () => {
+    const primary = makeArticle(1);
+    const duplicate = makeArticle(2);
+    const parsed = parseLlmResponse(
+      JSON.stringify({
+        items: [
+          aiItem(primary.id, {
+            fuentes: [primary.id, duplicate.id],
+            gravedad: "Crítico",
+            me_afecta: "Actualiza el producto afectado cuanto antes.",
+          }),
+        ],
+      }),
+    );
+
+    const article = toNewsArticle(primary, parsed.items[0], "2026-12-23T12:00:00.000Z", [duplicate, primary]);
+    assert.equal(article.gravedad, "Crítico");
+    assert.equal(article.me_afecta, "Actualiza el producto afectado cuanto antes.");
+    assert.equal(article.fuentes?.length, 2);
+    assert.equal(article.fuentes?.[0].url, primary.url_original);
+    assert.equal(article.fuentes?.[0].principal, true);
+    assert.equal(article.fuentes?.[1].url, duplicate.url_original);
+    assert.equal(article.fuentes?.[1].principal, false);
   });
 });
 
@@ -265,6 +329,37 @@ describe("summarizeArticles", () => {
     assert.equal(outcome.stopReason, null);
     assert.deepEqual(delivered.map((item) => item.input.id), articles.map((article) => article.id));
     assert.equal(delivered[0].ai.titulo_es, "Titular de prueba en español");
+  });
+
+  it("agrupa varias noticias del mismo incidente en un solo elemento con todas sus fuentes", async () => {
+    const articles = Array.from({ length: 3 }, (_, index) => makeArticle(index + 1));
+    const config = makeConfig({ LLM_BATCH_SIZE: "3" });
+    const delivered: ProcessedItem[] = [];
+    const fakeFetch = (async (_url: string | URL | Request, init?: RequestInit) => {
+      const ids = idsFromUserText(userTextFromInit(init));
+      return geminiOk({
+        items: [
+          aiItem(ids[0], { fuentes: [ids[0], ids[1], "n_id_inventado"] }),
+          aiItem(ids[2], { fuentes: [ids[2]] }),
+        ],
+      });
+    }) as typeof fetch;
+
+    const outcome = await summarizeArticles(articles, config, {
+      fetchImpl: fakeFetch,
+      sleep: async () => undefined,
+      onItems: (items) => {
+        delivered.push(...items);
+      },
+    });
+
+    assert.equal(outcome.processed, 2);
+    assert.equal(outcome.failed.length, 0);
+    assert.equal(delivered.length, 2);
+    assert.equal(delivered[0].input.id, articles[0].id);
+    assert.deepEqual(delivered[0].sources.map((source) => source.id), [articles[0].id, articles[1].id]);
+    assert.equal(delivered[1].input.id, articles[2].id);
+    assert.deepEqual(delivered[1].sources.map((source) => source.id), [articles[2].id]);
   });
 
   it("reintenta individualmente solo los elementos inválidos o ausentes de un lote", async () => {

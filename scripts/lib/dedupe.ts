@@ -227,6 +227,19 @@ interface IndexedTitle {
   quantities: Set<string>;
 }
 
+export interface DedupeEntryInput {
+  url: string;
+  title: string;
+  demo?: boolean;
+  /** Referencia opcional del llamador (por ejemplo el id de la noticia guardada). */
+  ref?: string;
+}
+
+export interface DedupeMatch {
+  url: string;
+  ref?: string;
+}
+
 function indexTitle(raw: string): IndexedTitle {
   const tokens = titleTokens(raw);
   const informative = new Set<string>();
@@ -267,23 +280,20 @@ export function titleSimilarity(a: string, b: string): number {
  */
 export class DedupeIndex {
   private readonly urls = new Set<string>();
-  private readonly titles: IndexedTitle[] = [];
+  private readonly entries: Array<{ title: IndexedTitle; urlKey: string; ref?: string }> = [];
 
-  constructor(
-    entries: Array<{ url: string; title: string; demo?: boolean }> = [],
-    private readonly threshold = 0.75,
-  ) {
+  constructor(entries: DedupeEntryInput[] = [], private readonly threshold = 0.75) {
     for (const entry of entries) {
       if (entry.demo) continue;
-      this.add(entry.url, entry.title);
+      this.add(entry.url, entry.title, entry.ref);
     }
   }
 
-  add(url: string, title: string): void {
+  add(url: string, title: string, ref?: string): void {
     const urlKey = normalizeUrl(url);
     if (urlKey) this.urls.add(urlKey);
     const indexed = indexTitle(title);
-    if (indexed.tokens.size > 0) this.titles.push(indexed);
+    if (indexed.tokens.size > 0) this.entries.push({ title: indexed, urlKey, ref });
   }
 
   hasUrl(url: string): boolean {
@@ -291,12 +301,13 @@ export class DedupeIndex {
     return key !== "" && this.urls.has(key);
   }
 
-  findSimilarTitle(title: string): boolean {
+  findSimilarTitleMatch(title: string): DedupeMatch | null {
     const incoming = indexTitle(title);
-    if (!incoming.normalized || incoming.tokens.size === 0) return false;
+    if (!incoming.normalized || incoming.tokens.size === 0) return null;
 
-    for (const candidate of this.titles) {
-      if (candidate.normalized === incoming.normalized) return true;
+    for (const entry of this.entries) {
+      const candidate = entry.title;
+      if (candidate.normalized === incoming.normalized) return { url: entry.urlKey, ref: entry.ref };
       if (disjoint(candidate.cves, incoming.cves)) continue;
       if (disjoint(candidate.quantities, incoming.quantities)) continue;
 
@@ -306,7 +317,7 @@ export class DedupeIndex {
 
       const union = incoming.tokens.size + candidate.tokens.size - intersection;
       const jaccard = intersection / union;
-      if (jaccard >= this.threshold) return true;
+      if (jaccard >= this.threshold) return { url: entry.urlKey, ref: entry.ref };
 
       // Segunda regla: titular corto prácticamente contenido en el otro,
       // siempre que lo compartido incluya al menos dos tokens informativos.
@@ -315,10 +326,14 @@ export class DedupeIndex {
       if (overlap >= 0.6 && intersection >= 3) {
         let sharedInformative = 0;
         for (const token of incoming.informative) if (candidate.informative.has(token)) sharedInformative += 1;
-        if (sharedInformative >= 3) return true;
+        if (sharedInformative >= 3) return { url: entry.urlKey, ref: entry.ref };
       }
     }
-    return false;
+    return null;
+  }
+
+  findSimilarTitle(title: string): boolean {
+    return this.findSimilarTitleMatch(title) !== null;
   }
 
   /** true si la URL ya existe o el titular es sospechosamente parecido a otro. */

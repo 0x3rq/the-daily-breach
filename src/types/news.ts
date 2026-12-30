@@ -6,6 +6,27 @@
 export const RELEVANCE_LEVELS = ["Crítica", "Alta", "Media", "Informativa"] as const;
 export type Relevance = (typeof RELEVANCE_LEVELS)[number];
 
+/** Semáforo de gravedad orientado al lector («¿me afecta?»). */
+export const SEVERITY_LEVELS = ["Informativo", "Importante", "Crítico"] as const;
+export type Severity = (typeof SEVERITY_LEVELS)[number];
+
+/** Severidad deducida para noticias antiguas que aún no traen el campo. */
+export function severityFromRelevance(relevancia: Relevance): Severity {
+  if (relevancia === "Crítica") return "Crítico";
+  if (relevancia === "Alta") return "Importante";
+  return "Informativo";
+}
+
+/** Frase de respaldo para noticias antiguas o si el LLM omite `me_afecta`. */
+export const FALLBACK_ME_AFECTA: Record<Severity, string> = {
+  Crítico:
+    "Revisa si usas los productos o servicios afectados y aplica cuanto antes las medidas urgentes indicadas por la fuente.",
+  Importante:
+    "Comprueba si usas los productos o servicios afectados y aplica las actualizaciones o precauciones recomendadas.",
+  Informativo:
+    "Es una noticia de contexto: conviene estar informado, pero no exige una acción inmediata salvo que uses los productos mencionados.",
+};
+
 export const CATEGORIES = [
   "Vulnerabilidad",
   "Ransomware",
@@ -25,6 +46,18 @@ export interface Country {
   nombre: string;
 }
 
+/** Una cobertura individual dentro de una noticia agrupada por incidente. */
+export interface NewsSource {
+  medio: string;
+  url: string;
+  /** Titular original de esa cobertura, si se conoce. */
+  titular_original?: string;
+  /** Fecha de publicación de esa cobertura en ISO 8601 UTC. */
+  fecha_publicacion?: string;
+  /** true en la fuente principal (la que enlazan `url_original` y la tarjeta). */
+  principal?: boolean;
+}
+
 export interface NewsArticle {
   id: string;
   titulo_es: string;
@@ -37,6 +70,12 @@ export interface NewsArticle {
   fecha_publicacion: string;
   pais: Country;
   relevancia: Relevance;
+  /** Semáforo de gravedad; opcional para no romper noticias históricas. */
+  gravedad?: Severity;
+  /** Respuesta breve y práctica a «¿Me afecta?»; opcional por compatibilidad. */
+  me_afecta?: string;
+  /** Todas las fuentes que cubren el incidente (la principal primero). Opcional por compatibilidad. */
+  fuentes?: NewsSource[];
   categoria: Category;
   cve: string[];
   /** Fecha de ingesta/procesado en ISO 8601 UTC. */
