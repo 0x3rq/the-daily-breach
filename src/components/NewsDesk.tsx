@@ -18,12 +18,12 @@ import {
   isValidDateKey,
   selectLead,
   toLocalDateKey,
-  toggleRelevance,
+  toggleSeverity,
   type NewsFilters,
   type PeriodValue,
 } from "@/lib/filters";
 import { joinClasses, pluralize } from "@/lib/format";
-import type { NewsData, Relevance } from "@/types/news";
+import type { NewsData, Severity } from "@/types/news";
 
 interface NewsDeskProps {
   data: NewsData;
@@ -125,11 +125,11 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
     });
   }, []);
 
-  const handleToggleRelevance = useCallback((relevance: Relevance) => {
+  const handleToggleSeverity = useCallback((severity: Severity) => {
     setFocusId(null);
     setFilters((previous) => ({
       ...previous,
-      relevancia: toggleRelevance(previous.relevancia, relevance),
+      gravedad: toggleSeverity(previous.gravedad, severity),
     }));
   }, []);
 
@@ -193,7 +193,7 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
         activeCount={activeCount}
         canReset={canReset}
         onPatch={handlePatch}
-        onToggleRelevance={handleToggleRelevance}
+        onToggleSeverity={handleToggleSeverity}
         onSelectPeriod={handleSelectPeriod}
         onClear={handleClear}
       />
@@ -288,8 +288,8 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
                     </h2>
                   </div>
                   <p className="text-xs text-muted">
-                    {filters.orden === "relevancia"
-                      ? "Ordenadas por relevancia editorial"
+                    {filters.orden === "gravedad"
+                      ? "Ordenadas por gravedad"
                       : "Ordenadas de más reciente a más antigua"}
                   </p>
                 </div>
@@ -344,7 +344,7 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
             </h2>
             <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted">
               {hasQueryOrFilters || canReset
-                ? "No hay resultados para la combinación actual de fecha, relevancia, país, categoría, fuente y búsqueda. Prueba a ampliar el periodo o restablecer los filtros."
+                ? "No hay resultados para la combinación actual de fecha, gravedad, país, categoría, fuente y búsqueda. Prueba a ampliar el periodo o restablecer los filtros."
                 : "La próxima ingesta automática volverá a consultar las fuentes. Mientras tanto, puedes revisar la configuración del proyecto."}
             </p>
             {canReset && (

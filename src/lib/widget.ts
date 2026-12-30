@@ -1,5 +1,5 @@
 import type { NewsArticle, Relevance } from "../types/news";
-import { RELEVANCE_META } from "./constants";
+import { RELEVANCE_META, SEVERITY_META, resolveSeverity } from "./constants";
 import { getArticleSources } from "./coverage";
 
 /** Número de noticias que muestra el widget de Android. */
@@ -43,8 +43,11 @@ function relevanceRank(relevance: Relevance): number {
 }
 
 function compareImportance(a: NewsArticle, b: NewsArticle): number {
-  const rankDiff = relevanceRank(b.relevancia) - relevanceRank(a.relevancia);
-  if (rankDiff !== 0) return rankDiff;
+  const severityDiff =
+    SEVERITY_META[resolveSeverity(b)].rank - SEVERITY_META[resolveSeverity(a)].rank;
+  if (severityDiff !== 0) return severityDiff;
+  const relevanceDiff = relevanceRank(b.relevancia) - relevanceRank(a.relevancia);
+  if (relevanceDiff !== 0) return relevanceDiff;
   const dateDiff = Date.parse(b.fecha_publicacion) - Date.parse(a.fecha_publicacion);
   if (dateDiff !== 0) return dateDiff;
   return a.id.localeCompare(b.id);
@@ -89,8 +92,8 @@ function uniqueStories(ranked: NewsArticle[]): NewsArticle[] {
 
 /**
  * Elige las noticias más importantes para el widget diario:
- * 1. De las publicadas en las últimas 24 h, las de mayor relevancia
- *    (Crítica > Alta > Media > Informativa) y, a igualdad, las más recientes.
+ * 1. De las publicadas en las últimas 24 h, las de mayor gravedad
+ *    (Crítico > Importante > Informativo) y, a igualdad, las más recientes.
  * 2. Si en las últimas 24 h no hay suficientes, completa con las siguientes
  *    más importantes del histórico reciente (nunca fechas futuras).
  * El resultado se devuelve ordenado por importancia.

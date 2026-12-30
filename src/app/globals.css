@@ -36,19 +36,6 @@
   --accent-soft: #f5e4e1;
   --selection: #ebc8c3;
 
-  --badge-critica-fg: #971b13;
-  --badge-critica-bg: #fbeae7;
-  --badge-critica-border: #edbdb6;
-  --badge-alta-fg: #854808;
-  --badge-alta-bg: #fbf1df;
-  --badge-alta-border: #e8cda0;
-  --badge-media-fg: #175a70;
-  --badge-media-bg: #e8f2f5;
-  --badge-media-border: #b8d4dd;
-  --badge-informativa-fg: #514c45;
-  --badge-informativa-bg: #f0ede6;
-  --badge-informativa-border: #d8d2c6;
-
   --severity-informativo-fg: #24633d;
   --severity-informativo-bg: #e7f4ec;
   --severity-informativo-border: #b5dac3;
@@ -75,19 +62,6 @@
   --accent-strong: #ffa198;
   --accent-soft: rgba(255, 122, 110, 0.12);
   --selection: rgba(255, 122, 110, 0.3);
-
-  --badge-critica-fg: #ff9a8f;
-  --badge-critica-bg: rgba(240, 93, 79, 0.14);
-  --badge-critica-border: rgba(240, 93, 79, 0.36);
-  --badge-alta-fg: #f2bc6b;
-  --badge-alta-bg: rgba(226, 155, 58, 0.13);
-  --badge-alta-border: rgba(226, 155, 58, 0.34);
-  --badge-media-fg: #84c5d9;
-  --badge-media-bg: rgba(90, 170, 196, 0.13);
-  --badge-media-border: rgba(90, 170, 196, 0.32);
-  --badge-informativa-fg: #c4bdb1;
-  --badge-informativa-bg: rgba(180, 170, 155, 0.1);
-  --badge-informativa-border: rgba(180, 170, 155, 0.28);
 
   --severity-informativo-fg: #8bd6a4;
   --severity-informativo-bg: rgba(76, 175, 110, 0.14);
@@ -116,19 +90,6 @@
     --accent-strong: #ffa198;
     --accent-soft: rgba(255, 122, 110, 0.12);
     --selection: rgba(255, 122, 110, 0.3);
-
-    --badge-critica-fg: #ff9a8f;
-    --badge-critica-bg: rgba(240, 93, 79, 0.14);
-    --badge-critica-border: rgba(240, 93, 79, 0.36);
-    --badge-alta-fg: #f2bc6b;
-    --badge-alta-bg: rgba(226, 155, 58, 0.13);
-    --badge-alta-border: rgba(226, 155, 58, 0.34);
-    --badge-media-fg: #84c5d9;
-    --badge-media-bg: rgba(90, 170, 196, 0.13);
-    --badge-media-border: rgba(90, 170, 196, 0.32);
-    --badge-informativa-fg: #c4bdb1;
-    --badge-informativa-bg: rgba(180, 170, 155, 0.1);
-    --badge-informativa-border: rgba(180, 170, 155, 0.28);
 
     --severity-informativo-fg: #8bd6a4;
     --severity-informativo-bg: rgba(76, 175, 110, 0.14);
@@ -243,104 +204,9 @@
   }
 
   .demo-notice {
-    background: var(--badge-alta-bg);
-    border-bottom: 1px solid var(--badge-alta-border);
-    color: var(--badge-alta-fg);
-  }
-
-  /* Insignias y puntos de relevancia */
-  .relevance-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    font-family: var(--font-sans);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .relevance-badge--critica {
-    background: var(--badge-critica-bg);
-    border-color: var(--badge-critica-border);
-    color: var(--badge-critica-fg);
-  }
-
-  .relevance-badge--alta {
-    background: var(--badge-alta-bg);
-    border-color: var(--badge-alta-border);
-    color: var(--badge-alta-fg);
-  }
-
-  .relevance-badge--media {
-    background: var(--badge-media-bg);
-    border-color: var(--badge-media-border);
-    color: var(--badge-media-fg);
-  }
-
-  .relevance-badge--informativa {
-    background: var(--badge-informativa-bg);
-    border-color: var(--badge-informativa-border);
-    color: var(--badge-informativa-fg);
-  }
-
-  .relevance-dot-critica {
-    background: var(--badge-critica-fg);
-  }
-
-  .relevance-dot-alta {
-    background: var(--badge-alta-fg);
-  }
-
-  .relevance-dot-media {
-    background: var(--badge-media-fg);
-  }
-
-  .relevance-dot-informativa {
-    background: var(--badge-informativa-fg);
-  }
-
-  .relevance-chip--active-critica {
-    background: var(--badge-critica-bg);
-    border-color: var(--badge-critica-border);
-    color: var(--badge-critica-fg);
-  }
-
-  .relevance-chip--active-alta {
-    background: var(--badge-alta-bg);
-    border-color: var(--badge-alta-border);
-    color: var(--badge-alta-fg);
-  }
-
-  .relevance-chip--active-media {
-    background: var(--badge-media-bg);
-    border-color: var(--badge-media-border);
-    color: var(--badge-media-fg);
-  }
-
-  .relevance-chip--active-informativa {
-    background: var(--badge-informativa-bg);
-    border-color: var(--badge-informativa-border);
-    color: var(--badge-informativa-fg);
-  }
-
-  .relevance-stripe-critica {
-    background: var(--badge-critica-fg);
-  }
-
-  .relevance-stripe-alta {
-    background: var(--badge-alta-fg);
-  }
-
-  .relevance-stripe-media {
-    background: var(--badge-media-fg);
-  }
-
-  .relevance-stripe-informativa {
-    background: var(--badge-informativa-fg);
+    background: var(--severity-importante-bg);
+    border-bottom: 1px solid var(--severity-importante-border);
+    color: var(--severity-importante-fg);
   }
 
   /* Semáforo de gravedad y bloque «¿Me afecta?» */
@@ -374,6 +240,48 @@
     background: var(--severity-critico-bg);
     border-color: var(--severity-critico-border);
     color: var(--severity-critico-fg);
+  }
+
+  .severity-dot--informativo {
+    background: var(--severity-informativo-fg);
+  }
+
+  .severity-dot--importante {
+    background: var(--severity-importante-fg);
+  }
+
+  .severity-dot--critico {
+    background: var(--severity-critico-fg);
+  }
+
+  .severity-chip--active-informativo {
+    background: var(--severity-informativo-bg);
+    border-color: var(--severity-informativo-border);
+    color: var(--severity-informativo-fg);
+  }
+
+  .severity-chip--active-importante {
+    background: var(--severity-importante-bg);
+    border-color: var(--severity-importante-border);
+    color: var(--severity-importante-fg);
+  }
+
+  .severity-chip--active-critico {
+    background: var(--severity-critico-bg);
+    border-color: var(--severity-critico-border);
+    color: var(--severity-critico-fg);
+  }
+
+  .severity-stripe--informativo {
+    background: var(--severity-informativo-fg);
+  }
+
+  .severity-stripe--importante {
+    background: var(--severity-importante-fg);
+  }
+
+  .severity-stripe--critico {
+    background: var(--severity-critico-fg);
   }
 
   .me-afecta {

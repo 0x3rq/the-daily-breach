@@ -4,6 +4,7 @@ import {
   FALLBACK_ME_AFECTA,
   RELEVANCE_LEVELS,
   SEVERITY_LEVELS,
+  relevanceFromSeverity,
   severityFromRelevance,
   type Category,
   type Country,
@@ -227,6 +228,8 @@ export const LlmItemSchema = LlmItemBaseSchema.transform((item) => {
     ...item,
     fuentes,
     gravedad,
+    // El semáforo manda en la web; `relevancia` queda coherente para el widget.
+    relevancia: relevanceFromSeverity(gravedad),
     me_afecta: item.me_afecta ?? FALLBACK_ME_AFECTA[gravedad],
   };
 });

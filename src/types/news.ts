@@ -17,6 +17,13 @@ export function severityFromRelevance(relevancia: Relevance): Severity {
   return "Informativo";
 }
 
+/** Relevancia editorial coherente con el semáforo para noticias nuevas. */
+export function relevanceFromSeverity(severity: Severity): Relevance {
+  if (severity === "Crítico") return "Crítica";
+  if (severity === "Importante") return "Alta";
+  return "Informativa";
+}
+
 /** Frase de respaldo para noticias antiguas o si el LLM omite `me_afecta`. */
 export const FALLBACK_ME_AFECTA: Record<Severity, string> = {
   Crítico:

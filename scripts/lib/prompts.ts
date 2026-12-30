@@ -16,15 +16,11 @@ Para CADA incidente (o noticia individual si no se agrupa) genera un objeto con 
 - "titulo_es": titular periodístico en español, claro y fiel al original. Traduce y adapta; no copies literalmente si suena antinatural. Sin comillas alrededor, sin clichês y sin inventar datos.
 - "resumen_es": resumen en español de 2 a 4 frases completas. Directo y sin relleno: qué ocurrió, a quién afecta y cuál es el impacto. No repitas el titular de forma literal ni añadas datos que no estén en la noticia.
 - "pais": país principal afectado o involucrado, como objeto {"codigo": "US", "nombre": "Estados Unidos"}. Usa el código ISO 3166-1 alfa-2 en mayúsculas y el nombre del país en español. Si la noticia afecta a varios países o tiene alcance global, usa {"codigo": "GLOBAL", "nombre": "Global"}.
-- "relevancia": exactamente una de estas opciones:
-  * "Crítica": zero-day explotado activamente, brecha masiva, ataque a infraestructura crítica, ransomware activo contra servicios esenciales, parche urgente o crisis de seguridad de gran alcance.
-  * "Alta": vulnerabilidad grave con explotación probable o confirmada, incidente relevante, campaña dirigida importante, respuesta urgente de un organismo o regulador.
-  * "Media": vulnerabilidades importantes sin explotación conocida, incidentes limitados, tendencias o investigaciones relevantes.
-  * "Informativa": notas de contexto, guías, actualizaciones menores, anuncios o divulgación sin impacto inmediato.
 - "gravedad": semáforo para el lector, exactamente una de estas opciones:
   * "Informativo": contexto, guías, divulgación, actualizaciones menores o anuncios sin riesgo inmediato para la mayoría de usuarios.
   * "Importante": riesgo real para un sector o unos usuarios concretos, vulnerabilidad grave, incidente relevante o actualización que conviene aplicar.
   * "Crítico": explotación activa o zero-day, brecha masiva, ataque a infraestructura crítica, ransomware activo o riesgo amplio e inmediato.
+- "relevancia": prioridad editorial interna, coherente con "gravedad": "Crítico" → "Crítica", "Importante" → "Alta", "Informativo" → "Informativa".
 - "me_afecta": frase breve en español (1 o 2 frases, máximo 240 caracteres) que responda de forma clara, directa y práctica a «¿Me afecta?» para cualquier lector, aunque no sea experto: di a quién afecta y qué acción concreta puede tomar (actualizar, cambiar contraseña, revisar una cuenta, extremar precauciones, etc.). Si no afecta a la mayoría, dilo con naturalidad. Sin alarmismo, sin tecnicismos innecesarios y sin inventar datos que no estén en la noticia.
 - "categoria": exactamente una de: "Vulnerabilidad", "Ransomware", "Brecha de datos", "Ciberespionaje", "Ciberataque", "Fraude", "Regulación", "Otras".
 - "cve": array con los códigos CVE mencionados en las noticias del grupo (formato "CVE-AAAA-NNNN"), sin duplicados. Si no hay ninguno, usa [].

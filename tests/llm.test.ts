@@ -157,10 +157,13 @@ describe("parseLlmResponse y validación estricta", () => {
     assert.deepEqual(first.fuentes, ["n_1"]);
 
     assert.equal(second.gravedad, "Crítico");
+    // El semáforo manda: la relevancia almacenada queda coherente para el widget.
+    assert.equal(second.relevancia, "Crítica");
     assert.match(second.me_afecta, /medidas urgentes/);
     assert.deepEqual(second.fuentes, ["n_2", "n_3"]);
 
     assert.equal(third.gravedad, "Importante");
+    assert.equal(third.relevancia, "Alta");
     assert.equal(third.me_afecta.length, 400);
     assert.ok(third.me_afecta.endsWith("…"));
     assert.deepEqual(third.fuentes, ["n_3"]);

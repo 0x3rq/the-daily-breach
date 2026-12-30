@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { NewsArticle, Relevance } from "../src/types/news";
+import type { NewsArticle, Severity } from "../src/types/news";
 import {
   buildFilterOptions,
   countActiveFilters,
@@ -16,7 +16,7 @@ import {
   selectLead,
   sortArticles,
   toLocalDateKey,
-  toggleRelevance,
+  toggleSeverity,
 } from "../src/lib/filters";
 import { countryFlag, formatDateTime, formatEditionDate, formatRelativeUpdate, pluralize } from "../src/lib/format";
 
@@ -144,15 +144,15 @@ describe("filterAndSortNews", () => {
     assert.deepEqual(articles.map((a) => a.id), ["n_0001", "n_0002", "n_0003", "n_0004"]);
   });
 
-  it("ordena por relevancia y desempata por fecha", () => {
-    const filters = { ...createDefaultFilters(), orden: "relevancia" as const };
+  it("ordena por gravedad y desempata por fecha", () => {
+    const filters = { ...createDefaultFilters(), orden: "gravedad" as const };
     assert.deepEqual(filterAndSortNews(articles, filters, NOW).map((a) => a.id), ["n_0002", "n_0003", "n_0001", "n_0004"]);
   });
 
-  it("combina relevancia múltiple, país, categoría, fuente, periodo y texto", () => {
+  it("combina gravedad múltiple, país, categoría, fuente, periodo y texto", () => {
     const filters = {
       ...createDefaultFilters(),
-      relevancia: ["Crítica", "Alta"] as Relevance[],
+      gravedad: ["Crítico", "Importante"] as Severity[],
       pais: "US",
       categoria: "Vulnerabilidad",
       fuente: "BleepingComputer",
@@ -165,14 +165,14 @@ describe("filterAndSortNews", () => {
     assert.deepEqual(filterAndSortNews(articles, withoutPeriod, NOW).map((a) => a.id), ["n_0003"]);
   });
 
-  it("selectLead elige la Crítica/Alta más reciente y cae a la primera si no hay", () => {
+  it("selectLead elige la Importante/Crítica más reciente y cae a la primera si no hay", () => {
     const sorted = sortArticles(articles, "recientes");
-    assert.equal(selectLead(sorted, "recientes")?.id, "n_0003"); // Alta del 22 21:00 es más reciente que la Crítica del 20
+    assert.equal(selectLead(sorted, "recientes")?.id, "n_0003"); // Importante del 22 21:00 es más reciente que la Crítica del 20
     const onlyLow = sortArticles(articles.filter((a) => a.relevancia === "Media" || a.relevancia === "Informativa"), "recientes");
     assert.equal(selectLead(onlyLow, "recientes")?.id, "n_0001");
     assert.equal(selectLead([], "recientes"), null);
-    const byRelevance = sortArticles(articles, "relevancia");
-    assert.equal(selectLead(byRelevance, "relevancia")?.id, "n_0002");
+    const bySeverity = sortArticles(articles, "gravedad");
+    assert.equal(selectLead(bySeverity, "gravedad")?.id, "n_0002");
   });
 });
 
@@ -187,22 +187,22 @@ describe("URL persistente", () => {
     const filters = {
       periodo: "fecha" as const,
       fecha: "2026-12-22",
-      relevancia: ["Crítica", "Alta"] as Relevance[],
+      gravedad: ["Crítico", "Importante"] as Severity[],
       pais: "US",
       categoria: "Brecha de datos",
       fuente: "The Hacker News",
       q: "zero-day windows",
-      orden: "relevancia" as const,
+      orden: "gravedad" as const,
     };
     const params = filtersToSearchParams(filters);
     assert.equal(params.get("periodo"), "fecha");
     assert.equal(params.get("fecha"), "2026-12-22");
-    assert.equal(params.get("relevancia"), "critica,alta");
+    assert.equal(params.get("gravedad"), "critico,importante");
     assert.equal(params.get("pais"), "US");
     assert.equal(params.get("categoria"), "Brecha de datos");
     assert.equal(params.get("fuente"), "The Hacker News");
     assert.equal(params.get("q"), "zero-day windows");
-    assert.equal(params.get("orden"), "relevancia");
+    assert.equal(params.get("orden"), "gravedad");
     assert.deepEqual(filtersFromSearchParams(new URLSearchParams(params.toString())), filters);
   });
 
@@ -212,14 +212,20 @@ describe("URL persistente", () => {
     assert.equal(inferred.fecha, "2026-12-22");
 
     const invalid = filtersFromSearchParams(
-      new URLSearchParams("periodo=fecha&fecha=2026-99-99&relevancia=alta,inexistente&pais=USA&categoria=Inventada&orden=aleatorio"),
+      new URLSearchParams("periodo=fecha&fecha=2026-99-99&gravedad=importante,inexistente&pais=USA&categoria=Inventada&orden=aleatorio"),
     );
     assert.equal(invalid.periodo, "todo");
     assert.equal(invalid.fecha, "");
-    assert.deepEqual(invalid.relevancia, ["Alta"]);
+    assert.deepEqual(invalid.gravedad, ["Importante"]);
     assert.equal(invalid.pais, "todos");
     assert.equal(invalid.categoria, "todas");
     assert.equal(invalid.orden, "recientes");
+  });
+
+  it("mantiene compatibilidad con URLs antiguas de relevancia", () => {
+    const legacy = filtersFromSearchParams(new URLSearchParams("relevancia=critica,alta,media,informativa&orden=relevancia"));
+    assert.deepEqual(legacy.gravedad, ["Crítico", "Importante", "Informativo"]);
+    assert.equal(legacy.orden, "gravedad");
   });
 
   it("cuenta filtros activos y detecta estado no por defecto", () => {
@@ -227,21 +233,21 @@ describe("URL persistente", () => {
     assert.equal(countActiveFilters(defaults), 0);
     assert.equal(hasNonDefaultFilters(defaults), false);
 
-    const filters = { ...defaults, relevancia: ["Crítica", "Alta"] as Relevance[], q: "  cisa ", pais: "US", periodo: "7d" as const };
+    const filters = { ...defaults, gravedad: ["Crítico", "Importante"] as Severity[], q: "  cisa ", pais: "US", periodo: "7d" as const };
     assert.equal(countActiveFilters(filters), 5);
     assert.equal(hasNonDefaultFilters(filters), true);
-    assert.equal(hasNonDefaultFilters({ ...defaults, orden: "relevancia" }), true);
+    assert.equal(hasNonDefaultFilters({ ...defaults, orden: "gravedad" }), true);
   });
 
-  it("toggleRelevance añade/quita y conserva el orden canónico", () => {
-    assert.deepEqual(toggleRelevance([], "Alta"), ["Alta"]);
-    assert.deepEqual(toggleRelevance(["Alta"], "Crítica"), ["Crítica", "Alta"]);
-    assert.deepEqual(toggleRelevance(["Crítica", "Alta"], "Crítica"), ["Alta"]);
+  it("toggleSeverity añade/quita y conserva el orden canónico", () => {
+    assert.deepEqual(toggleSeverity([], "Importante"), ["Importante"]);
+    assert.deepEqual(toggleSeverity(["Importante"], "Crítico"), ["Crítico", "Importante"]);
+    assert.deepEqual(toggleSeverity(["Crítico", "Importante"], "Crítico"), ["Importante"]);
   });
 });
 
 describe("opciones de filtro", () => {
-  it("cuenta países, categorías, fuentes y relevancias", () => {
+  it("cuenta países, categorías, fuentes y gravedades", () => {
     const options = buildFilterOptions([
       makeArticle(1, { pais: { codigo: "US", nombre: "Estados Unidos" }, fuente: "The Hacker News", relevancia: "Crítica" }),
       makeArticle(2, { pais: { codigo: "US", nombre: "Estados Unidos" }, fuente: "BleepingComputer", relevancia: "Alta" }),
@@ -255,7 +261,7 @@ describe("opciones de filtro", () => {
       { value: "BleepingComputer", count: 1 },
       { value: "The Hacker News", count: 2 },
     ]);
-    assert.deepEqual(options.relevanceCounts, { Crítica: 2, Alta: 1, Media: 0, Informativa: 0 });
+    assert.deepEqual(options.severityCounts, { Informativo: 0, Importante: 1, Crítico: 2 });
     assert.deepEqual(options.categories.map((c) => c.value), ["Vulnerabilidad", "Ransomware"]);
   });
 });

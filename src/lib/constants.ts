@@ -41,10 +41,6 @@ export const RELEVANCE_META: Record<Relevance, RelevanceMeta> = {
   },
 };
 
-export const RELEVANCE_BY_SLUG = Object.fromEntries(
-  Object.values(RELEVANCE_META).map((meta) => [meta.slug, meta.label]),
-) as Record<RelevanceMeta["slug"], Relevance>;
-
 export interface SeverityMeta {
   label: Severity;
   slug: "informativo" | "importante" | "critico";

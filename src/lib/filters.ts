@@ -1,17 +1,17 @@
-import { CATEGORIES, RELEVANCE_LEVELS, type Category, type NewsArticle, type Relevance } from "../types/news";
-import { RELEVANCE_BY_SLUG, RELEVANCE_META } from "./constants";
+import { CATEGORIES, SEVERITY_LEVELS, type Category, type NewsArticle, type Severity } from "../types/news";
+import { resolveSeverity, SEVERITY_META } from "./constants";
 
 export const PERIOD_VALUES = ["todo", "hoy", "ayer", "7d", "30d", "fecha"] as const;
 export type PeriodValue = (typeof PERIOD_VALUES)[number];
 
-export const SORT_VALUES = ["recientes", "relevancia"] as const;
+export const SORT_VALUES = ["recientes", "gravedad"] as const;
 export type SortValue = (typeof SORT_VALUES)[number];
 
 export interface NewsFilters {
   periodo: PeriodValue;
   /** Fecha local YYYY-MM-DD; solo se usa cuando periodo === "fecha". */
   fecha: string;
-  relevancia: Relevance[];
+  gravedad: Severity[];
   /** "todos" o código ISO / GLOBAL. */
   pais: string;
   /** "todas" o una categoría válida. */
@@ -25,7 +25,7 @@ export interface NewsFilters {
 export const DEFAULT_FILTERS: NewsFilters = {
   periodo: "todo",
   fecha: "",
-  relevancia: [],
+  gravedad: [],
   pais: "todos",
   categoria: "todas",
   fuente: "todas",
@@ -34,8 +34,11 @@ export const DEFAULT_FILTERS: NewsFilters = {
 };
 
 export function createDefaultFilters(): NewsFilters {
-  return { ...DEFAULT_FILTERS, relevancia: [] };
+  return { ...DEFAULT_FILTERS, gravedad: [] };
 }
+
+/** Orden descendente del semáforo para chips y URLs canónicas. */
+const SEVERITY_ORDER_DESC: Severity[] = [...SEVERITY_LEVELS].reverse();
 
 /* ------------------------------------------------------------------ */
 /* Fechas locales                                                      */
@@ -112,6 +115,7 @@ function buildSearchHaystack(article: NewsArticle): string {
       article.titulo_original,
       article.fuente,
       article.categoria,
+      resolveSeverity(article),
       article.relevancia,
       article.pais.nombre,
       article.pais.codigo,
@@ -132,37 +136,37 @@ export function matchesQuery(article: NewsArticle, query: string): boolean {
 /* Filtrado y orden                                                    */
 /* ------------------------------------------------------------------ */
 
-export function relevanceRank(relevance: Relevance): number {
-  return RELEVANCE_META[relevance].rank;
+export function severityRank(severity: Severity): number {
+  return SEVERITY_META[severity].rank;
 }
 
 function compareByDateDesc(a: NewsArticle, b: NewsArticle): number {
   const diff = Date.parse(b.fecha_publicacion) - Date.parse(a.fecha_publicacion);
   if (diff !== 0) return diff;
-  const rank = relevanceRank(b.relevancia) - relevanceRank(a.relevancia);
+  const rank = severityRank(resolveSeverity(b)) - severityRank(resolveSeverity(a));
   if (rank !== 0) return rank;
   return a.id.localeCompare(b.id);
 }
 
-export function compareByRelevance(a: NewsArticle, b: NewsArticle): number {
-  const rank = relevanceRank(b.relevancia) - relevanceRank(a.relevancia);
+export function compareBySeverity(a: NewsArticle, b: NewsArticle): number {
+  const rank = severityRank(resolveSeverity(b)) - severityRank(resolveSeverity(a));
   if (rank !== 0) return rank;
   return compareByDateDesc(a, b);
 }
 
 export function sortArticles(articles: NewsArticle[], sort: SortValue): NewsArticle[] {
   const copy = [...articles];
-  copy.sort(sort === "relevancia" ? compareByRelevance : compareByDateDesc);
+  copy.sort(sort === "gravedad" ? compareBySeverity : compareByDateDesc);
   return copy;
 }
 
 /** Aplica todos los filtros y devuelve una copia ordenada (no muta `articles`). */
 export function filterAndSortNews(articles: NewsArticle[], filters: NewsFilters, now: Date): NewsArticle[] {
   const query = filters.q.trim();
-  const selectedRelevance = new Set<Relevance>(filters.relevancia);
+  const selectedSeverity = new Set<Severity>(filters.gravedad);
 
   const matched = articles.filter((article) => {
-    if (selectedRelevance.size > 0 && !selectedRelevance.has(article.relevancia)) return false;
+    if (selectedSeverity.size > 0 && !selectedSeverity.has(resolveSeverity(article))) return false;
     if (filters.pais !== "todos" && article.pais.codigo !== filters.pais) return false;
     if (filters.categoria !== "todas" && article.categoria !== filters.categoria) return false;
     if (filters.fuente !== "todas" && article.fuente !== filters.fuente) return false;
@@ -176,13 +180,13 @@ export function filterAndSortNews(articles: NewsArticle[], filters: NewsFilters,
 
 /**
  * Elige la noticia principal de la portada:
- * - orden "recientes": la noticia Crítica o Alta más reciente; si no hay, la primera.
- * - orden "relevancia": la de mayor relevancia (y más reciente entre empates).
+ * - orden "recientes": la noticia Importante o Crítica más reciente; si no hay, la primera.
+ * - orden "gravedad": la de mayor gravedad (y más reciente entre empates).
  */
 export function selectLead(sorted: NewsArticle[], sort: SortValue): NewsArticle | null {
   if (sorted.length === 0) return null;
-  if (sort === "relevancia") return sorted[0];
-  return sorted.find((article) => relevanceRank(article.relevancia) >= 3) ?? sorted[0];
+  if (sort === "gravedad") return sorted[0];
+  return sorted.find((article) => severityRank(resolveSeverity(article)) >= 2) ?? sorted[0];
 }
 
 /* ------------------------------------------------------------------ */
@@ -199,17 +203,17 @@ export interface FilterOptions {
   countries: CountryOption[];
   categories: Array<{ value: Category; count: number }>;
   sources: Array<{ value: string; count: number }>;
-  relevanceCounts: Record<Relevance, number>;
+  severityCounts: Record<Severity, number>;
 }
 
 export function buildFilterOptions(articles: NewsArticle[]): FilterOptions {
   const countryMap = new Map<string, { nombre: string; count: number }>();
   const categoryCounts = new Map<Category, number>();
   const sourceCounts = new Map<string, number>();
-  const relevanceCounts: Record<Relevance, number> = { Crítica: 0, Alta: 0, Media: 0, Informativa: 0 };
+  const severityCounts: Record<Severity, number> = { Informativo: 0, Importante: 0, Crítico: 0 };
 
   for (const article of articles) {
-    relevanceCounts[article.relevancia] += 1;
+    severityCounts[resolveSeverity(article)] += 1;
 
     const existingCountry = countryMap.get(article.pais.codigo);
     if (existingCountry) {
@@ -238,7 +242,7 @@ export function buildFilterOptions(articles: NewsArticle[]): FilterOptions {
     .map(([value, count]) => ({ value, count }))
     .sort((a, b) => a.value.localeCompare(b.value, "es"));
 
-  return { countries, categories, sources, relevanceCounts };
+  return { countries, categories, sources, severityCounts };
 }
 
 /* ------------------------------------------------------------------ */
@@ -249,7 +253,7 @@ export function buildFilterOptions(articles: NewsArticle[]): FilterOptions {
 export function countActiveFilters(filters: NewsFilters): number {
   let count = 0;
   if (filters.periodo !== "todo") count += 1;
-  count += filters.relevancia.length;
+  count += filters.gravedad.length;
   if (filters.pais !== "todos") count += 1;
   if (filters.categoria !== "todas") count += 1;
   if (filters.fuente !== "todas") count += 1;
@@ -261,9 +265,16 @@ export function hasNonDefaultFilters(filters: NewsFilters): boolean {
   return countActiveFilters(filters) > 0 || filters.orden !== "recientes";
 }
 
-function isRelevance(value: string): value is Relevance {
-  return (RELEVANCE_LEVELS as readonly string[]).includes(value);
-}
+/** Slugs aceptados en URLs, incluidos los antiguos de `relevancia`. */
+const SEVERITY_SLUG_ALIASES: Record<string, Severity> = {
+  critico: "Crítico",
+  critica: "Crítico",
+  importante: "Importante",
+  alta: "Importante",
+  informativo: "Informativo",
+  informativa: "Informativo",
+  media: "Informativo",
+};
 
 function isCategory(value: string): value is Category {
   return (CATEGORIES as readonly string[]).includes(value);
@@ -272,7 +283,8 @@ function isCategory(value: string): value is Category {
 /**
  * Lee los filtros desde la query string. Los valores inválidos se ignoran sin
  * romper la vista; los parámetros ausentes toman su valor por defecto.
- * Parámetros: periodo, fecha, relevancia, pais, categoria, fuente, q, orden.
+ * Parámetros: periodo, fecha, gravedad (acepta `relevancia` por compatibilidad),
+ * pais, categoria, fuente, q, orden (acepta `relevancia` como sinónimo de `gravedad`).
  */
 export function filtersFromSearchParams(params: URLSearchParams): NewsFilters {
   const filters = createDefaultFilters();
@@ -289,16 +301,14 @@ export function filtersFromSearchParams(params: URLSearchParams): NewsFilters {
     else filters.periodo = "todo";
   }
 
-  const selectedSlugs = new Set(
-    (params.get("relevancia") ?? "")
-      .split(",")
-      .map((slug) => slug.trim().toLowerCase())
-      .filter(Boolean),
-  );
-  filters.relevancia = RELEVANCE_LEVELS.filter((relevance) => {
-    const slug = RELEVANCE_META[relevance].slug;
-    return selectedSlugs.has(slug) || selectedSlugs.has(RELEVANCE_BY_SLUG[slug]);
-  });
+  // `gravedad` es el parámetro actual; `relevancia` se mantiene para enlaces antiguos.
+  const rawSeverity = params.get("gravedad") ?? params.get("relevancia") ?? "";
+  const selectedSeverities = new Set<Severity>();
+  for (const slug of rawSeverity.split(",").map((value) => value.trim().toLowerCase())) {
+    const severity = SEVERITY_SLUG_ALIASES[slug];
+    if (severity) selectedSeverities.add(severity);
+  }
+  filters.gravedad = SEVERITY_ORDER_DESC.filter((severity) => selectedSeverities.has(severity));
 
   const rawPais = (params.get("pais") ?? "").trim().toUpperCase();
   if (rawPais === "GLOBAL" || /^[A-Z]{2}$/.test(rawPais)) filters.pais = rawPais;
@@ -317,7 +327,8 @@ export function filtersFromSearchParams(params: URLSearchParams): NewsFilters {
   if (rawQuery) filters.q = rawQuery.slice(0, 120);
 
   const rawOrden = (params.get("orden") ?? "").trim().toLowerCase();
-  if ((SORT_VALUES as readonly string[]).includes(rawOrden)) filters.orden = rawOrden as SortValue;
+  if (rawOrden === "relevancia") filters.orden = "gravedad";
+  else if ((SORT_VALUES as readonly string[]).includes(rawOrden)) filters.orden = rawOrden as SortValue;
 
   return filters;
 }
@@ -331,9 +342,11 @@ export function filtersToSearchParams(filters: NewsFilters): URLSearchParams {
     if (filters.periodo === "fecha" && isValidDateKey(filters.fecha)) params.set("fecha", filters.fecha);
   }
 
-  const selected = new Set(filters.relevancia);
-  const slugs = RELEVANCE_LEVELS.filter((relevance) => selected.has(relevance)).map((relevance) => RELEVANCE_META[relevance].slug);
-  if (slugs.length > 0) params.set("relevancia", slugs.join(","));
+  const selected = new Set(filters.gravedad);
+  const slugs = SEVERITY_ORDER_DESC.filter((severity) => selected.has(severity)).map(
+    (severity) => SEVERITY_META[severity].slug,
+  );
+  if (slugs.length > 0) params.set("gravedad", slugs.join(","));
 
   if (filters.pais !== "todos") params.set("pais", filters.pais);
   if (filters.categoria !== "todas") params.set("categoria", filters.categoria);
@@ -344,10 +357,10 @@ export function filtersToSearchParams(filters: NewsFilters): URLSearchParams {
   return params;
 }
 
-/** Alterna una relevancia en el filtro múltiple manteniendo el orden canónico. */
-export function toggleRelevance(selected: Relevance[], relevance: Relevance): Relevance[] {
+/** Alterna una gravedad en el filtro múltiple manteniendo el orden canónico. */
+export function toggleSeverity(selected: Severity[], severity: Severity): Severity[] {
   const next = new Set(selected);
-  if (next.has(relevance)) next.delete(relevance);
-  else next.add(relevance);
-  return RELEVANCE_LEVELS.filter((level) => next.has(level));
+  if (next.has(severity)) next.delete(severity);
+  else next.add(severity);
+  return SEVERITY_ORDER_DESC.filter((level) => next.has(level));
 }

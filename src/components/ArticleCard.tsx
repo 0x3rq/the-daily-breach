@@ -1,9 +1,8 @@
-import { RELEVANCE_META, resolveMeAfecta, resolveSeverity, SEVERITY_META } from "@/lib/constants";
+import { resolveMeAfecta, resolveSeverity, SEVERITY_META } from "@/lib/constants";
 import { getArticleSources } from "@/lib/coverage";
 import { countryFlag, formatDateTime, joinClasses } from "@/lib/format";
 import type { NewsArticle } from "@/types/news";
 import { ArrowUpRightIcon, ChevronRightIcon } from "./Icons";
-import RelevanceBadge from "./RelevanceBadge";
 import SeverityBadge from "./SeverityBadge";
 
 export type ArticleCardVariant = "lead" | "secondary" | "grid";
@@ -164,10 +163,10 @@ function OriginalHeadline({ article, variant }: { article: NewsArticle; variant:
  */
 export default function ArticleCard({ article, variant, timeZone, focused = false }: ArticleCardProps) {
   const headingId = `article-${article.id}-title`;
-  const leadSlug = RELEVANCE_META[article.relevancia].slug;
   const articleId = `noticia-${article.id}`;
   const focusedClass = focused ? "article-focused" : undefined;
   const severity = resolveSeverity(article);
+  const severitySlug = SEVERITY_META[severity].slug;
 
   if (variant === "lead") {
     return (
@@ -179,7 +178,6 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="kicker text-accent">{article.categoria}</span>
           <span aria-hidden="true" className="h-3 w-px bg-rule" />
-          <RelevanceBadge relevance={article.relevancia} />
           <SeverityBadge severity={severity} />
         </div>
 
@@ -235,7 +233,6 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
         <div className="flex flex-wrap items-center gap-2">
           <span className="kicker text-accent">{article.categoria}</span>
           <span aria-hidden="true" className="h-2.5 w-px bg-rule" />
-          <RelevanceBadge relevance={article.relevancia} size="sm" />
           <SeverityBadge severity={severity} size="sm" />
         </div>
 
@@ -283,12 +280,11 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
         focusedClass,
       )}
     >
-      <span aria-hidden="true" className={joinClasses("absolute inset-x-0 top-0 h-[3px]", `relevance-stripe-${leadSlug}`)} />
+      <span aria-hidden="true" className={joinClasses("absolute inset-x-0 top-0 h-[3px]", `severity-stripe--${severitySlug}`)} />
 
       <div className="flex flex-wrap items-center gap-2">
         <span className="kicker text-accent">{article.categoria}</span>
         <span aria-hidden="true" className="h-2.5 w-px bg-rule" />
-        <RelevanceBadge relevance={article.relevancia} size="sm" />
         <SeverityBadge severity={severity} size="sm" />
       </div>
 

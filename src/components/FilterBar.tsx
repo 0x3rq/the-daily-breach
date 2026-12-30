@@ -1,10 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RELEVANCE_META } from "@/lib/constants";
+import { SEVERITY_META } from "@/lib/constants";
 import type { FilterOptions, NewsFilters, PeriodValue } from "@/lib/filters";
 import { joinClasses } from "@/lib/format";
-import { CATEGORIES, RELEVANCE_LEVELS, type Category, type Relevance } from "@/types/news";
+import { CATEGORIES, SEVERITY_LEVELS, type Category, type Severity } from "@/types/news";
 import { CalendarIcon, ChevronDownIcon, CloseIcon, SearchIcon } from "./Icons";
 
 interface FilterBarProps {
@@ -13,7 +13,7 @@ interface FilterBarProps {
   activeCount: number;
   canReset: boolean;
   onPatch: (patch: Partial<NewsFilters>) => void;
-  onToggleRelevance: (relevance: Relevance) => void;
+  onToggleSeverity: (severity: Severity) => void;
   onSelectPeriod: (period: PeriodValue) => void;
   onClear: () => void;
 }
@@ -69,7 +69,7 @@ export default function FilterBar({
   activeCount,
   canReset,
   onPatch,
-  onToggleRelevance,
+  onToggleSeverity,
   onSelectPeriod,
   onClear,
 }: FilterBarProps) {
@@ -197,54 +197,54 @@ export default function FilterBar({
                 </button>
                 <button
                   type="button"
-                  title="Mayor relevancia primero"
-                  aria-pressed={filters.orden === "relevancia"}
-                  onClick={() => onPatch({ orden: "relevancia" })}
+                  title="Mayor gravedad primero"
+                  aria-pressed={filters.orden === "gravedad"}
+                  onClick={() => onPatch({ orden: "gravedad" })}
                   className={joinClasses(
                     SEGMENT_BASE,
-                    filters.orden === "relevancia" ? SEGMENT_ACTIVE : SEGMENT_INACTIVE,
+                    filters.orden === "gravedad" ? SEGMENT_ACTIVE : SEGMENT_INACTIVE,
                   )}
                 >
-                  Relevancia
+                  Gravedad
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Relevancia múltiple, país, categoría y fuente */}
+        {/* Gravedad múltiple, país, categoría y fuente */}
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 border-t border-rule/80 pt-3">
-          <span className="kicker mr-1 hidden text-muted xl:inline">Relevancia</span>
+          <span className="kicker mr-1 hidden text-muted xl:inline">Gravedad</span>
 
-          {RELEVANCE_LEVELS.map((relevance) => {
-            const meta = RELEVANCE_META[relevance];
-            const selected = filters.relevancia.includes(relevance);
+          {[...SEVERITY_LEVELS].reverse().map((severity) => {
+            const meta = SEVERITY_META[severity];
+            const selected = filters.gravedad.includes(severity);
             return (
               <button
-                key={relevance}
+                key={severity}
                 type="button"
                 aria-pressed={selected}
                 title={meta.description}
-                onClick={() => onToggleRelevance(relevance)}
+                onClick={() => onToggleSeverity(severity)}
                 className={joinClasses(
                   "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors",
                   selected
-                    ? `relevance-chip--active-${meta.slug}`
+                    ? `severity-chip--active-${meta.slug}`
                     : "border-rule bg-surface text-ink-soft hover:border-rule-strong hover:text-ink",
                 )}
               >
                 <span
                   aria-hidden="true"
-                  className={joinClasses("h-1.5 w-1.5 rounded-full", `relevance-dot-${meta.slug}`)}
+                  className={joinClasses("h-1.5 w-1.5 rounded-full", `severity-dot--${meta.slug}`)}
                 />
-                <span>{relevance}</span>
+                <span>{severity}</span>
                 <span
                   className={joinClasses(
                     "font-mono text-[0.65rem] font-medium",
                     selected ? "opacity-75" : "text-muted",
                   )}
                 >
-                  {options.relevanceCounts[relevance]}
+                  {options.severityCounts[severity]}
                 </span>
               </button>
             );
