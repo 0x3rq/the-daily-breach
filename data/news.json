@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-30T02:59:56.519Z",
+  "lastUpdated": "2026-12-30T10:23:40.667Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,129 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_5ddb45d09cde07fd",
+      "titulo_es": "La DGT reanuda parcialmente la matriculación de vehículos tras el ciberataque",
+      "resumen_es": "La Dirección General de Tráfico ha comenzado a recuperar los servicios de matriculación de vehículos de forma limitada tras el ciberataque sufrido. El incidente mantuvo bloqueadas las plataformas digitales del organismo durante más de una semana y provocó una detención en Barcelona. Las autoridades priorizan los expedientes con la documentación completa mientras continúan las labores de restauración.",
+      "titulo_original": "La DGT anuncia que ha reanudado la matriculación de vehículos tras el ciberataque",
+      "url_original": "https://www.eldiario.es/motor/tecnologia/dgt-anuncia-reanudado-matriculacion-vehiculos-ciberataque_1_13765784.html",
+      "fuente": "elDiario.es",
+      "fecha_publicacion": "2026-12-30T09:19:29.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T10:23:40.667Z"
+    },
+    {
+      "id": "n_63210dc8406312d0",
+      "titulo_es": "Coinbase asegura que los fondos de los clientes no se vieron afectados por un robo en Navidad",
+      "resumen_es": "La plataforma de intercambio de criptomonedas Coinbase confirmó que los atacantes responsables de un incidente de seguridad registrado el día de Navidad no lograron robar fondos de los usuarios. La empresa investiga el suceso mientras mantiene la operatividad habitual de sus servicios.",
+      "titulo_original": "Coinbase says Christmas Day hack didn't affect customer funds",
+      "url_original": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-30T09:16:32.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Media",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T10:23:40.667Z"
+    },
+    {
+      "id": "n_bffe1593e026a646",
+      "titulo_es": "Una vulnerabilidad en el kernel de Linux permite ataques de corrupción de memoria remotos",
+      "resumen_es": "Se ha divulgado una vulnerabilidad crítica denominada ConfusedTCP que afecta al kernel de Linux en servidores con soporte IPv4 e IPv6. El fallo permite a atacantes remotos no autenticados corromper la memoria del sistema y ya cuenta con correcciones parciales en varias versiones. El defecto ha sido registrado formalmente bajo el identificador CVE-2026-157840.",
+      "titulo_original": "Una vulnerabilidad en el Kernel de Linux permite ataques remotos",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/confusedtcp-fallo-kernel-linux/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-30T09:06:06.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-157840"
+      ],
+      "fecha_ingesta": "2026-12-30T10:23:40.667Z"
+    },
+    {
+      "id": "n_66b76588d56088e3",
+      "titulo_es": "Miles de iPhones infectados por un malware que oculta direcciones de control en logotipos",
+      "resumen_es": "Una campaña activa ha logrado infectar miles de dispositivos iPhone en más de 90 países utilizando imágenes de logotipos conocidos para ocultar servidores de comando y control. El programa malicioso, denominado P7, está diseñado para sustraer contraseñas, datos de carteras de criptomonedas y mensajes de WeChat.",
+      "titulo_original": "Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos",
+      "url_original": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-30T07:57:59.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T10:23:40.667Z"
+    },
+    {
+      "id": "n_293155febadfff4b",
+      "titulo_es": "Una brecha de datos en ezTaxReturn afecta a 2,6 millones de personas",
+      "resumen_es": "La plataforma de preparación y presentación de declaraciones de impuestos en línea ezTaxReturn ha sufrido una filtración de datos que compromete la información personal de 2,6 millones de usuarios. La empresa ofrece servicios tanto federales como estatales en Estados Unidos.",
+      "titulo_original": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+      "url_original": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-30T07:23:20.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T10:23:40.667Z"
+    },
+    {
+      "id": "n_08226f8f9e109994",
+      "titulo_es": "CISA incluye cuatro vulnerabilidades activamente explotadas en su catálogo KEV",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de Infraestructuras de Estados Unidos ha añadido cuatro fallos de seguridad que afectan a software de gestión y supervisión a su catálogo de vulnerabilidades explotadas. Entre los sistemas afectados se encuentran herramientas de Teclib GLPI y supervisores CAREL, tras detectarse evidencias de uso activo por parte de atacantes.",
+      "titulo_original": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+      "url_original": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-30T05:18:45.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2020-15175"
+      ],
+      "fecha_ingesta": "2026-12-30T10:23:40.667Z"
+    },
+    {
+      "id": "n_fcefd9a3dd7ae26d",
+      "titulo_es": "La Apache Software Foundation sufre una brecha a través de una demo pública de Apache Syncope",
+      "resumen_es": "Intrusos lograron acceder a sistemas internos, copias de seguridad y credenciales de la Apache Software Foundation tras explotar una demostración pública de su software de gestión de identidades. El incidente, detectado a principios de diciembre, se originó porque la demo otorgaba privilegios de administrador a los visitantes.",
+      "titulo_original": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+      "url_original": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-30T02:38:42.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T10:23:40.667Z"
     },
     {
       "id": "n_7ad40a7841d98dba",
