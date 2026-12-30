@@ -13,6 +13,11 @@ export interface FeedSource {
    */
   relevant?: RegExp;
   /**
+   * Si es `true`, `relevant` se aplica solo al titular. Útil en feeds generales
+   * donde el extracto contiene términos genéricos que generarían falsos positivos.
+   */
+  titleOnly?: boolean;
+  /**
    * Límite opcional de entradas más recientes a revisar en este feed; si no se
    * indica se usa `MAX_ITEMS_PER_FEED`. Las secciones españolas lo suben para
    * no perder de vista la oleada completa de incidentes de la última semana.
@@ -28,12 +33,21 @@ export const CYBER_KEYWORDS =
   /ciber|hacke|hacker|brecha|filtraci|ransomware|vulnerab|exploit|zero[- ]day|phishing|smishing|vishing|estafa|fraude|malware|troyano|spyware|robo de datos|datos personales|credencial|contraseñ|2FA|doble factor|seguridad|parche|ataque|atacante|infostealer|suplantaci|spoofing|DDoS|botnet|backdoor|intrusi|vulneraci|incidente de seguridad|CVE-\d{4}/i;
 
 /**
+ * Filtro estricto para titulares de feeds generales (política, sociedad…),
+ * donde términos amplios como «ataque», «seguridad» o «estafa» aparecen en
+ * noticias no relacionadas con ciberseguridad.
+ */
+export const HEADLINE_CYBER_KEYWORDS =
+  /ciberataque|ciberataques|ciberdelinc|cibercriminal|ciberespionaje|ciberdefensa|ciberseguridad|hacke|hacker|ransomware|phishing|smishing|vishing|malware|troyano|spyware|infostealer|zero[- ]day|vulnerabilidad|CVE-\d{4}|brecha de (?:datos|seguridad)|fuga de datos|filtraci[oó]n de datos|robo de datos|robo de credenciales|credenciales|contraseñ|acceso il[ií]cito|acceso no autorizado a (?:datos|sistemas)|sistemas inform[aá]ticos|delitos? inform[aá]ticos?|seguridad inform[aá]tica|inteligencia artificial ofensiva|suplantaci[oó]n de identidad|DDoS|botnet|backdoor|parche de seguridad|actualizaci[oó]n de seguridad/i;
+
+/**
  * Fuentes RSS/Atom consultadas en cada ejecución. Los nombres se usan como
  * `fuente` en data/news.json y como filtro en la portada.
  *
  * Las ocho primeras son las fuentes internacionales e institucionales
- * obligatorias; las cuatro últimas aportan cobertura española (olas de
- * ciberataques a servicios locales, INCIBE, AEPD, etc.).
+ * obligatorias; las cinco últimas aportan cobertura española (olas de
+ * ciberataques a servicios locales, detenciones y cobertura política,
+ * INCIBE, AEPD, etc.).
  */
 export const FEEDS: FeedSource[] = [
   {
@@ -104,6 +118,16 @@ export const FEEDS: FeedSource[] = [
     maxItems: 30,
   },
   {
+    id: "computerhoy",
+    name: "ComputerHoy Ciberseguridad",
+    url: "https://computerhoy.20minutos.es/rss/ciberseguridad/",
+    language: "es",
+    kind: "medio",
+    // Sección española especializada en ciberseguridad; cubre detenciones y
+    // sucesos que no siempre llegan a los feeds de tecnología generalistas.
+    maxItems: 20,
+  },
+  {
     id: "redeszone",
     name: "RedesZone",
     url: "https://www.redeszone.net/feed/",
@@ -115,11 +139,16 @@ export const FEEDS: FeedSource[] = [
   {
     id: "eldiario",
     name: "elDiario.es",
-    url: "https://www.eldiario.es/rss/tecnologia/",
+    // Feed general (no solo Tecnología): las detenciones, la política y los
+    // sucesos relacionados con ciberataques suelen publicarse en Política,
+    // España, Cataluña o Motor. Se filtra por titular con términos estrictos
+    // para no colar noticias generales que solo contienen «ataque» o «seguridad».
+    url: "https://www.eldiario.es/rss/",
     language: "es",
     kind: "medio",
-    relevant: CYBER_KEYWORDS,
-    maxItems: 20,
+    relevant: HEADLINE_CYBER_KEYWORDS,
+    titleOnly: true,
+    maxItems: 100,
   },
   {
     id: "hackplayers",

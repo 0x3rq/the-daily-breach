@@ -8,7 +8,7 @@
 [![Updated hourly](https://img.shields.io/badge/updated-every%20hour-2E7D32?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/update-news.yml)
 [![Android widget](https://img.shields.io/badge/Android-widget%20APK-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/0x3rq/the-daily-breach/releases/tag/android-widget-latest)
 
-**The Daily Breach** is an automated international cybersecurity newspaper published in Spanish. A scheduled GitHub Action pulls twelve RSS feeds every hour, deduplicates the stories, and asks an LLM (Google Gemini or any OpenAI-compatible endpoint) to group coverage of the same incident, write a Spanish headline, a 2–4 sentence summary, a reader-facing severity (`Informativo` / `Importante` / `Crítico`) and a practical "¿Me afecta?" note, and classify each story by country, relevance, category and CVEs. The results are committed as a single JSON file, and a static Next.js site is exported and published to GitHub Pages.
+**The Daily Breach** is an automated international cybersecurity newspaper published in Spanish. A scheduled GitHub Action pulls thirteen RSS feeds every hour, deduplicates the stories, and asks an LLM (Google Gemini or any OpenAI-compatible endpoint) to group coverage of the same incident, write a Spanish headline, a 2–4 sentence summary, a reader-facing severity (`Informativo` / `Importante` / `Crítico`) and a practical "¿Me afecta?" note, and classify each story by country, relevance, category and CVEs. The results are committed as a single JSON file, and a static Next.js site is exported and published to GitHub Pages.
 
 - **Hourly ingestion** via GitHub Actions (and runnable locally).
 - **One story per incident**: when several feeds cover the same incident, the LLM merges them into a single entry that keeps every source link.
@@ -26,8 +26,8 @@
 ## Coverage: World + Spain
 
 - **World:** The Hacker News, BleepingComputer, Krebs on Security, Dark Reading, The Record, SecurityWeek and CISA cover the highest-impact international stories (zero-days, ransomware, massive breaches, cyberespionage, regulation).
-- **Spain:** in addition to INCIBE-CERT advisories, the ingestion reads **20minutos Ciberseguridad**, **RedesZone**, **elDiario.es (Tecnología)** and **Hackplayers**. This is how waves of attacks on Spanish services (DGT, Chollometro, GLS, Forus, Kutxabank, Redsys, Indra, Aena, Red.es, Brico Depôt, etc.) make it into the paper, since they rarely appear in international media.
-- Generalist feeds (RedesZone and elDiario.es) go through a keyword filter (`CYBER_KEYWORDS`) that discards non-security tech stories before spending LLM quota.
+- **Spain:** in addition to INCIBE-CERT advisories, the ingestion reads **20minutos Ciberseguridad**, **ComputerHoy Ciberseguridad**, **RedesZone**, **elDiario.es** (general feed, filtered by topic) and **Hackplayers**. This is how waves of attacks on Spanish services (DGT, Chollometro, GLS, Forus, Kutxabank, Redsys, Indra, Aena, Red.es, Brico Depôt, etc.) — and related arrests, court decisions and political reactions — make it into the paper, since they rarely appear in international media.
+- Generalist feeds go through a keyword filter before spending LLM quota: RedesZone uses `CYBER_KEYWORDS` on headline plus excerpt; elDiario.es uses its general feed with the stricter `HEADLINE_CYBER_KEYWORDS` filter applied only to headlines, so cybersecurity arrests and policy news published in Politics, Spain, Catalonia or Motor are picked up without pulling in unrelated stories that merely mention "attack" or "security".
 - The LLM assigns the country (`ES` for Spain), and the front page includes a **🇪🇸 España** shortcut button plus the country filter (`?pais=ES`) to see only Spanish coverage.
 
 ---
@@ -107,15 +107,16 @@ the-daily-breach/
 | CISA (cybersecurity) | `https://www.cisa.gov/cybersecurity-advisories/all.xml` |
 | INCIBE-CERT | `https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed` |
 | 20minutos Ciberseguridad | `https://www.20minutos.es/rss/tecnologia/ciberseguridad/` |
+| ComputerHoy Ciberseguridad | `https://computerhoy.20minutos.es/rss/ciberseguridad/` |
 | RedesZone | `https://www.redeszone.net/feed/` |
-| elDiario.es (Tecnología) | `https://www.eldiario.es/rss/tecnologia/` |
+| elDiario.es | `https://www.eldiario.es/rss/` |
 | Hackplayers | `https://www.hackplayers.com/feeds/posts/default` |
 
-The last four rows are Spanish media (INCIBE-CERT was already the Spanish authority): 20minutos Ciberseguridad is a dedicated security section; RedesZone and elDiario.es are broader sections filtered by `CYBER_KEYWORDS` (headline or excerpt must mention cybersecurity, security, breaches, attacks, scams, etc.); Hackplayers is a specialized technical blog.
+The last five rows are Spanish media (INCIBE-CERT was already the Spanish authority): 20minutos Ciberseguridad and ComputerHoy Ciberseguridad are dedicated security sections; RedesZone is a broader tech feed filtered by `CYBER_KEYWORDS`; elDiario.es uses its general feed (up to 100 entries) filtered by headline with `HEADLINE_CYBER_KEYWORDS` so arrests, court rulings and political reactions to cyberattacks are captured alongside its technology coverage; Hackplayers is a specialized technical blog.
 
 ### What each run does
 
-1. Downloads the twelve feeds in parallel (a failed feed does not stop the rest). In RedesZone and elDiario.es, non-security entries are discarded first.
+1. Downloads the thirteen feeds in parallel (a failed feed does not stop the rest). In RedesZone and elDiario.es, non-security entries are discarded first.
 2. Keeps the newest entries of each feed within the age window (`MAX_ITEMS_PER_FEED`, `MAX_AGE_DAYS`). Spanish sections have their own limit: 30 in 20minutos Ciberseguridad and 20 in RedesZone and elDiario.es.
 3. **Deduplicates** against the history and within the current run:
    - Normalized URL (no protocol, `www.`, tracking parameters or trailing slash).
@@ -183,7 +184,7 @@ All of them are documented in `.env.example`. The CLI loads `.env` if present wi
 | `LLM_BASE_URL` | per provider | Alternative base endpoint |
 | `LLM_BATCH_SIZE` | `8` | Stories per LLM call (1–25) |
 | `MAX_NEW_PER_RUN` | `40` | Maximum new stories processed per run (1–500) |
-| `MAX_ITEMS_PER_FEED` | `12` | Most recent entries considered per feed (1–100). Spanish sections have their own limit: 30 in 20minutos Ciberseguridad and 20 in RedesZone and elDiario.es |
+| `MAX_ITEMS_PER_FEED` | `12` | Most recent entries considered per feed (1–100). Spanish sections have their own limit: 30 in 20minutos Ciberseguridad, 20 in ComputerHoy Ciberseguridad and RedesZone, and 100 in elDiario.es |
 | `MAX_AGE_DAYS` | `21` | Maximum accepted age of a feed entry (1–365) |
 | `RETENTION_DAYS` | `30` | Rolling history window in `data/news.json`; older real stories are pruned (1–3650) |
 | `LLM_TIMEOUT_MS` | `90000` | Timeout per LLM request |

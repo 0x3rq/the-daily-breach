@@ -171,7 +171,7 @@ async function collectCandidates(
       if (item.title.length < 8) continue;
 
       // En secciones generalistas solo interesan las noticias de ciberseguridad.
-      if (feed.relevant && !feed.relevant.test(`${item.title}\n${item.summary}`)) {
+      if (feed.relevant && !feed.relevant.test(feed.titleOnly ? item.title : `${item.title}\n${item.summary}`)) {
         stat.offTopic += 1;
         continue;
       }
