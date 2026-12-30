@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-30T17:52:07.019Z",
+  "lastUpdated": "2026-12-30T22:13:00.723Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,146 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_49443a99a5b4576f",
+      "titulo_es": "Agencias de inteligencia y seguridad señalan cuatro algoritmos criptográficos que requieren atención urgente",
+      "resumen_es": "La NSA y otros organismos han emitido una advertencia para que las organizaciones comiencen a reemplazar cuatro algoritmos criptográficos vulnerables. El objetivo es migrar hacia sistemas de cifrado post-cuántico más seguros frente a futuras amenazas. Esta medida busca anticiparse al impacto tecnológico y proteger la información crítica a largo plazo.",
+      "titulo_original": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
+      "url_original": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-30T22:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Media",
+      "gravedad": "Informativo",
+      "me_afecta": "Afecta principalmente a organizaciones y administradores de sistemas que gestionan cifrado. Deben revisar sus planes de migración hacia criptografía post-cuántica.",
+      "fuentes": [
+        {
+          "medio": "The Record",
+          "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+          "titular_original": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
+          "fecha_publicacion": "2026-12-30T22:00:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T22:13:00.723Z"
+    },
+    {
+      "id": "n_7ae91ba2d0667f8c",
+      "titulo_es": "Snap pagará 350 millones de dólares y aplicará cambios drásticos tras demanda por la seguridad infantil",
+      "resumen_es": "La compañía ha alcanzado una propuesta de acuerdo con decenas de fiscales generales estatales en Estados Unidos. El pacto incluye sanciones económicas millonarias y modificaciones profundas en la forma en que Snapchat gestiona y protege a los usuarios menores de edad.",
+      "titulo_original": "Snap to pay $350 million and make sweeping changes in deal over child safety harms",
+      "url_original": "https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-30T20:52:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta a la plataforma y a los usuarios menores de edad en Estados Unidos, que verán nuevas medidas de protección en la aplicación.",
+      "fuentes": [
+        {
+          "medio": "The Record",
+          "url": "https://therecord.media/snapchat-state-attorney-generals-lawsuit-proposed-settlement",
+          "titular_original": "Snap to pay $350 million and make sweeping changes in deal over child safety harms",
+          "fecha_publicacion": "2026-12-30T20:52:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Regulación",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T22:13:00.723Z"
+    },
+    {
+      "id": "n_6e6066bdab6cfdb0",
+      "titulo_es": "El poder judicial de Rhode Island cancela vistas judiciales tras sufrir un ciberataque",
+      "resumen_es": "El sistema judicial de Rhode Island informó de un incidente cibernético que comenzó un domingo y obligó al Tribunal Supremo estatal a emitir una orden ejecutiva. La medida suspende las vistas y los plazos judiciales programados hasta el próximo 6 de enero mientras se evalúan los daños.",
+      "titulo_original": "Rhode Island cancels New Year court dates after cyberattack",
+      "url_original": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-30T19:55:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Crítico",
+      "me_afecta": "Afecta directamente a ciudadanos y profesionales legales en Rhode Island que tengan citas judiciales pendientes durante las fechas señaladas.",
+      "fuentes": [
+        {
+          "medio": "The Record",
+          "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
+          "titular_original": "Rhode Island cancels New Year court dates after cyberattack",
+          "fecha_publicacion": "2026-12-30T19:55:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T22:13:00.723Z"
+    },
+    {
+      "id": "n_88e0589642fb3826",
+      "titulo_es": "Singapur sufre una oleada de ciberataques mientras un proveedor de VIH denuncia una petición de rescate",
+      "resumen_es": "Una organización sin ánimo de lucro de Singapur dedicada a la prevención y tratamiento del VIH ha recibido una demanda de extorsión. Los atacantes aseguran haber comprometido su sistema de registro de pruebas, enmarcado en una serie de incidentes recientes que afectan al país asiático.",
+      "titulo_original": "Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand",
+      "url_original": "https://therecord.media/singapore-cyberattacks-hiv-ai",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-30T18:30:00.000Z",
+      "pais": {
+        "codigo": "SG",
+        "nombre": "Singapur"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Crítico",
+      "me_afecta": "Afecta a los usuarios y pacientes de la organización afectada en Singapur, cuyos datos de registro podrían haber sido expuestos.",
+      "fuentes": [
+        {
+          "medio": "The Record",
+          "url": "https://therecord.media/singapore-cyberattacks-hiv-ai",
+          "titular_original": "Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand",
+          "fecha_publicacion": "2026-12-30T18:30:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ransomware",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T22:13:00.723Z"
+    },
+    {
+      "id": "n_186d70f27c2694c0",
+      "titulo_es": "Un ciberataque a un proveedor expone los datos de clientes y compras íntimas de Platanomelón",
+      "resumen_es": "La marca Platanomelón ha alertado de una brecha de seguridad originada en su proveedor Yotpo. El incidente ha dejado al descubierto nombres, correos electrónicos y detalles sobre los productos íntimos adquiridos por sus clientes.",
+      "titulo_original": "Un ciberataque expone los nombres de clientes de Platanomelón y los productos íntimos que compraron",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-platanomelon-robo-datos-clientes-compras-productos-intimos_7079268_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-30T18:12:50.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Si eres cliente de Platanomelón, tus datos de contacto y compras podrían haberse filtrado; mantente alerta ante posibles correos fraudulentos.",
+      "fuentes": [
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-platanomelon-robo-datos-clientes-compras-productos-intimos_7079268_0.html",
+          "titular_original": "Un ciberataque expone los nombres de clientes de Platanomelón y los productos íntimos que compraron",
+          "fecha_publicacion": "2026-12-30T18:12:50.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T22:13:00.723Z"
     },
     {
       "id": "n_0b9c2a6b5fd9c876",
@@ -282,6 +422,43 @@
       "fecha_ingesta": "2026-12-30T17:52:07.019Z"
     },
     {
+      "id": "n_5b2a4ae7c7a42163",
+      "titulo_es": "CISA añade ocho vulnerabilidades explotadas activamente a su catálogo KEV",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de Infraestructura de Estados Unidos ha incorporado ocho fallos de seguridad a su lista de vulnerabilidades conocidas. La decisión se basa en evidencias de que están siendo explotadas activamente por actores maliciosos en ataques reales.",
+      "titulo_original": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "url_original": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-30T12:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "gravedad": "Crítico",
+      "me_afecta": "Si utilizas productos afectados de Trellix, PaperCut o Broadcom VMware vCenter, debes aplicar los parches de seguridad recomendados de inmediato.",
+      "fuentes": [
+        {
+          "medio": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+          "titular_original": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+          "fecha_publicacion": "2026-12-30T12:00:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-13403",
+        "CVE-2026-94182",
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-149566",
+        "CVE-2026-160616",
+        "CVE-2026-160618",
+        "CVE-2026-160619"
+      ],
+      "fecha_ingesta": "2026-12-30T22:13:00.723Z"
+    },
+    {
       "id": "n_ffd98c4b9480cf0b",
       "titulo_es": "Nuevo troyano RPG Stealer para macOS se disfraza de actualización de Chrome para robar datos",
       "resumen_es": "Investigadores de ciberseguridad han detectado un nuevo software malicioso para macOS denominado RPG Stealer. El malware se hace pasar por un actualizador de Google Chrome para sustraer contraseñas, monederos de criptomonedas y credenciales de herramientas de desarrollo de IA. Afecta directamente a los usuarios de ordenadores Mac comprometidos.",
@@ -485,6 +662,22 @@
         "nombre": "Global"
       },
       "relevancia": "Crítica",
+      "fuentes": [
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+          "titular_original": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+          "fecha_publicacion": "2026-12-29T19:17:32.000Z",
+          "principal": true
+        },
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+          "titular_original": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+          "fecha_publicacion": "2026-12-30T08:22:42.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Vulnerabilidad",
       "cve": [
         "CVE-2026-81735"
@@ -574,6 +767,22 @@
         "nombre": "Estados Unidos"
       },
       "relevancia": "Crítica",
+      "fuentes": [
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+          "titular_original": "Wyoming declares state of emergency after flood of cyberattacks",
+          "fecha_publicacion": "2026-12-29T16:32:43.000Z",
+          "principal": true
+        },
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+          "titular_original": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+          "fecha_publicacion": "2026-12-30T09:03:21.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Ciberataque",
       "cve": [],
       "fecha_ingesta": "2026-12-29T16:57:41.932Z"
@@ -591,6 +800,29 @@
         "nombre": "Estados Unidos"
       },
       "relevancia": "Crítica",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+          "titular_original": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+          "fecha_publicacion": "2026-12-29T16:11:48.000Z",
+          "principal": true
+        },
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+          "titular_original": "Google confirms hackers stole Gemini 4 AI model code in breach",
+          "fecha_publicacion": "2026-12-29T15:00:16.000Z",
+          "principal": false
+        },
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+          "titular_original": "Google Working to Identify Hacker Who Stole Gemini AI Code",
+          "fecha_publicacion": "2026-12-29T17:58:28.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Brecha de datos",
       "cve": [],
       "fecha_ingesta": "2026-12-29T16:57:41.932Z"
@@ -778,6 +1010,22 @@
         "nombre": "Global"
       },
       "relevancia": "Crítica",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+          "titular_original": "New \"BunkerBuster\" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules",
+          "fecha_publicacion": "2026-12-29T12:46:39.000Z",
+          "principal": true
+        },
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+          "titular_original": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+          "fecha_publicacion": "2026-12-30T08:14:11.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Vulnerabilidad",
       "cve": [
         "CVE-2026-157642"
@@ -831,6 +1079,22 @@
         "nombre": "Estados Unidos"
       },
       "relevancia": "Alta",
+      "fuentes": [
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
+          "titular_original": "Red Hat takes Ansible Galaxy offline following security breach",
+          "fecha_publicacion": "2026-12-29T12:28:42.000Z",
+          "principal": true
+        },
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/",
+          "titular_original": "Red Hat Investigating Ansible Galaxy Hack",
+          "fecha_publicacion": "2026-12-29T13:00:19.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Brecha de datos",
       "cve": [],
       "fecha_ingesta": "2026-12-29T16:58:01.758Z"
@@ -1018,6 +1282,22 @@
         "nombre": "Global"
       },
       "relevancia": "Crítica",
+      "fuentes": [
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/",
+          "titular_original": "PaperCut Rolls Out Patches for Exploited Zero-Days",
+          "fecha_publicacion": "2026-12-29T08:42:00.000Z",
+          "principal": true
+        },
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+          "titular_original": "PaperCut patches seven flaws exploited in zero-day attacks",
+          "fecha_publicacion": "2026-12-29T20:36:45.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Vulnerabilidad",
       "cve": [],
       "fecha_ingesta": "2026-12-29T16:58:20.098Z"
@@ -2537,6 +2817,22 @@
         "nombre": "Singapur"
       },
       "relevancia": "Crítica",
+      "fuentes": [
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+          "titular_original": "Singapore healthcare data breach impacts 1.1 million people",
+          "fecha_publicacion": "2026-12-24T20:35:45.000Z",
+          "principal": true
+        },
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+          "titular_original": "Oscar Health Data Breaches Impact 8.1 Million People",
+          "fecha_publicacion": "2026-12-30T09:06:43.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Brecha de datos",
       "cve": [],
       "fecha_ingesta": "2026-12-24T23:47:26.908Z"
@@ -3461,6 +3757,22 @@
         "nombre": "Estados Unidos"
       },
       "relevancia": "Crítica",
+      "fuentes": [
+        {
+          "medio": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+          "titular_original": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+          "fecha_publicacion": "2026-12-23T12:00:00.000Z",
+          "principal": true
+        },
+        {
+          "medio": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+          "titular_original": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+          "fecha_publicacion": "2026-12-29T12:00:00.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Vulnerabilidad",
       "cve": [
         "CVE-2026-125615",
@@ -4133,6 +4445,22 @@
         "nombre": "España"
       },
       "relevancia": "Alta",
+      "fuentes": [
+        {
+          "medio": "RedesZone",
+          "url": "https://www.redeszone.net/noticias/seguridad/brico-depot-incidente-datos-clientes/",
+          "titular_original": "Brico Depôt alerta de una filtración de datos: qué se ha filtrado y qué hacer",
+          "fecha_publicacion": "2026-12-22T14:49:33.000Z",
+          "principal": true
+        },
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/brico-depot-alerta-sus-clientes-filtracion-datos-podria-incluir-dni-direccion_7078277_0.html",
+          "titular_original": "Brico Depôt alerta a sus clientes de una filtración de datos que podría incluir el DNI y la dirección de sus hogares",
+          "fecha_publicacion": "2026-12-28T13:04:13.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Brecha de datos",
       "cve": [],
       "fecha_ingesta": "2026-12-23T03:13:59.339Z"
@@ -5041,6 +5369,29 @@
         "nombre": "Global"
       },
       "relevancia": "Crítica",
+      "fuentes": [
+        {
+          "medio": "INCIBE-CERT",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/multiples-vulnerabilidades-en-productos-de-hpe-6",
+          "titular_original": "Múltiples vulnerabilidades en productos de HPE",
+          "fecha_publicacion": "2026-12-21T09:13:46.000Z",
+          "principal": true
+        },
+        {
+          "medio": "INCIBE-CERT",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/multiples-vulnerabilidades-en-productos-de-papercut",
+          "titular_original": "Múltiples vulnerabilidades en productos de PaperCut",
+          "fecha_publicacion": "2026-12-30T08:28:18.000Z",
+          "principal": false
+        },
+        {
+          "medio": "INCIBE-CERT",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/multiples-vulnerabilidades-en-productos-de-broadcom-2",
+          "titular_original": "[Actualización 23/12/2026] Múltiples vulnerabilidades en productos de Broadcom",
+          "fecha_publicacion": "2026-12-18T09:46:24.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Vulnerabilidad",
       "cve": [
         "CVE-2026-155706"
@@ -5489,6 +5840,22 @@
         "nombre": "Estados Unidos"
       },
       "relevancia": "Crítica",
+      "fuentes": [
+        {
+          "medio": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "titular_original": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "fecha_publicacion": "2026-12-17T12:00:00.000Z",
+          "principal": true
+        },
+        {
+          "medio": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "titular_original": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "fecha_publicacion": "2026-12-28T12:00:00.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Vulnerabilidad",
       "cve": [
         "CVE-2026-133146",
