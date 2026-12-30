@@ -93,7 +93,7 @@ function uniqueStories(ranked: NewsArticle[]): NewsArticle[] {
 /**
  * Elige las noticias más importantes para el widget diario:
  * 1. De las publicadas en las últimas 24 h, las de mayor gravedad
- *    (Crítico > Importante > Informativo) y, a igualdad, las más recientes.
+ *    (Crítico > Importante > Normal > Informativo) y, a igualdad, las más recientes.
  * 2. Si en las últimas 24 h no hay suficientes, completa con las siguientes
  *    más importantes del histórico reciente (nunca fechas futuras).
  * El resultado se devuelve ordenado por importancia.

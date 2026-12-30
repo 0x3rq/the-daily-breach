@@ -43,7 +43,7 @@ export const RELEVANCE_META: Record<Relevance, RelevanceMeta> = {
 
 export interface SeverityMeta {
   label: Severity;
-  slug: "informativo" | "importante" | "critico";
+  slug: "informativo" | "normal" | "importante" | "critico";
   rank: number;
   description: string;
 }
@@ -53,19 +53,25 @@ export const SEVERITY_META: Record<Severity, SeverityMeta> = {
     label: "Informativo",
     slug: "informativo",
     rank: 1,
-    description: "Contexto, guías o anuncios sin riesgo inmediato para la mayoría.",
+    description: "Consejos, guías, aspectos a revisar o anuncios sin ataque ni riesgo inmediato.",
+  },
+  Normal: {
+    label: "Normal",
+    slug: "normal",
+    rank: 2,
+    description: "Cibernoticia corriente o lejana, sin impacto directo ni relevancia especial para ti.",
   },
   Importante: {
     label: "Importante",
     slug: "importante",
-    rank: 2,
-    description: "Riesgo real para usuarios o sectores concretos; conviene actuar.",
+    rank: 3,
+    description: "Asunto relevante o grave en terceros (por ejemplo, una detención), sin peligro directo para ti.",
   },
   Crítico: {
     label: "Crítico",
     slug: "critico",
-    rank: 3,
-    description: "Explotación activa, brecha masiva o riesgo amplio e inmediato.",
+    rank: 4,
+    description: "Riesgo directo y grave para ti: contraseñas o datos filtrados, hackeo crítico o amenaza inmediata.",
   },
 };
 

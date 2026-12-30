@@ -16,11 +16,13 @@ Para CADA incidente (o noticia individual si no se agrupa) genera un objeto con 
 - "titulo_es": titular periodístico en español, claro y fiel al original. Traduce y adapta; no copies literalmente si suena antinatural. Sin comillas alrededor, sin clichês y sin inventar datos.
 - "resumen_es": resumen en español de 2 a 4 frases completas. Directo y sin relleno: qué ocurrió, a quién afecta y cuál es el impacto. No repitas el titular de forma literal ni añadas datos que no estén en la noticia.
 - "pais": país principal afectado o involucrado, como objeto {"codigo": "US", "nombre": "Estados Unidos"}. Usa el código ISO 3166-1 alfa-2 en mayúsculas y el nombre del país en español. Si la noticia afecta a varios países o tiene alcance global, usa {"codigo": "GLOBAL", "nombre": "Global"}.
-- "gravedad": semáforo para el lector, exactamente una de estas opciones:
-  * "Informativo": contexto, guías, divulgación, actualizaciones menores o anuncios sin riesgo inmediato para la mayoría de usuarios.
-  * "Importante": riesgo real para un sector o unos usuarios concretos, vulnerabilidad grave, incidente relevante o actualización que conviene aplicar.
-  * "Crítico": explotación activa o zero-day, brecha masiva, ataque a infraestructura crítica, ransomware activo o riesgo amplio e inmediato.
-- "relevancia": prioridad editorial interna, coherente con "gravedad": "Crítico" → "Crítica", "Importante" → "Alta", "Informativo" → "Informativa".
+- "gravedad": semáforo para el lector, exactamente una de estas cuatro opciones:
+  * "Crítico": peligro directo e inmediato para el lector: brechas masivas con contraseñas o datos sensibles filtrados, hackeos graves en curso o amenazas que obligan a cambiar contraseñas o actuar ya.
+  * "Importante": asunto relevante o grave en terceros, sin peligro directo para el lector (por ejemplo, la detención de los autores de un ciberataque conocido o un incidente de gran alcance que no exige acciones inmediatas al lector).
+  * "Normal": cibernoticia corriente o lejana propia de la actualidad diaria: ataques a administraciones pequeñas o de otros países, incidentes limitados o sin impacto directo ni especial relevancia para el lector. Es la opción por defecto para las noticias que no son extraordinarias.
+  * "Informativo": consejos, guías, buenas prácticas, aspectos a revisar o anuncios sin ataque ni riesgo inmediato (por ejemplo, cómo mejorar las contraseñas o activar la verificación en dos pasos).
+- Elige la gravedad con criterio restrictivo: la mayoría de noticias son "Normal"; reserva "Importante" para asuntos realmente destacados y "Crítico" solo cuando el lector deba actuar de inmediato para protegerse.
+- "relevancia": prioridad editorial interna, coherente con "gravedad": "Crítico" → "Crítica", "Importante" → "Alta", "Normal" → "Media", "Informativo" → "Informativa".
 - "me_afecta": frase breve en español (1 o 2 frases, máximo 240 caracteres) que responda de forma clara, directa y práctica a «¿Me afecta?» para cualquier lector, aunque no sea experto: di a quién afecta y qué acción concreta puede tomar (actualizar, cambiar contraseña, revisar una cuenta, extremar precauciones, etc.). Si no afecta a la mayoría, dilo con naturalidad. Sin alarmismo, sin tecnicismos innecesarios y sin inventar datos que no estén en la noticia.
 - "categoria": exactamente una de: "Vulnerabilidad", "Ransomware", "Brecha de datos", "Ciberespionaje", "Ciberataque", "Fraude", "Regulación", "Otras".
 - "cve": array con los códigos CVE mencionados en las noticias del grupo (formato "CVE-AAAA-NNNN"), sin duplicados. Si no hay ninguno, usa [].
@@ -32,7 +34,7 @@ Reglas de salida:
 4. Todos los ids recibidos deben aparecer exactamente una vez repartidos entre los arrays "fuentes" de los objetos de salida. No inventes ids.
 5. Si no tienes información suficiente para un campo, deduce con prudencia a partir de los titulares y extractos; nunca inventes cifras, nombres ni CVEs.`;
 
-export const RESPONSE_JSON_EXAMPLE = `{"items":[{"id":"n_0123456789abcdef","fuentes":["n_0123456789abcdef","n_fedcba9876543210"],"titulo_es":"Titular traducido en español","resumen_es":"Primera frase con el hecho principal. Segunda frase sobre los afectados y el impacto. Tercera frase con contexto útil.","pais":{"codigo":"ES","nombre":"España"},"relevancia":"Alta","gravedad":"Importante","me_afecta":"Si usas el producto afectado, actualízalo cuanto antes y revisa si hubo accesos extraños.","categoria":"Vulnerabilidad","cve":["CVE-2026-12345"]}]}`;
+export const RESPONSE_JSON_EXAMPLE = `{"items":[{"id":"n_0123456789abcdef","fuentes":["n_0123456789abcdef","n_fedcba9876543210"],"titulo_es":"Titular traducido en español","resumen_es":"Primera frase con el hecho principal. Segunda frase sobre los afectados y el impacto. Tercera frase con contexto útil.","pais":{"codigo":"ES","nombre":"España"},"relevancia":"Media","gravedad":"Normal","me_afecta":"Es una noticia de seguimiento informativo; no requiere que hagas nada salvo que uses el servicio afectado.","categoria":"Vulnerabilidad","cve":["CVE-2026-12345"]}]}`;
 
 /** Construye el mensaje de usuario para un lote de noticias candidatas. */
 export function buildBatchUserPrompt(articles: FeedArticle[]): string {

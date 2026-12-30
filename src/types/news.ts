@@ -7,13 +7,13 @@ export const RELEVANCE_LEVELS = ["Crítica", "Alta", "Media", "Informativa"] as 
 export type Relevance = (typeof RELEVANCE_LEVELS)[number];
 
 /** Semáforo de gravedad orientado al lector («¿me afecta?»). */
-export const SEVERITY_LEVELS = ["Informativo", "Importante", "Crítico"] as const;
+export const SEVERITY_LEVELS = ["Informativo", "Normal", "Importante", "Crítico"] as const;
 export type Severity = (typeof SEVERITY_LEVELS)[number];
 
 /** Severidad deducida para noticias antiguas que aún no traen el campo. */
 export function severityFromRelevance(relevancia: Relevance): Severity {
-  if (relevancia === "Crítica") return "Crítico";
-  if (relevancia === "Alta") return "Importante";
+  if (relevancia === "Crítica") return "Importante";
+  if (relevancia === "Alta" || relevancia === "Media") return "Normal";
   return "Informativo";
 }
 
@@ -21,6 +21,7 @@ export function severityFromRelevance(relevancia: Relevance): Severity {
 export function relevanceFromSeverity(severity: Severity): Relevance {
   if (severity === "Crítico") return "Crítica";
   if (severity === "Importante") return "Alta";
+  if (severity === "Normal") return "Media";
   return "Informativa";
 }
 
@@ -29,9 +30,11 @@ export const FALLBACK_ME_AFECTA: Record<Severity, string> = {
   Crítico:
     "Revisa si usas los productos o servicios afectados y aplica cuanto antes las medidas urgentes indicadas por la fuente.",
   Importante:
-    "Comprueba si usas los productos o servicios afectados y aplica las actualizaciones o precauciones recomendadas.",
+    "Es un asunto relevante, pero no exige una acción inmediata de la mayoría de lectores; revisa si te afecta directamente y sigue las recomendaciones de la fuente.",
+  Normal:
+    "Es una noticia de seguimiento informativo: no requiere que hagas nada por tu parte salvo que uses los servicios mencionados.",
   Informativo:
-    "Es una noticia de contexto: conviene estar informado, pero no exige una acción inmediata salvo que uses los productos mencionados.",
+    "Es una recomendación práctica o de contexto: puedes aplicar los consejos si te resultan útiles, sin que haya una amenaza directa.",
 };
 
 export const CATEGORIES = [

@@ -133,6 +133,19 @@ describe("widget diario de Android", () => {
     assert.deepEqual(picked.map((item) => item.id), ["n_0001", "n_0004"]);
   });
 
+  it("ordena con la escala de 4 niveles: Crítico > Importante > Normal > Informativo", () => {
+    const articles: NewsArticle[] = [
+      article(1, { gravedad: "Importante", fecha_publicacion: "2026-12-24T05:00:00.000Z" }),
+      article(2, { gravedad: "Crítico", fecha_publicacion: "2026-12-24T04:00:00.000Z" }),
+      article(3, { gravedad: "Informativo", fecha_publicacion: "2026-12-24T03:00:00.000Z" }),
+      article(4, { gravedad: "Normal", fecha_publicacion: "2026-12-24T02:00:00.000Z" }),
+      article(5, { gravedad: "Normal", fecha_publicacion: "2026-12-24T01:00:00.000Z" }),
+    ];
+
+    const picked = selectWidgetStories(articles, NOW);
+    assert.deepEqual(picked.map((item) => item.id), ["n_0002", "n_0001", "n_0004", "n_0005", "n_0003"]);
+  });
+
   it("genera enlaces profundos a la portada con el id de la noticia", () => {
     const payload = buildWidgetPayload([article(1, { relevancia: "Crítica", fecha_publicacion: "2026-12-24T05:00:00.000Z" })], {
       now: NOW,

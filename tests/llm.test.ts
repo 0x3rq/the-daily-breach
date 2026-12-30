@@ -82,7 +82,9 @@ describe("parseLlmResponse y validación estricta", () => {
     assert.equal(parsed.items.length, 1);
     const item = parsed.items[0];
     assert.equal(item.titulo_es, "Un titular con espacios");
-    assert.equal(item.relevancia, "Crítica");
+    // Sin gravedad explícita se deduce del histórico: Crítica → Importante.
+    assert.equal(item.gravedad, "Importante");
+    assert.equal(item.relevancia, "Alta");
     assert.equal(item.categoria, "Regulación");
     assert.deepEqual(item.pais, { codigo: "GLOBAL", nombre: "Global" });
     assert.deepEqual(item.cve, ["CVE-2026-1234", "CVE-2025-99999"]);
@@ -152,8 +154,9 @@ describe("parseLlmResponse y validación estricta", () => {
     assert.equal(parsed.items.length, 3);
 
     const [first, second, third] = parsed.items;
-    assert.equal(first.gravedad, "Crítico");
-    assert.match(first.me_afecta, /medidas urgentes/);
+    assert.equal(first.gravedad, "Importante");
+    assert.equal(first.relevancia, "Alta");
+    assert.match(first.me_afecta, /asunto relevante/);
     assert.deepEqual(first.fuentes, ["n_1"]);
 
     assert.equal(second.gravedad, "Crítico");
@@ -162,11 +165,39 @@ describe("parseLlmResponse y validación estricta", () => {
     assert.match(second.me_afecta, /medidas urgentes/);
     assert.deepEqual(second.fuentes, ["n_2", "n_3"]);
 
-    assert.equal(third.gravedad, "Importante");
-    assert.equal(third.relevancia, "Alta");
+    assert.equal(third.gravedad, "Normal");
+    assert.equal(third.relevancia, "Media");
     assert.equal(third.me_afecta.length, 400);
     assert.ok(third.me_afecta.endsWith("…"));
     assert.deepEqual(third.fuentes, ["n_3"]);
+  });
+
+  it("acepta los cuatro niveles de gravedad y coherencia la relevancia", () => {
+    const parsed = parseLlmResponse(
+      JSON.stringify({
+        items: [
+          aiItem("n_1", { gravedad: "critico" }),
+          aiItem("n_2", { gravedad: "Importante" }),
+          aiItem("n_3", { gravedad: "normal" }),
+          aiItem("n_4", { gravedad: "media" }),
+          aiItem("n_5", { gravedad: "Informativo" }),
+        ],
+      }),
+    );
+
+    assert.equal(parsed.invalidItems, 0);
+    assert.deepEqual(
+      parsed.items.map((item) => [item.gravedad, item.relevancia]),
+      [
+        ["Crítico", "Crítica"],
+        ["Importante", "Alta"],
+        ["Normal", "Media"],
+        ["Normal", "Media"],
+        ["Informativo", "Informativa"],
+      ],
+    );
+    assert.match(parsed.items[2].me_afecta, /seguimiento informativo/);
+    assert.match(parsed.items[4].me_afecta, /recomendación práctica/);
   });
 });
 

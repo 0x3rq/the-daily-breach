@@ -186,7 +186,7 @@ export function filterAndSortNews(articles: NewsArticle[], filters: NewsFilters,
 export function selectLead(sorted: NewsArticle[], sort: SortValue): NewsArticle | null {
   if (sorted.length === 0) return null;
   if (sort === "gravedad") return sorted[0];
-  return sorted.find((article) => severityRank(resolveSeverity(article)) >= 2) ?? sorted[0];
+  return sorted.find((article) => severityRank(resolveSeverity(article)) >= 3) ?? sorted[0];
 }
 
 /* ------------------------------------------------------------------ */
@@ -210,7 +210,7 @@ export function buildFilterOptions(articles: NewsArticle[]): FilterOptions {
   const countryMap = new Map<string, { nombre: string; count: number }>();
   const categoryCounts = new Map<Category, number>();
   const sourceCounts = new Map<string, number>();
-  const severityCounts: Record<Severity, number> = { Informativo: 0, Importante: 0, Crítico: 0 };
+  const severityCounts: Record<Severity, number> = { Informativo: 0, Normal: 0, Importante: 0, Crítico: 0 };
 
   for (const article of articles) {
     severityCounts[resolveSeverity(article)] += 1;
@@ -268,12 +268,14 @@ export function hasNonDefaultFilters(filters: NewsFilters): boolean {
 /** Slugs aceptados en URLs, incluidos los antiguos de `relevancia`. */
 const SEVERITY_SLUG_ALIASES: Record<string, Severity> = {
   critico: "Crítico",
-  critica: "Crítico",
   importante: "Importante",
-  alta: "Importante",
+  normal: "Normal",
   informativo: "Informativo",
+  // URLs antiguas de relevancia: Crítica→Importante, Alta/Media→Normal, Informativa→Informativo.
+  critica: "Importante",
+  alta: "Normal",
+  media: "Normal",
   informativa: "Informativo",
-  media: "Informativo",
 };
 
 function isCategory(value: string): value is Category {
