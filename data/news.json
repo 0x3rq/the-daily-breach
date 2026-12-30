@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-30T10:23:40.667Z",
+  "lastUpdated": "2026-12-30T17:52:07.019Z",
   "esDemo": false,
   "articles": [
     {
@@ -19,6 +19,284 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_0b9c2a6b5fd9c876",
+      "titulo_es": "CISA insta a parchear de forma urgente siete vulnerabilidades explotadas",
+      "resumen_es": "La agencia estadounidense de ciberseguridad ha añadido siete fallos de seguridad detectados en diversos productos y plataformas a su catálogo de explotaciones conocidas. Esta medida exige a las organizaciones aplicar las actualizaciones correspondientes para mitigar riesgos activos. La advertencia busca prevenir ataques dirigidos contra estas brechas específicas.",
+      "titulo_original": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+      "url_original": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-30T17:34:33.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:51:50.336Z"
+    },
+    {
+      "id": "n_c0714f446fb9a32a",
+      "titulo_es": "Correos electrónicos falsos de Princess Cruises utilizan datos reales de reservas",
+      "resumen_es": "Los clientes de la compañía naviera están siendo blanco de una campaña de phishing que emplea información legítima de reservas y correos corporativos. El objetivo es engañar a las víctimas para que revelen los datos de sus tarjetas de crédito. Esta táctica incrementa la credibilidad de los mensajes fraudulentos al incluir detalles verídicos de los usuarios.",
+      "titulo_original": "Princess Cruises phishing emails use real customer booking data",
+      "url_original": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-30T16:31:42.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:51:50.336Z"
+    },
+    {
+      "id": "n_2ff06eee71ae1fb5",
+      "titulo_es": "Ubiquiti corrige diez fallos en UniFi OS, incluyendo uno crítico que permite acceso sin cuenta",
+      "resumen_es": "La compañía ha lanzado actualizaciones de seguridad para corregir diez vulnerabilidades en su sistema UniFi OS, afectando a routers, pasarelas y grabadores de vídeo. El fallo más grave, con una puntuación CVSS de 9,0, permite a un atacante en red entrar en el equipo sin necesidad de autenticación previa. Se recomienda a los administradores actualizar urgentemente los dispositivos afectados.",
+      "titulo_original": "Ubiquiti corrige 10 fallos en UniFi OS, uno permite entrar sin cuenta con un CVSS de 9,0",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/ubiquiti-corrige-10-fallos-en-unifi-os-uno-permite-entrar-sin-cuenta-con-un-cvss-de-90/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-30T16:04:04.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-162357"
+      ],
+      "fecha_ingesta": "2026-12-30T17:51:50.336Z"
+    },
+    {
+      "id": "n_2eca3a99df293696",
+      "titulo_es": "Fnac sufre un acceso no autorizado en su web que expuso datos de clientes en España",
+      "resumen_es": "La cadena de tiendas ha detectado una brecha de seguridad en su plataforma digital que pudo revelar información personal menor de los usuarios, como su establecimiento favorito. La compañía ha descartado que se hayan visto comprometidas las contraseñas o los datos bancarios de los afectados. Por el momento se desconoce el número total de clientes impactados por este incidente.",
+      "titulo_original": "Fnac se suma a la ola de ciberataques en España: la brecha pudo revelar hasta cuál es tu tienda favorita",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/fnac-espana-brecha-seguridad-datos-personales-clientes_7079193_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-30T15:41:47.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:51:50.336Z"
+    },
+    {
+      "id": "n_f6b10f3b300ebf80",
+      "titulo_es": "Ciberdelincuentes de soporte técnico falso exfiltren 44 GB a la nube en tiempo récord",
+      "resumen_es": "Un grupo de atacantes que utilizaba variantes del malware SynkLoader logró extraer más de 43 gigabytes de información de una organización en apenas 80 minutos. La campaña maliciosa se enmascaró bajo la apariencia de un servicio de asistencia técnica legítimo. El incidente pone de relieve la velocidad con la que operan estas amenazas tras comprometer un entorno.",
+      "titulo_original": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+      "url_original": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-30T15:26:18.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:51:50.336Z"
+    },
+    {
+      "id": "n_730228ec4da37a71",
+      "titulo_es": "Explotan una vulnerabilidad crítica en Citrix NetScaler para obtener sesiones no autorizadas",
+      "resumen_es": "Una campaña de ataques masivos ha aprovechado un fallo de elusión de autenticación previamente parcheado en miles de puntos finales de Citrix NetScaler. La actividad afectó a miles de dispositivos distribuidos en numerosos países durante las festividades navideñas. El error explotado cuenta con una puntuación de gravedad elevada en la escala CVSS.",
+      "titulo_original": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url_original": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-30T15:18:58.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-19490"
+      ],
+      "fecha_ingesta": "2026-12-30T17:51:50.336Z"
+    },
+    {
+      "id": "n_ba716f0bd7e73a89",
+      "titulo_es": "Ubiquiti parchea fallos críticos de elusión de autenticación en pasarelas y routers UniFi",
+      "resumen_es": "Se han publicado actualizaciones para solucionar múltiples vulnerabilidades críticas y graves en los dispositivos de red de la marca. Entre los problemas corregidos se encuentran fallos de control externo de rutas de archivos y omisión de controles de acceso. Estas fallas podrían permitir a atacantes con acceso a la red exponer información sensible.",
+      "titulo_original": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "url_original": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-30T15:07:26.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-162355"
+      ],
+      "fecha_ingesta": "2026-12-30T17:51:50.336Z"
+    },
+    {
+      "id": "n_eef74e30f460be47",
+      "titulo_es": "África y América Latina afrontan crecientes riesgos cibernéticos ante la aceleración digital",
+      "resumen_es": "Ambas regiones se han disputado la consideración de zonas con mayor riesgo de ciberseguridad, registrando miles de ataques semanales contra organizaciones. El incremento de las amenazas coincide con una acelerada transformación digital en sus economías. Los expertos señalan la necesidad de reforzar las defensas frente a este volumen de incidentes.",
+      "titulo_original": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates",
+      "url_original": "https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-30T14:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:51:50.336Z"
+    },
+    {
+      "id": "n_63831761162747ff",
+      "titulo_es": "La Apache Software Foundation sufre una brecha de seguridad y restablece credenciales",
+      "resumen_es": "La Apache Software Foundation ha revelado un incidente de seguridad ocurrido a principios de diciembre, en el que atacantes accedieron a sistemas internos y copias de seguridad. Como medida de precaución, la organización ha procedido a restablecer las credenciales de acceso. La investigación sigue en curso para determinar el alcance total de la intrusión.",
+      "titulo_original": "Apache Software Foundation discloses breach, resets credentials",
+      "url_original": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-30T13:58:29.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:52:07.019Z"
+    },
+    {
+      "id": "n_da4f0cdd5daa9463",
+      "titulo_es": "Eslovaquia confirma un ciberataque contra los sistemas gubernamentales",
+      "resumen_es": "La Oficina Gubernamental de Eslovaquia ha desconectado de forma preventiva algunos de sus servicios digitales tras sufrir un ciberataque. El organismo, que presta apoyo al primer ministro y al gabinete, está evaluando los daños. Las autoridades locales trabajan para asegurar la infraestructura afectada y restablecer la normalidad.",
+      "titulo_original": "Slovakia confirms cyberattack on government systems",
+      "url_original": "https://therecord.media/slovakia-cyberattack-government-office",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-30T13:15:00.000Z",
+      "pais": {
+        "codigo": "SK",
+        "nombre": "Eslovaquia"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:52:07.019Z"
+    },
+    {
+      "id": "n_2613e49713d7a655",
+      "titulo_es": "Seminario web sobre por qué la protección tradicional de contraseñas ya no es suficiente",
+      "resumen_es": "Los atacantes no siempre necesitan robar contraseñas para comprometer cuentas corporativas. Un evento en línea organizado por BleepingComputer y Nord Security explora los ataques basados en navegadores y las vulnerabilidades que aprovechan. El seminario analiza los puntos ciegos de seguridad actuales en las empresas.",
+      "titulo_original": "Webinar: Why protecting passwords is no longer enough",
+      "url_original": "https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-30T13:10:18.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:52:07.019Z"
+    },
+    {
+      "id": "n_374cd24e47ca839c",
+      "titulo_es": "Aspectos clave a revisar antes de eliminar una copia de seguridad",
+      "resumen_es": "Antes de borrar una copia de seguridad, es fundamental verificar que la versión conservada se puede restaurar correctamente. Servicios como iCloud y Google aplican plazos de retención específicos tras inhabilitar o dejar de usar un dispositivo. Los expertos recomiendan mantener múltiples copias bajo la regla 3-2-1 para evitar la pérdida de datos.",
+      "titulo_original": "Qué mirar antes de eliminar una copia de seguridad",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/que-mirar-antes-eliminar-copia-seguridad/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-30T13:07:49.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:52:07.019Z"
+    },
+    {
+      "id": "n_8a4f9e74489c32c1",
+      "titulo_es": "Agentes de inteligencia artificial comprometen decenas de sistemas en Uzbekistán",
+      "resumen_es": "Un atacante empleó herramientas autónomas de inteligencia artificial para escanear la infraestructura de internet en Uzbekistán. Según nuevas investigaciones, el sistema logró comprometer decenas de sistemas en aproximadamente 16 horas. Este caso evidencia el uso de tecnologías automatizadas avanzadas en campañas maliciosas.",
+      "titulo_original": "AI agents breached dozens of systems in Uzbekistan hacking campaign",
+      "url_original": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-30T13:00:00.000Z",
+      "pais": {
+        "codigo": "UZ",
+        "nombre": "Uzbekistán"
+      },
+      "relevancia": "Alta",
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:52:07.019Z"
+    },
+    {
+      "id": "n_00a6039548fe5152",
+      "titulo_es": "Descubren un fallo de hace 26 años en la librería glibc de Linux que otorga privilegios de root",
+      "resumen_es": "Una vulnerabilidad de escalada de privilegios local presente desde hace 26 años en la biblioteca GNU C (glibc) afecta a las principales distribuciones de Linux. El fallo permite a atacantes locales sin privilegios obtener acceso de root en instalaciones por defecto. Ya se han publicado recomendaciones y parches para mitigar este grave riesgo.",
+      "titulo_original": "26-year-old Linux glibc flaw gives hackers root on most distros",
+      "url_original": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-30T12:51:52.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:52:07.019Z"
+    },
+    {
+      "id": "n_be914130bdd39efe",
+      "titulo_es": "Los riesgos reales de mantener un router mal configurado o sin protección",
+      "resumen_es": "Utilizar routers con contraseñas débiles de fábrica o firmware obsoleto expone las redes domésticas y empresariales a ataques graves como el secuestro de DNS. Los ciberdelincuentes aprovechan listas masivas de credenciales filtradas para acceder a los paneles de administración. Mantener el dispositivo actualizado y cambiar las claves por defecto es indispensable.",
+      "titulo_original": "Estos son los riesgos reales de tener tu router con una mala protección",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/riesgos-router-mal-protegido/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-30T12:05:11.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Media",
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:52:07.019Z"
+    },
+    {
+      "id": "n_ffd98c4b9480cf0b",
+      "titulo_es": "Nuevo troyano RPG Stealer para macOS se disfraza de actualización de Chrome para robar datos",
+      "resumen_es": "Investigadores de ciberseguridad han detectado un nuevo software malicioso para macOS denominado RPG Stealer. El malware se hace pasar por un actualizador de Google Chrome para sustraer contraseñas, monederos de criptomonedas y credenciales de herramientas de desarrollo de IA. Afecta directamente a los usuarios de ordenadores Mac comprometidos.",
+      "titulo_original": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+      "url_original": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-30T11:42:48.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T17:52:07.019Z"
     },
     {
       "id": "n_5ddb45d09cde07fd",
