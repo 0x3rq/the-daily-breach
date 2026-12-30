@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-30T22:22:51.738Z",
+  "lastUpdated": "2026-12-30T23:04:02.531Z",
   "esDemo": false,
   "articles": [
     {
@@ -20,6 +20,34 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_614d8da1f99b61b0",
+      "titulo_es": "La NSA advierte sobre vulnerabilidades en los algoritmos de criptografía ECC, DSA y Diffie-Hellman",
+      "resumen_es": "El gobierno de Estados Unidos advierte que los recientes avances y descubrimientos matemáticos realizados por laboratorios de inteligencia artificial ponen en riesgo algoritmos de cifrado de uso generalizado. Esta situación afecta directamente a la criptografía de curva elíptica, la cual protege el tráfico web, el software corporativo y los accesos remotos. Las agencias recomiendan evaluar las infraestructuras criptográficas ante la evolución de estas amenazas computacionales.",
+      "titulo_original": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+      "url_original": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-30T22:47:28.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta principalmente a organizaciones, administradores de sistemas y desarrolladores que implementan protocolos de cifrado tradicionales. No requiere una acción inmediata individual para los usuarios de a pie, pero sí anticipa futuras actualizaciones de seguridad en los servicios digitales.",
+      "fuentes": [
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+          "titular_original": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+          "fecha_publicacion": "2026-12-30T22:47:28.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-30T23:04:02.531Z"
     },
     {
       "id": "n_49443a99a5b4576f",
