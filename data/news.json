@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-31T11:34:25.499Z",
+  "lastUpdated": "2026-12-31T19:00:15.077Z",
   "esDemo": false,
   "articles": [
     {
@@ -20,6 +20,370 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_894f9e5461d9fec0",
+      "titulo_es": "ASUS advierte sobre una grave vulnerabilidad en 239 modelos de portátiles pero no lanzará un parche",
+      "resumen_es": "ASUS ha confirmado la existencia de un fallo de seguridad importante que afecta a 239 modelos de sus ordenadores portátiles. Sin embargo, la compañía ha decidido que no actualizará el controlador afectado, dejando los equipos sin un parche oficial y obligando a revisar las alternativas de mitigación.",
+      "titulo_original": "ASUS alerta de un grave fallo de seguridad en 239 modelos de portátiles, pero no actualizará el controlador afectado",
+      "url_original": "https://computerhoy.20minutos.es/ciberseguridad/asus-alerta-un-grave-fallo-seguridad-239-modelos-portatiles-pero-no-actualizara-controlador-afectado_7079519_0.html",
+      "fuente": "ComputerHoy Ciberseguridad",
+      "fecha_publicacion": "2026-12-31T17:15:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Si utilizas un portátil ASUS, revisa si tu modelo se encuentra entre los 239 afectados por la alerta del fabricante y extremas las precauciones ante la falta de una actualización oficial.",
+      "fuentes": [
+        {
+          "medio": "ComputerHoy Ciberseguridad",
+          "url": "https://computerhoy.20minutos.es/ciberseguridad/asus-alerta-un-grave-fallo-seguridad-239-modelos-portatiles-pero-no-actualizara-controlador-afectado_7079519_0.html",
+          "titular_original": "ASUS alerta de un grave fallo de seguridad en 239 modelos de portátiles, pero no actualizará el controlador afectado",
+          "fecha_publicacion": "2026-12-31T17:15:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:09.258Z"
+    },
+    {
+      "id": "n_be17ad9af8ae8aa4",
+      "titulo_es": "Anthropic confirma intentos fallidos de ciberataque durante la brecha de seguridad en Google AI",
+      "resumen_es": "La empresa Anthropic ha confirmado que fue blanco de varios intentos de ciberataque sin éxito en el mismo periodo en el que piratas informáticos vulneraron los sistemas de Google y sustrajeron código de dos de sus modelos de inteligencia artificial Gemini. Los ataques no lograron comprometer sus sistemas principales.",
+      "titulo_original": "Anthropic confirms failed cyberattacks amid Google AI breach",
+      "url_original": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-31T16:14:11.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Es un incidente dirigido a grandes desarrolladores de inteligencia artificial; no requiere ninguna acción por parte de los usuarios particulares.",
+      "fuentes": [
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+          "titular_original": "Anthropic confirms failed cyberattacks amid Google AI breach",
+          "fecha_publicacion": "2026-12-31T16:14:11.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:09.258Z"
+    },
+    {
+      "id": "n_b8e7a806fd150ad9",
+      "titulo_es": "Odeon Multicines sufre un ciberataque que expone datos de clientes en nueve cines de España",
+      "resumen_es": "La cadena Odeon Multicines ha alertado de un incidente de seguridad que probablemente permitió a un atacante copiar información de los compradores de entradas en nueve de sus cines en España. Entre los datos expuestos figuran la sesión elegida y el importe abonado por las localidades.",
+      "titulo_original": "Odeon Multicines alerta de un ciberataque que pudo exponer datos de clientes de nueve cines en España",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-odeon-multicines-datos-clientes-cines-espana_7079546_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-31T16:00:00.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Si has comprado entradas en Odeon Multicines recientemente, mantente atento a posibles comunicaciones de la empresa y revisa tus cuentas por si detectas actividad sospechosa relacionada con tus compras.",
+      "fuentes": [
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-odeon-multicines-datos-clientes-cines-espana_7079546_0.html",
+          "titular_original": "Odeon Multicines alerta de un ciberataque que pudo exponer datos de clientes de nueve cines en España",
+          "fecha_publicacion": "2026-12-31T16:00:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:09.258Z"
+    },
+    {
+      "id": "n_d3d896b991a5289f",
+      "titulo_es": "Una brecha de datos en Vail Resorts expone información personal de 8,9 millones de clientes",
+      "resumen_es": "Casi nueve millones de direcciones de correo electrónico pertenecientes a los sistemas de Vail Resorts han sido filtradas en la red después de que el grupo de extorsión Inception publicara la información robada. La brecha afecta masivamente a los registros de los clientes de la compañía.",
+      "titulo_original": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+      "url_original": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-31T15:49:47.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Si eres cliente de Vail Resorts, es probable que tu dirección de correo electrónico se encuentre entre las filtradas, por lo que debes extremar la precaución ante posibles correos fraudulentos de suplantación de identidad.",
+      "fuentes": [
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+          "titular_original": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+          "fecha_publicacion": "2026-12-31T15:49:47.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:09.258Z"
+    },
+    {
+      "id": "n_dfc2bca2489a669a",
+      "titulo_es": "ZeroTier sufre una brecha de seguridad vinculada a una supuesta vulnerabilidad de día cero",
+      "resumen_es": "El proveedor de redes virtuales ZeroTier ha revelado un acceso no autorizado a sus sistemas ocurrido entre el 18 y el 22 de diciembre de 2026, presuntamente aprovechando una vulnerabilidad de día cero en su plataforma Legacy Central. El incidente afectó a su red interna, bases de datos, datos limitados de facturación y potencialmente a repositorios de código, por lo que se recomienda a los usuarios recrear sus redes.",
+      "titulo_original": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "url_original": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-31T15:17:26.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Si utilizas las soluciones de red de ZeroTier, sigue las recomendaciones oficiales de la compañía y procede a recrear tus redes para mitigar posibles riesgos derivados del acceso no autorizado.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+          "titular_original": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+          "fecha_publicacion": "2026-12-31T15:17:26.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:09.258Z"
+    },
+    {
+      "id": "n_6712df41185e2bc5",
+      "titulo_es": "La marca de lujo italiana Brunello Cucinelli confirma el robo de datos y una demanda de rescate",
+      "resumen_es": "La firma italiana Brunello Cucinelli ha confirmado que recibió una exigencia de extorsión el pasado 30 de diciembre tras sufrir un robo de datos en sus sistemas. La compañía investiga si este ataque guarda relación con una brecha previa reivindicada por un grupo de ransomware que afectó a cuatro marcas de lujo en el país.",
+      "titulo_original": "Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand",
+      "url_original": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-31T14:37:00.000Z",
+      "pais": {
+        "codigo": "IT",
+        "nombre": "Italia"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Es un incidente que afecta internamente a la compañía y a su operativa comercial; no requiere ninguna medida de seguridad por parte de los clientes particulares.",
+      "fuentes": [
+        {
+          "medio": "The Record",
+          "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+          "titular_original": "Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand",
+          "fecha_publicacion": "2026-12-31T14:37:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ransomware",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:09.258Z"
+    },
+    {
+      "id": "n_7920c6d0f5a223f0",
+      "titulo_es": "Análisis sobre los riesgos de seguridad en los sistemas de automatización comercial e inteligencia artificial",
+      "resumen_es": "Artículo de opinión y análisis técnico que examina los peligros asociados a la integración de la inteligencia artificial agéntica en los sistemas empresariales de presupuestos y facturación. El texto advierte sobre las deficiencias de seguridad en estas plataformas complejas.",
+      "titulo_original": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+      "url_original": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-31T14:30:54.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "gravedad": "Informativo",
+      "me_afecta": "Es una lectura de carácter técnico y divulgativo dirigida a profesionales del sector, sin implicaciones prácticas inmediatas para los usuarios particulares.",
+      "fuentes": [
+        {
+          "medio": "Dark Reading",
+          "url": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
+          "titular_original": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+          "fecha_publicacion": "2026-12-31T14:30:54.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:09.258Z"
+    },
+    {
+      "id": "n_04f8201cc3bb778d",
+      "titulo_es": "Francia desconecta sitios web estatales en medio de una ola sin precedentes de ciberataques",
+      "resumen_es": "El gobierno francés se vio obligado a retirar temporalmente su portal de tributos y a suspender las solicitudes de carné de conducir tras sufrir una intrusión digital. El primer ministro Sébastien Lecornu advirtió que el país enfrenta una oleada sin precedentes de ciberataques que están afectando a los servicios públicos.",
+      "titulo_original": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+      "url_original": "https://therecord.media/france-cyberattacks-website-offline",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-31T14:15:00.000Z",
+      "pais": {
+        "codigo": "FR",
+        "nombre": "Francia"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Si resides en Francia o necesitas realizar trámites administrativos en portales públicos franceses, es posible que experimentes interrupciones temporales en los servicios online del Estado.",
+      "fuentes": [
+        {
+          "medio": "The Record",
+          "url": "https://therecord.media/france-cyberattacks-website-offline",
+          "titular_original": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+          "fecha_publicacion": "2026-12-31T14:15:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:09.258Z"
+    },
+    {
+      "id": "n_962d70396ee665e4",
+      "titulo_es": "Los avances y aspectos positivos de la ciberseguridad en 2026",
+      "resumen_es": "Líderes del sector destacan los avances en la corrección de vulnerabilidades mediante inteligencia artificial y la colaboración comunitaria. Estas iniciativas suponen un contrapunto positivo frente a los desafíos en ciberseguridad registrados a lo largo del año.",
+      "titulo_original": "The Good News: Cybersecurity's Bright Spots in 2026",
+      "url_original": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
+      "fuente": "Dark Reading",
+      "fecha_publicacion": "2026-12-31T14:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "gravedad": "Informativo",
+      "me_afecta": "Es un artículo de análisis general sobre la evolución del sector; no requiere ninguna acción por tu parte.",
+      "fuentes": [
+        {
+          "medio": "Dark Reading",
+          "url": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
+          "titular_original": "The Good News: Cybersecurity's Bright Spots in 2026",
+          "fecha_publicacion": "2026-12-31T14:00:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:15.077Z"
+    },
+    {
+      "id": "n_fb9148c3fb522aba",
+      "titulo_es": "La Real Federación Española de Fútbol sufre un ciberataque antes del mercado de fichajes",
+      "resumen_es": "La federación de fútbol española ha sufrido un ciberataque que ha afectado a su plataforma digital destinada a la inscripción de jugadores y emisión de licencias. El incidente se ha producido en un momento clave coincidiendo con la ventana de fichajes de invierno.",
+      "titulo_original": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
+      "url_original": "https://therecord.media/spain-football-rfef-cyberattack",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-31T13:15:00.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Afecta directamente a la gestión interna de licencias y registros de la federación de fútbol española. No requiere ninguna acción por parte de los usuarios particulares.",
+      "fuentes": [
+        {
+          "medio": "The Record",
+          "url": "https://therecord.media/spain-football-rfef-cyberattack",
+          "titular_original": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
+          "fecha_publicacion": "2026-12-31T13:15:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:15.077Z"
+    },
+    {
+      "id": "n_42dff45c995656bb",
+      "titulo_es": "Anthropic frena varios ataques dirigidos contra el código de sus modelos de inteligencia artificial",
+      "resumen_es": "La compañía creadora de Claude ha detectado y bloqueado intentos de intrusión orientados a robar el código de sus modelos de IA. Estos incidentes se suman a episodios similares sufridos por otras grandes tecnológicas, lo que ha llevado a pedir un refuerzo general de la seguridad en el sector.",
+      "titulo_original": "El código de los modelos de IA, nuevo botín de los ciberdelincuentes: Anthropic confirma que ha frenado varios ataques",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/robo-codigo-gemini-google-ciberataques-anthropic-modelos-ia_7079410_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-31T12:33:57.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Es un ataque dirigido a la propiedad intelectual de empresas tecnológicas, por lo que no implica una brecha directa para los usuarios de estas herramientas de inteligencia artificial.",
+      "fuentes": [
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/robo-codigo-gemini-google-ciberataques-anthropic-modelos-ia_7079410_0.html",
+          "titular_original": "El código de los modelos de IA, nuevo botín de los ciberdelincuentes: Anthropic confirma que ha frenado varios ataques",
+          "fecha_publicacion": "2026-12-31T12:33:57.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:15.077Z"
+    },
+    {
+      "id": "n_02c378d211578d41",
+      "titulo_es": "Tres ajustes del router para solucionar las desconexiones de tu impresora Wi-Fi",
+      "resumen_es": "Se detallan varios ajustes en la red local y en el router que ayudan a evitar las desconexiones aleatorias en impresoras inalámbricas. Entre las recomendaciones se encuentran configurar una dirección IP fija y revisar aspectos como la compatibilidad de bandas y protocolos de seguridad.",
+      "titulo_original": "Impresora Wi-Fi que se desconecta: tres ajustes del router que debes revisar para arreglarlo",
+      "url_original": "https://www.redeszone.net/noticias/wifi/impresora-wifi-desconectada-solucion/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-31T12:05:58.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "gravedad": "Informativo",
+      "me_afecta": "Si experimentas problemas de conexión con tu impresora doméstica, puedes revisar los ajustes de tu router siguiendo estos consejos prácticos.",
+      "fuentes": [
+        {
+          "medio": "RedesZone",
+          "url": "https://www.redeszone.net/noticias/wifi/impresora-wifi-desconectada-solucion/",
+          "titular_original": "Impresora Wi-Fi que se desconecta: tres ajustes del router que debes revisar para arreglarlo",
+          "fecha_publicacion": "2026-12-31T12:05:58.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:15.077Z"
+    },
+    {
+      "id": "n_03d57a6186f15125",
+      "titulo_es": "GitHub soluciona de urgencia una vulnerabilidad en los flujos de trabajo de Actions",
+      "resumen_es": "GitHub ha implementado una corrección rápida para solventar un problema de seguridad que podría haber permitido a un atacante comprometer determinados flujos de trabajo de Actions. La compañía detectó la anomalía y actuó con inmediatez para proteger la plataforma.",
+      "titulo_original": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+      "url_original": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-31T11:54:01.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta a desarrolladores y administradores que utilicen GitHub Actions. La plataforma ya ha aplicado los parches necesarios, pero conviene revisar los repositorios si se gestionan flujos críticos.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+          "titular_original": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+          "fecha_publicacion": "2026-12-31T11:54:01.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T19:00:15.077Z"
     },
     {
       "id": "n_e6e4e5610ce6be75",
@@ -362,6 +726,13 @@
           "titular_original": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
           "fecha_publicacion": "2026-12-31T01:18:44.000Z",
           "principal": true
+        },
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+          "titular_original": "Zoho confirms data breach after hackers compromise employee accounts",
+          "fecha_publicacion": "2026-12-31T14:45:30.000Z",
+          "principal": false
         }
       ],
       "categoria": "Brecha de datos",
