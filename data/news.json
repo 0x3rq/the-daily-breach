@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-31T03:40:51.939Z",
+  "lastUpdated": "2026-12-31T11:34:25.499Z",
   "esDemo": false,
   "articles": [
     {
@@ -20,6 +20,297 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_e6e4e5610ce6be75",
+      "titulo_es": "Google implementa protección TLS poscuántica en dispositivos Android compatibles",
+      "resumen_es": "Google ha anunciado la actualización de la pila de red de Android para incorporar cifrado resistente a la computación cuántica. A partir de 2027, las versiones de Android 12 y posteriores priorizarán un intercambio de claves híbrido poscuántico en las conexiones TLS 1.3. Esta medida busca proteger la información frente a futuros ataques de ordenadores cuánticos de forma transparente para los usuarios.",
+      "titulo_original": "Tu móvil Android será inmune a los ataques de computación cuántica: así cambiará su seguridad en 2027",
+      "url_original": "https://www.redeszone.net/noticias/seguridad/android-tls-poscuantico-x25519mlkem768/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2026-12-31T11:01:33.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "gravedad": "Informativo",
+      "me_afecta": "No requiere ninguna acción inmediata por tu parte; la mejora se aplicará de forma automática en los dispositivos Android compatibles.",
+      "fuentes": [
+        {
+          "medio": "RedesZone",
+          "url": "https://www.redeszone.net/noticias/seguridad/android-tls-poscuantico-x25519mlkem768/",
+          "titular_original": "Tu móvil Android será inmune a los ataques de computación cuántica: así cambiará su seguridad en 2027",
+          "fecha_publicacion": "2026-12-31T11:01:33.000Z",
+          "principal": true
+        },
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+          "titular_original": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+          "fecha_publicacion": "2026-12-31T08:34:19.000Z",
+          "principal": false
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T11:34:22.890Z"
+    },
+    {
+      "id": "n_a1f7b92593253b15",
+      "titulo_es": "Resumen de seguridad: Anthropic frena ciberataques, hackeo a Starlink y puerta trasera en Linux",
+      "resumen_es": "Diversos medios recopilan incidentes recientes de ciberseguridad, incluyendo el bloqueo de ataques informáticos por parte de Anthropic, una vulnerabilidad en Starlink y el descubrimiento de una puerta trasera en sistemas Linux. La información sirve de repaso sobre las amenazas globales detectadas en los últimos días en distintos sectores tecnológicos.",
+      "titulo_original": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+      "url_original": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-31T10:47:21.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Es un boletín informativo de resumen global y no requiere acciones específicas si no utilizas los servicios o plataformas mencionados.",
+      "fuentes": [
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+          "titular_original": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+          "fecha_publicacion": "2026-12-31T10:47:21.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T11:34:22.890Z"
+    },
+    {
+      "id": "n_f6f8cebbd5ec4667",
+      "titulo_es": "Detectan una vulnerabilidad crítica en VMware vCenter siendo explotada activamente",
+      "resumen_es": "Se ha identificado una inyección de comandos autenticada en el flujo de trabajo de sendmail en VMware vCenter, catalogada como CVE-2026-149566. Esta es la tercera falla grave detectada en este software y bajo explotación activa en un periodo de dos meses. Los atacantes pueden lograr la ejecución arbitraria de comandos en los sistemas afectados.",
+      "titulo_original": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+      "url_original": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-31T10:30:44.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "gravedad": "Crítico",
+      "me_afecta": "Afecta a administradores de sistemas que utilicen VMware vCenter. Deben revisar los avisos de seguridad oficiales y aplicar los parches de actualización de inmediato.",
+      "fuentes": [
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+          "titular_original": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+          "fecha_publicacion": "2026-12-31T10:30:44.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-149566"
+      ],
+      "fecha_ingesta": "2026-12-31T11:34:22.890Z"
+    },
+    {
+      "id": "n_c7b33e8493b30d31",
+      "titulo_es": "Zoho sufre una filtración de datos de clientes tras un ataque de ingeniería social",
+      "resumen_es": "Un grupo de ciberdelincuentes logró comprometer dos cuentas de empleados de Zoho mediante técnicas de ingeniería social. Los atacantes utilizaron el acceso para exfiltrar información confidencial de los clientes desde los sistemas de la compañía. La empresa ha tomado medidas para contener el incidente y revisar sus protocolos de acceso.",
+      "titulo_original": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+      "url_original": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-31T10:11:07.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta a los clientes y usuarios de los servicios de Zoho cuyas cuentas o datos hayan podido verse comprometidos en la brecha.",
+      "fuentes": [
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/",
+          "titular_original": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+          "fecha_publicacion": "2026-12-31T10:11:07.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T11:34:22.890Z"
+    },
+    {
+      "id": "n_aed2df63fed79b89",
+      "titulo_es": "Alerta en España por malware para iPhone que oculta su rastro con logotipos conocidos",
+      "resumen_es": "Se ha detectado una campaña de software malicioso dirigida a usuarios de iPhone en España que roba datos personales. El malware utiliza de forma fraudulenta los logotipos de marcas reconocidas como Nike, Telegram y Facebook para disimular sus servidores de control y eludir las sospechas. Las autoridades recomiendan extremar la precaución al instalar aplicaciones o perfiles desconocidos.",
+      "titulo_original": "Alerta para los usuarios de iPhone en España: un malware utiliza los logotipos de Nike, Telegram y Facebook para robar tus datos",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/alerta-usuarios-iphone-espana-malware-utiliza-logotipos-nike-telegram-facebook-robar-datos_7079378_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-31T09:05:29.000Z",
+      "pais": {
+        "codigo": "ES",
+        "nombre": "España"
+      },
+      "relevancia": "Crítica",
+      "gravedad": "Crítico",
+      "me_afecta": "Si utilizas un iPhone en España, extrema las precauciones, evita descargar aplicaciones fuera de la App Store oficial y revisa los perfiles de configuración instalados.",
+      "fuentes": [
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/alerta-usuarios-iphone-espana-malware-utiliza-logotipos-nike-telegram-facebook-robar-datos_7079378_0.html",
+          "titular_original": "Alerta para los usuarios de iPhone en España: un malware utiliza los logotipos de Nike, Telegram y Facebook para robar tus datos",
+          "fecha_publicacion": "2026-12-31T09:05:29.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T11:34:22.890Z"
+    },
+    {
+      "id": "n_561b229bfefdece7",
+      "titulo_es": "Anthropic frena con éxito un intento de ciberataque similar al sufrido por Google",
+      "resumen_es": "La empresa de inteligencia artificial Anthropic detectó y bloqueó de manera exitosa un intento de intrusión en sus sistemas informáticos. El ataque guarda similitudes con un incidente reciente sufrido por Google que afectó al código fuente de Gemini 4. Según los informes preliminares, los atacantes no lograron robar código fuente ni información de clientes.",
+      "titulo_original": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+      "url_original": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-31T08:51:31.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "No afecta directamente a los usuarios particulares, ya que se trata de un ataque dirigido a la infraestructura de una gran empresa tecnológica que fue bloqueado con éxito.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+          "titular_original": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+          "fecha_publicacion": "2026-12-31T08:51:31.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T11:34:22.890Z"
+    },
+    {
+      "id": "n_31ef4a9a04c132ab",
+      "titulo_es": "CISA añade ocho vulnerabilidades activamente explotadas a su catálogo de riesgos",
+      "resumen_es": "La Agencia de Ciberseguridad y Seguridad de Infraestructura de Estados Unidos (CISA) ha incorporado ocho fallos de seguridad a su catálogo de vulnerabilidades explotadas conocidas (KEV). Los fallos afectan a productos de Trellix HX Console, VMware vCenter y PaperCut NG y MF. Se insta a las organizaciones a parchear los sistemas afectados para evitar posibles ataques.",
+      "titulo_original": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "url_original": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-31T08:48:35.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta a administradores de redes y empresas que utilicen Trellix HX, VMware vCenter o PaperCut. Es necesario comprobar si se dispone de estos programas y aplicar las actualizaciones urgentes.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+          "titular_original": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+          "fecha_publicacion": "2026-12-31T08:48:35.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-107101"
+      ],
+      "fecha_ingesta": "2026-12-31T11:34:22.890Z"
+    },
+    {
+      "id": "n_eb54bbcef69b2d3f",
+      "titulo_es": "El gobierno de EE. UU. identifica algoritmos criptográficos en riesgo por avances de la inteligencia artificial",
+      "resumen_es": "Varias agencias estadounidenses advierten que algoritmos como DSA, los grupos antiguos de Diffie-Hellman y la criptografía basada en emparejamientos requieren atención inmediata. Asimismo, señalan que curvas como P-256 y Ed25519 se encuentran entre los siguientes objetivos vulnerables ante los descubrimientos de la inteligencia artificial.",
+      "titulo_original": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+      "url_original": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
+      "fuente": "SecurityWeek",
+      "fecha_publicacion": "2026-12-31T08:33:19.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Afecta principalmente a desarrolladores, administradores de sistemas y organizaciones que utilizan estos estándares criptográficos, quienes deben vigilar futuras directrices de migración hacia la criptografía poscuántica.",
+      "fuentes": [
+        {
+          "medio": "SecurityWeek",
+          "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
+          "titular_original": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+          "fecha_publicacion": "2026-12-31T08:33:19.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T11:34:25.499Z"
+    },
+    {
+      "id": "n_f7f6f06b74e57b20",
+      "titulo_es": "Una nueva vulnerabilidad en Vim permite la ejecución de comandos en Linux y macOS al abrir archivos",
+      "resumen_es": "Se ha descubierto un fallo de seguridad en el editor de texto Vim para sistemas Unix que permite a atacantes ejecutar comandos arbitrarios en el sistema operativo. Esto ocurre cuando los usuarios abren archivos de texto especialmente manipulados con intenciones maliciosas.",
+      "titulo_original": "New Vim flaw allows Linux, macOS command execution when opening files",
+      "url_original": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "fuente": "BleepingComputer",
+      "fecha_publicacion": "2026-12-31T08:15:23.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Afecta a usuarios de Linux y macOS que utilicen el editor Vim. Se recomienda actualizar la herramienta a la versión corregida y evitar abrir archivos de texto de origen desconocido.",
+      "fuentes": [
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+          "titular_original": "New Vim flaw allows Linux, macOS command execution when opening files",
+          "fecha_publicacion": "2026-12-31T08:15:23.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T11:34:25.499Z"
+    },
+    {
+      "id": "n_1299e9407b14cce0",
+      "titulo_es": "Un ciberataque a Citrix compromete datos de clientes corporativos",
+      "resumen_es": "La compañía estadounidense de software empresarial Citrix ha confirmado el robo de datos de algunos de sus clientes durante la Nochebuena. El incidente pone en riesgo las claves con las que las empresas gestionan de forma centralizada los dispositivos de sus empleados.",
+      "titulo_original": "Un ciberataque pone en riesgo las claves con las que las empresas gestionan los dispositivos de sus empleados",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-citrix-robo-datos-contrasenas-dispositivos-empresas_7079219_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2026-12-31T04:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta a las empresas que utilizan los servicios de Citrix para la gestión de dispositivos. Los administradores de sistemas deben consultar las comunicaciones oficiales de la empresa y revisar las credenciales de gestión afectadas.",
+      "fuentes": [
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/ciberataque-citrix-robo-datos-contrasenas-dispositivos-empresas_7079219_0.html",
+          "titular_original": "Un ciberataque pone en riesgo las claves con las que las empresas gestionan los dispositivos de sus empleados",
+          "fecha_publicacion": "2026-12-31T04:00:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T11:34:25.499Z"
     },
     {
       "id": "n_153918d6176a89fe",
@@ -104,6 +395,34 @@
       "categoria": "Ciberataque",
       "cve": [],
       "fecha_ingesta": "2026-12-31T03:40:51.939Z"
+    },
+    {
+      "id": "n_1774c090ff59e2f3",
+      "titulo_es": "Bancos europeos interrumpen servicios online ante el aumento de ciberataques",
+      "resumen_es": "Al menos 18 bancos repartidos en seis países europeos han restringido o suspendido sus servicios en línea en las últimas dos semanas. Algunas entidades han tomado esta medida tras sufrir brechas de seguridad, mientras que otras lo han hecho de forma preventiva ante la creciente preocupación por ataques impulsados por inteligencia artificial.",
+      "titulo_original": "European banks shut off online services as cyberattacks surge",
+      "url_original": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+      "fuente": "The Record",
+      "fecha_publicacion": "2026-12-31T00:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta a los clientes de las entidades financieras implicadas en Europa. Si experimentas problemas de acceso en tu banco online, consulta los canales oficiales de la entidad para conocer el estado del servicio.",
+      "fuentes": [
+        {
+          "medio": "The Record",
+          "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+          "titular_original": "European banks shut off online services as cyberattacks surge",
+          "fecha_publicacion": "2026-12-31T00:00:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T11:34:25.499Z"
     },
     {
       "id": "n_614d8da1f99b61b0",
@@ -4806,6 +5125,22 @@
       },
       "relevancia": "Media",
       "gravedad": "Normal",
+      "fuentes": [
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/ceo-microsoft-satya-nadella-peligros-ia-ciberataques_7076878_0.html",
+          "titular_original": "El CEO de Microsoft, ante el auge de los ciberataques con IA: \"¿Estamos rompiendo más cosas de las que construimos?\"",
+          "fecha_publicacion": "2026-12-23T04:00:00.000Z",
+          "principal": true
+        },
+        {
+          "medio": "ComputerHoy Ciberseguridad",
+          "url": "https://computerhoy.20minutos.es/ciberseguridad/satya-nadella-ceo-microsoft-auge-ciberataques-estamos-rompiendo-mas-cosas-que-construimos_7077518_0.html",
+          "titular_original": "Satya Nadella, CEO de Microsoft, sobre el auge de los ciberataques: \"¿Estamos rompiendo más cosas de las que construimos?\"",
+          "fecha_publicacion": "2026-12-31T10:00:00.000Z",
+          "principal": false
+        }
+      ],
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T11:13:54.582Z"
