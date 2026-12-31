@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-30T23:04:02.531Z",
+  "lastUpdated": "2026-12-31T03:40:51.939Z",
   "esDemo": false,
   "articles": [
     {
@@ -20,6 +20,90 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_153918d6176a89fe",
+      "titulo_es": "NSA y CISA instan a actuar urgentemente en tres sistemas criptográficos tras descubrimientos de IA",
+      "resumen_es": "El Instituto Nacional de Estándares y Tecnología de EE. UU. ha desaprobado los algoritmos de firma e intercambio de claves P-256 y Ed25519, prohibiendo su uso para nuevas firmas digitales y establecimiento de claves después del 31 de diciembre de 2027. Esta medida llega ocho años antes de lo previsto inicialmente, aconsejando a las organizaciones migrar hacia nuevos sistemas criptográficos.",
+      "titulo_original": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+      "url_original": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-31T02:17:50.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta a administradores de sistemas y desarrolladores que utilicen los algoritmos criptográficos mencionados. Debes planificar la migración a otros estándares antes de los plazos establecidos.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+          "titular_original": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+          "fecha_publicacion": "2026-12-31T02:17:50.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T03:40:51.939Z"
+    },
+    {
+      "id": "n_04d40ad366e0b0af",
+      "titulo_es": "Zoho confirma que piratas informáticos robaron datos de clientes tras comprometer dos cuentas de empleados",
+      "resumen_es": "Unos atacantes accedieron a las cuentas de trabajo de dos empleados de Zoho mediante ingeniería social para copiar información de sus registros de clientes. La compañía aclaró que no se vieron comprometidas contraseñas, tokens de acceso, datos de tarjetas de pago ni la información empresarial almacenada por los usuarios en sus aplicaciones.",
+      "titulo_original": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+      "url_original": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-31T01:18:44.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Afecta a los clientes de Zoho cuyos datos de registro pudieran estar en el sistema afectado. No se han comprometido contraseñas ni datos bancarios, pero conviene estar atento a comunicaciones oficiales.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+          "titular_original": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
+          "fecha_publicacion": "2026-12-31T01:18:44.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Brecha de datos",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T03:40:51.939Z"
+    },
+    {
+      "id": "n_2dc73d200a53e785",
+      "titulo_es": "Piratas informáticos asistidos por IA abusaron de la API de HaloPSA semanas antes de conocerse Halo2Shell",
+      "resumen_es": "Una operación asistida por inteligencia artificial explotó la funcionalidad de creación anónima de tickets en HaloPSA semanas antes de que se hicieran públicos los detalles de la vulnerabilidad Halo2Shell. La actividad fue llevada a cabo por un operador rusoparlante que utilizó herramientas de agentes de IA para infiltrarse en los sistemas.",
+      "titulo_original": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+      "url_original": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2026-12-31T01:14:13.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Afecta a usuarios y administradores que utilicen HaloPSA. Se recomienda revisar los registros de actividad en busca de accesos no autorizados y aplicar los parches de seguridad disponibles.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+          "titular_original": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+          "fecha_publicacion": "2026-12-31T01:14:13.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2026-12-31T03:40:51.939Z"
     },
     {
       "id": "n_614d8da1f99b61b0",
