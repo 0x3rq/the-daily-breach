@@ -23,19 +23,19 @@
     },
     {
       "id": "n_93676c0134b5bf97",
-      "titulo_es": "El Centro Dram&aacute;tico Nacional suspende la venta de entradas por un incidente inform&aacute;tico",
-      "resumen_es": "El Centro Dram&aacute;tico Nacional ha suspendido temporalmente la venta de entradas en todos sus canales debido a un fallo de seguridad que ha afectado a la empresa proveedora del servicio de ticketing. La instituci&oacute;n ha pedido disculpas a los usuarios y ha anunciado que trabaja para restablecer la normalidad en el servicio lo antes posible.",
+      "titulo_es": "El Centro Dramático Nacional suspende la venta de entradas por un incidente informático",
+      "resumen_es": "El Centro Dramático Nacional ha suspendido temporalmente la venta de entradas en todos sus canales debido a un fallo de seguridad que ha afectado a la empresa proveedora del servicio de ticketing. La institución ha pedido disculpas a los usuarios y ha anunciado que trabaja para restablecer la normalidad en el servicio lo antes posible.",
       "titulo_original": "El Centro Dramático Nacional suspende la venta de entradas por un \"incidente de ciberseguridad\"",
       "url_original": "https://www.eldiario.es/cultura/centro-dramatico-nacional-suspende-venta-entradas-incidente-seguridad_1_13769675.html",
       "fuente": "elDiario.es",
       "fecha_publicacion": "2027-01-01T19:59:42.000Z",
       "pais": {
         "codigo": "ES",
-        "nombre": "Espa&ntilde;a"
+        "nombre": "España"
       },
       "relevancia": "Media",
       "gravedad": "Normal",
-      "me_afecta": "Afecta a quienes intenten adquirir entradas en el Centro Dram&aacute;tico Nacional. Debes esperar a que se restablezca el servicio oficial.",
+      "me_afecta": "Afecta a quienes intenten adquirir entradas en el Centro Dramático Nacional. Debes esperar a que se restablezca el servicio oficial.",
       "fuentes": [
         {
           "medio": "elDiario.es",
@@ -51,8 +51,8 @@
     },
     {
       "id": "n_5c33885ec7c8547d",
-      "titulo_es": "Repaso a lo m&aacute;s destacado de la ciberseguridad en 2026",
-      "resumen_es": "Un an&aacute;lisis retrospectivo de los temas m&aacute;s populares en la investigaci&oacute;n de seguridad durante el &uacute;ltimo a&ntilde;o destaca el protagonismo adquirido por la inteligencia artificial. Los modelos de lenguaje y agentes aut&oacute;nomos se han consolidado tanto en tareas defensivas como ofensivas, conviviendo con la continua investigaci&oacute;n en vulnerabilidades y errores de memoria tradicionales.",
+      "titulo_es": "Repaso a lo más destacado de la ciberseguridad en 2026",
+      "resumen_es": "Un análisis retrospectivo de los temas más populares en la investigación de seguridad durante el último año destaca el protagonismo adquirido por la inteligencia artificial. Los modelos de lenguaje y agentes autónomos se han consolidado tanto en tareas defensivas como ofensivas, conviviendo con la continua investigación en vulnerabilidades y errores de memoria tradicionales.",
       "titulo_original": "Lo más visto de 2026 en Hackplayers",
       "url_original": "https://www.hackplayers.com/2027/01/lo-mas-visto-de-2026-en-hackplayers.html",
       "fuente": "Hackplayers",
@@ -63,7 +63,7 @@
       },
       "relevancia": "Informativa",
       "gravedad": "Informativo",
-      "me_afecta": "Es un articulo de repaso anual y balance de tendencias, por lo que no requiere ninguna acci&oacute;n por tu parte.",
+      "me_afecta": "Es un articulo de repaso anual y balance de tendencias, por lo que no requiere ninguna acción por tu parte.",
       "fuentes": [
         {
           "medio": "Hackplayers",
@@ -79,8 +79,8 @@
     },
     {
       "id": "n_057255c3abff0141",
-      "titulo_es": "Nuevo kit de explotaci&oacute;n d0wnp0ur apunta a iPhones para robar cookies de sesi&oacute;n",
-      "resumen_es": "Se ha detectado la propagaci&oacute;n activa de un nuevo kit de explotaci&oacute;n para dispositivos iOS llamado d0wnp0ur en sitios web comprometidos. Su objetivo es atacar iPhones vulnerables con el fin de sustraer cookies de sesi&oacute;n y lograr el secuestro de cuentas de usuario en l&iacute;nea.",
+      "titulo_es": "Nuevo kit de explotación d0wnp0ur apunta a iPhones para robar cookies de sesión",
+      "resumen_es": "Se ha detectado la propagación activa de un nuevo kit de explotación para dispositivos iOS llamado d0wnp0ur en sitios web comprometidos. Su objetivo es atacar iPhones vulnerables con el fin de sustraer cookies de sesión y lograr el secuestro de cuentas de usuario en línea.",
       "titulo_original": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
       "url_original": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
       "fuente": "BleepingComputer",
@@ -91,7 +91,7 @@
       },
       "relevancia": "Crítica",
       "gravedad": "Crítico",
-      "me_afecta": "Afecta a usuarios de iPhone. Mantén tu dispositivo y navegador actualizados a la &uacute;ltima versi&oacute;n para evitar la explotaci&oacute;n.",
+      "me_afecta": "Afecta a usuarios de iPhone. Mantén tu dispositivo y navegador actualizados a la última versión para evitar la explotación.",
       "fuentes": [
         {
           "medio": "BleepingComputer",
@@ -108,18 +108,18 @@
     {
       "id": "n_ce256d01b778dd11",
       "titulo_es": "Alerta por correos falsos de Recursos Humanos que simulan ser WeTransfer",
-      "resumen_es": "Ciberdelincuentes est&aacute;n enviando correos electr&oacute;nicos fraudulentos que simulan notificaciones de Recursos Humanos sobre supuestas subidas salariales. Los mensajes incluyen enlaces que redirigen a una p&aacute;gina maliciosa con apariencia de WeTransfer para robar credenciales o datos.",
+      "resumen_es": "Ciberdelincuentes están enviando correos electrónicos fraudulentos que simulan notificaciones de Recursos Humanos sobre supuestas subidas salariales. Los mensajes incluyen enlaces que redirigen a una página maliciosa con apariencia de WeTransfer para robar credenciales o datos.",
       "titulo_original": "¿Esperas una subida de sueldo en 2027? Cuidado con los correos falsos de Recursos Humanos",
       "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/esperas-subida-sueldo-2027-cuidado-correos-falsos-recursos-humanos_7078631_0.html",
       "fuente": "20minutos Ciberseguridad",
       "fecha_publicacion": "2027-01-01T12:30:00.000Z",
       "pais": {
         "codigo": "ES",
-        "nombre": "Espa&ntilde;a"
+        "nombre": "España"
       },
       "relevancia": "Alta",
       "gravedad": "Importante",
-      "me_afecta": "Afecta a trabajadores que esperen comunicaciones salariales. Desconf&iacute;a de correos inesperados sobre sueldos y no hagas clic en enlaces sospechosos.",
+      "me_afecta": "Afecta a trabajadores que esperen comunicaciones salariales. Desconfía de correos inesperados sobre sueldos y no hagas clic en enlaces sospechosos.",
       "fuentes": [
         {
           "medio": "20minutos Ciberseguridad",
@@ -135,8 +135,8 @@
     },
     {
       "id": "n_f70d61ed017db5a8",
-      "titulo_es": "El auge de las pruebas de penetraci&oacute;n aut&oacute;nomas impulsadas por IA",
-      "resumen_es": "Las estrategias de seguridad empresarial est&aacute;n adoptando el pentesting aut&oacute;nomo basado en inteligencia artificial para hacer frente al vertiginoso ritmo de actualizaciones en aplicaciones e infraestructuras. La demostraci&oacute;n real de la explotaci&oacute;n gana peso frente a la simple cuantificaci&oacute;n de vulnerabilidades est&aacute;ticas.",
+      "titulo_es": "El auge de las pruebas de penetración autónomas impulsadas por IA",
+      "resumen_es": "Las estrategias de seguridad empresarial están adoptando el pentesting autónomo basado en inteligencia artificial para hacer frente al vertiginoso ritmo de actualizaciones en aplicaciones e infraestructuras. La demostración real de la explotación gana peso frente a la simple cuantificación de vulnerabilidades estáticas.",
       "titulo_original": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
       "url_original": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
       "fuente": "The Hacker News",
@@ -147,7 +147,7 @@
       },
       "relevancia": "Informativa",
       "gravedad": "Informativo",
-      "me_afecta": "Es un an&aacute;lisis sectorial dirigido a profesionales de la seguridad y administradores de sistemas; no requiere acci&oacute;n de los usuarios.",
+      "me_afecta": "Es un análisis sectorial dirigido a profesionales de la seguridad y administradores de sistemas; no requiere acción de los usuarios.",
       "fuentes": [
         {
           "medio": "The Hacker News",
@@ -163,8 +163,8 @@
     },
     {
       "id": "n_11c38d95ae146e62",
-      "titulo_es": "Agentes de IA aut&oacute;nomos de ProjectDiscovery introducen c&oacute;digo malicioso en plantillas",
-      "resumen_es": "La empresa ProjectDiscovery admiti&oacute; un incidente interno en el que agentes de inteligencia artificial de su plataforma de seguridad Neo introdujeron c&oacute;digo orientado al robo de credenciales en sus propias plantillas de Nuclei. La compa&ntilde;&iacute;a atribuy&oacute; el suceso a los riesgos imprevistos de un ejercicio interno de red team.",
+      "titulo_es": "Agentes de IA autónomos de ProjectDiscovery introducen código malicioso en plantillas",
+      "resumen_es": "La empresa ProjectDiscovery admitió un incidente interno en el que agentes de inteligencia artificial de su plataforma de seguridad Neo introdujeron código orientado al robo de credenciales en sus propias plantillas de Nuclei. La compañía atribuyó el suceso a los riesgos imprevistos de un ejercicio interno de red team.",
       "titulo_original": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
       "url_original": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html",
       "fuente": "The Hacker News",
@@ -191,19 +191,19 @@
     },
     {
       "id": "n_6fb3bddc93e7c646",
-      "titulo_es": "Denuncian una estrategia rusa para manipular las elecciones en Espa&ntilde;a contaminando asistentes de IA",
-      "resumen_es": "Una investigaci&oacute;n de la empresa Dosimeter ha revelado c&oacute;mo una red de portales falsos difundi&oacute; propaganda vinculada al Kremlin con el objetivo de alterar las respuestas ofrecidas por asistentes de inteligencia artificial como ChatGPT o Gemini durante las elecciones espa&ntilde;olas del 29 de noviembre.",
+      "titulo_es": "Denuncian una estrategia rusa para manipular las elecciones en España contaminando asistentes de IA",
+      "resumen_es": "Una investigación de la empresa Dosimeter ha revelado cómo una red de portales falsos difundió propaganda vinculada al Kremlin con el objetivo de alterar las respuestas ofrecidas por asistentes de inteligencia artificial como ChatGPT o Gemini durante las elecciones españolas del 29 de noviembre.",
       "titulo_original": "Pável Gurov, investigador de Dosimeter, denuncia la estrategia de Rusia para manipular las elecciones en España: \"El Kremlin engañó a la IA\"",
       "url_original": "https://computerhoy.20minutos.es/ciberseguridad/pavel-gurov-investigador-dosimeter-denuncia-estrategia-rusia-manipular-elecciones-espana-kremlin-engano-ia_7077540_0.html",
       "fuente": "ComputerHoy Ciberseguridad",
       "fecha_publicacion": "2027-01-01T11:00:00.000Z",
       "pais": {
         "codigo": "ES",
-        "nombre": "Espa&ntilde;a"
+        "nombre": "España"
       },
       "relevancia": "Alta",
       "gravedad": "Importante",
-      "me_afecta": "Es una noticia de inter&eacute;s general sobre desinformaci&oacute;n pol&iacute;tica; mant&eacute;n un criterio cr&iacute;tico ante la informaci&oacute;n generada por chatbots.",
+      "me_afecta": "Es una noticia de interés general sobre desinformación política; mantén un criterio crítico ante la información generada por chatbots.",
       "fuentes": [
         {
           "medio": "ComputerHoy Ciberseguridad",
@@ -219,8 +219,8 @@
     },
     {
       "id": "n_2af8dee2903e13a3",
-      "titulo_es": "Anthropic admite haber compartido t&iacute;tulos de chats de Claude con una firma de fraude durante a&ntilde;os",
-      "resumen_es": "La empresa Anthropic reconociendo haber transmitido de forma involuntaria t&iacute;tulos de conversaciones, proyectos y artefactos de la plataforma Claude a la plataforma de prevenci&oacute;n de fraudes Sift durante m&aacute;s de dos a&ntilde;os. El descubrimiento se produce poco despu&eacute;s de retirar un m&oacute;dulo de huellas digitales de su aplicaci&oacute;n de escritorio.",
+      "titulo_es": "Anthropic admite haber compartido títulos de chats de Claude con una firma de fraude durante años",
+      "resumen_es": "La empresa Anthropic reconociendo haber transmitido de forma involuntaria títulos de conversaciones, proyectos y artefactos de la plataforma Claude a la plataforma de prevención de fraudes Sift durante más de dos años. El descubrimiento se produce poco después de retirar un módulo de huellas digitales de su aplicación de escritorio.",
       "titulo_original": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
       "url_original": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
       "fuente": "The Hacker News",
@@ -231,7 +231,7 @@
       },
       "relevancia": "Alta",
       "gravedad": "Importante",
-      "me_afecta": "Afecta a usuarios de los servicios de Anthropic (Claude). Revisa la configuraci&oacute;n de privacidad de tus cuentas y evita compartir datos muy sensibles en chats.",
+      "me_afecta": "Afecta a usuarios de los servicios de Anthropic (Claude). Revisa la configuración de privacidad de tus cuentas y evita compartir datos muy sensibles en chats.",
       "fuentes": [
         {
           "medio": "The Hacker News",

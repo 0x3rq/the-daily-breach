@@ -63,7 +63,7 @@ function FilterSelect({ id, label, value, onChange, children }: FilterSelectProp
 
 /**
  * Barra de búsqueda y filtros de vidrio. Es controlada: todo el estado vive
- * en NewsDesk y se refleja en la URL. En escritorio queda fija al hacer scroll.
+ * en NewsDesk y se refleja en la URL. Permanece estática al hacer scroll.
  */
 export default function FilterBar({
   filters,
@@ -131,7 +131,7 @@ export default function FilterBar({
               <CloseIcon className="h-3.5 w-3.5" />
             </button>
           ) : (
-            <kbd>⌘K</kbd>
+            <kbd aria-hidden="true">→</kbd>
           )}
         </label>
 

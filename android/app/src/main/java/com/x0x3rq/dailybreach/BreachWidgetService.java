@@ -263,6 +263,9 @@ public class BreachWidgetService extends RemoteViewsService {
             if (value.startsWith("me")) {
                 return context.getColor(R.color.sky);
             }
+            if (value.startsWith("in")) {
+                return context.getColor(R.color.green);
+            }
             return context.getColor(R.color.slate);
         }
 

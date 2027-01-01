@@ -53,6 +53,7 @@
   --amber: #fbbf24;
   --sky: #60a5fa;
   --slate: #94a3b8;
+  --green: #34d399;
   --brand-grad: linear-gradient(135deg, #4f7dff 0%, #8b5cf6 55%, #ec4899 100%);
   --heat0: rgba(255, 255, 255, 0.09);
   --heat1: #3b82f6;
@@ -77,9 +78,9 @@
   --map-heat-4: #ec4899;
   --map-heat-5: #fb7185;
 
-  --severity-informativo-fg: #cbd5e1;
-  --severity-informativo-bg: rgba(148, 163, 184, 0.16);
-  --severity-informativo-border: rgba(148, 163, 184, 0.4);
+  --severity-informativo-fg: #6ee7b7;
+  --severity-informativo-bg: rgba(52, 211, 153, 0.16);
+  --severity-informativo-border: rgba(52, 211, 153, 0.42);
   --severity-normal-fg: #93c5fd;
   --severity-normal-bg: rgba(96, 165, 250, 0.16);
   --severity-normal-border: rgba(96, 165, 250, 0.42);
@@ -145,9 +146,9 @@
   --heat-glow: none;
   --map-empty: rgba(15, 23, 42, 0.12);
   --map-empty-stroke: rgba(15, 23, 42, 0.2);
-  --severity-informativo-fg: #475569;
-  --severity-informativo-bg: rgba(100, 116, 139, 0.12);
-  --severity-informativo-border: rgba(100, 116, 139, 0.32);
+  --severity-informativo-fg: #047857;
+  --severity-informativo-bg: rgba(5, 150, 105, 0.12);
+  --severity-informativo-border: rgba(5, 150, 105, 0.34);
   --severity-normal-fg: #1d4ed8;
   --severity-normal-bg: rgba(37, 99, 235, 0.12);
   --severity-normal-border: rgba(37, 99, 235, 0.32);
@@ -481,9 +482,7 @@
   /* Cabecera flotante */
 
   .topbar {
-    position: sticky;
-    top: 14px;
-    z-index: 60;
+    position: relative;
     width: calc(100% - 48px);
     max-width: 1272px;
     margin: 14px auto 0;
@@ -786,14 +785,6 @@
     border-radius: 22px;
   }
 
-  @media (min-width: 1280px) {
-    .filters {
-      position: sticky;
-      top: 86px;
-      z-index: 50;
-    }
-  }
-
   .f-row {
     display: flex;
     flex-wrap: wrap;
@@ -997,7 +988,7 @@
   }
 
   .sev-info {
-    --sev: var(--slate);
+    --sev: var(--green);
   }
 
   .date-input {
@@ -1860,7 +1851,7 @@
   .site-footer {
     width: calc(100% - 48px);
     max-width: 1272px;
-    margin: 40px auto 0;
+    margin: 40px auto 36px;
     padding: 30px 32px 26px;
     border-radius: 26px;
     font-size: 13px;

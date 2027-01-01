@@ -95,6 +95,25 @@ describe("parseLlmResponse y validación estricta", () => {
     assert.deepEqual(parsed.items[0].pais, { codigo: "FR", nombre: "Francia" });
   });
 
+  it("decodifica entidades HTML en los textos devueltos por el modelo", () => {
+    const parsed = parseLlmResponse(
+      JSON.stringify({
+        items: [
+          aiItem("n_1", {
+            titulo_es: "El Centro Dram&aacute;tico Nacional sufre un incidente inform&aacute;tico",
+            resumen_es: "Un an&aacute;lisis retrospectivo se&ntilde;ala los fallos m&aacute;s explotados del &uacute;ltimo a&ntilde;o en Espa&ntilde;a.",
+            me_afecta: "Afecta a quienes usen la aplicaci&oacute;n de gesti&oacute;n de entradas.",
+            pais: { codigo: "ES", nombre: "Espa&ntilde;a" },
+          }),
+        ],
+      }),
+    );
+    assert.equal(parsed.items[0].titulo_es, "El Centro Dramático Nacional sufre un incidente informático");
+    assert.equal(parsed.items[0].me_afecta, "Afecta a quienes usen la aplicación de gestión de entradas.");
+    assert.equal(parsed.items[0].pais.nombre, "España");
+    assert.match(parsed.items[0].resumen_es, /análisis retrospectivo señala los fallos más explotados del último año en España/);
+  });
+
   it("no descarta el lote completo si un elemento es inválido", () => {
     const parsed = parseLlmResponse(
       JSON.stringify({

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { decodeEntities } from "./text";
 import {
   CATEGORIES,
   FALLBACK_ME_AFECTA,
@@ -91,7 +92,7 @@ function stripAccents(value: string): string {
 
 function cleanText(value: unknown): unknown {
   if (typeof value !== "string") return value;
-  return value
+  return decodeEntities(value)
     .replace(/\r\n?/g, "\n")
     .replace(/[ \t]+/g, " ")
     .replace(/\n{3,}/g, "\n\n")
@@ -171,7 +172,7 @@ function normalizeCountry(value: unknown): unknown {
   const code = rawCode.trim().toUpperCase();
   if (GLOBAL_CODES.has(code)) return { codigo: "GLOBAL", nombre: "Global" };
 
-  const rawName = typeof record.nombre === "string" ? record.nombre.trim() : "";
+  const rawName = typeof record.nombre === "string" ? decodeEntities(record.nombre).trim() : "";
   const nombre = rawName || spanishCountryName(code) || "";
   return { codigo: code, nombre };
 }
