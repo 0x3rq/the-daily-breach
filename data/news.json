@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2026-12-31T19:00:15.077Z",
+  "lastUpdated": "2027-01-01T00:04:14.256Z",
   "esDemo": false,
   "articles": [
     {
@@ -356,6 +356,36 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-31T19:00:15.077Z"
+    },
+    {
+      "id": "n_9111cb39514bbad8",
+      "titulo_es": "CISA añade una vulnerabilidad de HaloPSA a su catálogo de explotaciones conocidas",
+      "resumen_es": "La CISA ha incorporado una vulnerabilidad de omisión de autenticación en Halo Service Solutions HaloPSA a su catálogo de explotaciones activas conocidas (KEV). Esta falla representa un riesgo significativo y sirve como vector de ataque frecuente para actores maliciosos. Las agencias federales deben priorizar su corrección según las directivas vigentes.",
+      "titulo_original": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "url_original": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "fuente": "CISA Advisories",
+      "fecha_publicacion": "2026-12-31T12:00:00.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Solo te afecta si utilizas el software HaloPSA en tu organización; en ese caso, debes aplicar las actualizaciones de seguridad recomendadas por el fabricante lo antes posible.",
+      "fuentes": [
+        {
+          "medio": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+          "titular_original": "CISA Adds One Known Exploited Vulnerability to Catalog",
+          "fecha_publicacion": "2026-12-31T12:00:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-160777"
+      ],
+      "fecha_ingesta": "2027-01-01T00:04:14.256Z"
     },
     {
       "id": "n_03d57a6186f15125",
@@ -1797,6 +1827,13 @@
           "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
           "titular_original": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
           "fecha_publicacion": "2026-12-30T09:03:21.000Z",
+          "principal": false
+        },
+        {
+          "medio": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+          "titular_original": "Virginia declares state of emergency over escalating AI cyberattacks",
+          "fecha_publicacion": "2026-12-31T20:56:54.000Z",
           "principal": false
         }
       ],
