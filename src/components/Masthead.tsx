@@ -2,6 +2,7 @@
 
 import { formatEditionDate, formatRelativeUpdate } from "@/lib/format";
 import { toLocalDateKey } from "@/lib/filters";
+import { GlobeIcon } from "./Icons";
 import ThemeToggle from "./ThemeToggle";
 
 interface MastheadProps {
@@ -49,7 +50,15 @@ export default function Masthead({ now, hydrated, lastUpdated }: MastheadProps) 
               </span>
             </h1>
 
-            <div className="order-3 flex items-center justify-center gap-3 md:justify-end">
+            <div className="order-3 flex flex-wrap items-center justify-center gap-3 md:justify-end">
+              <a
+                href={`${basePath}/mapa/`}
+                title="Ver el mapa mundial de noticias por país"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-ink px-3.5 text-[0.66rem] font-bold uppercase tracking-[0.1em] text-paper no-underline transition-opacity hover:opacity-80"
+              >
+                <GlobeIcon className="h-3.5 w-3.5" />
+                Mapa mundial
+              </a>
               <p className="flex items-center gap-2 text-[0.76rem] font-medium text-muted">
                 <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-accent" />
                 <span>{updatedLabel}</span>

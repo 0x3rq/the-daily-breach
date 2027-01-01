@@ -36,6 +36,14 @@
   --accent-soft: #f5e4e1;
   --selection: #ebc8c3;
 
+  --map-empty: #ebe5d9;
+  --map-empty-stroke: #c9c0b0;
+  --map-heat-1: #f6d5cf;
+  --map-heat-2: #eeb3aa;
+  --map-heat-3: #e2897d;
+  --map-heat-4: #c95649;
+  --map-heat-5: #971b13;
+
   --severity-informativo-fg: #24633d;
   --severity-informativo-bg: #e7f4ec;
   --severity-informativo-border: #b5dac3;
@@ -65,6 +73,14 @@
   --accent-strong: #ffa198;
   --accent-soft: rgba(255, 122, 110, 0.12);
   --selection: rgba(255, 122, 110, 0.3);
+
+  --map-empty: #26231f;
+  --map-empty-stroke: #3b362f;
+  --map-heat-1: #4a2521;
+  --map-heat-2: #6e2f29;
+  --map-heat-3: #963b32;
+  --map-heat-4: #c44a3e;
+  --map-heat-5: #ff7a6e;
 
   --severity-informativo-fg: #8bd6a4;
   --severity-informativo-bg: rgba(76, 175, 110, 0.14);
@@ -96,6 +112,14 @@
     --accent-strong: #ffa198;
     --accent-soft: rgba(255, 122, 110, 0.12);
     --selection: rgba(255, 122, 110, 0.3);
+
+    --map-empty: #26231f;
+    --map-empty-stroke: #3b362f;
+    --map-heat-1: #4a2521;
+    --map-heat-2: #6e2f29;
+    --map-heat-3: #963b32;
+    --map-heat-4: #c44a3e;
+    --map-heat-5: #ff7a6e;
 
     --severity-informativo-fg: #8bd6a4;
     --severity-informativo-bg: rgba(76, 175, 110, 0.14);
@@ -333,6 +357,73 @@
 
   .me-afecta--critico {
     border-left-color: var(--severity-critico-fg);
+  }
+
+  /* Mapa mundial por país */
+  .world-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .map-country {
+    fill: var(--map-empty);
+    stroke: var(--map-empty-stroke);
+    stroke-width: 0.4;
+    vector-effect: non-scaling-stroke;
+    transition:
+      fill 150ms ease,
+      stroke 150ms ease;
+  }
+
+  .map-country--active {
+    cursor: pointer;
+  }
+
+  .map-country--active:hover {
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+
+  .map-country--selected,
+  .map-country--active.map-country--selected {
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+
+  .map-heat-1 {
+    fill: var(--map-heat-1);
+  }
+
+  .map-heat-2 {
+    fill: var(--map-heat-2);
+  }
+
+  .map-heat-3 {
+    fill: var(--map-heat-3);
+  }
+
+  .map-heat-4 {
+    fill: var(--map-heat-4);
+  }
+
+  .map-heat-5 {
+    fill: var(--map-heat-5);
+  }
+
+  .map-marker {
+    stroke: var(--surface);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    transition:
+      fill 150ms ease,
+      stroke 150ms ease;
+  }
+
+  .map-marker.map-country--selected {
+    stroke: var(--ink);
+    stroke-width: 2;
   }
 
   /* Icono del conmutador de tema según el tema activo */

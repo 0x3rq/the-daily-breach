@@ -10,6 +10,7 @@ interface FooterProps {
 
 /** Pie de edición con fuentes, recuento y atajo para volver arriba. */
 export default function Footer({ lastUpdated, now, totalArticles, sources }: FooterProps) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim() ?? "";
   const updatedLabel = formatRelativeUpdate(lastUpdated, now);
 
   return (
@@ -46,6 +47,14 @@ export default function Footer({ lastUpdated, now, totalArticles, sources }: Foo
               <li>{updatedLabel}</li>
               <li>Horarios en tu zona local</li>
               <li>Actualización automática cada 2 horas</li>
+              <li>
+                <a
+                  href={`${basePath}/mapa/`}
+                  className="font-medium text-accent underline decoration-accent/40 underline-offset-2 transition-colors hover:text-accent-strong"
+                >
+                  Mapa mundial por país
+                </a>
+              </li>
             </ul>
             <a
               href="#inicio"
