@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2027-01-01T00:04:14.256Z",
+  "lastUpdated": "2027-01-01T06:42:33.542Z",
   "esDemo": false,
   "articles": [
     {
@@ -20,6 +20,120 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_be7ca6734dad1b28",
+      "titulo_es": "CISA ordena a las agencias federales parchear la vulnerabilidad en HaloPSA tras detectar ataques activos",
+      "resumen_es": "La CISA ha incluido una nueva vulnerabilidad crítica en la plataforma HaloPSA, conocida como Halo2Shell, en su catálogo de explotaciones conocidas. Las agencias federales estadounidenses tienen la obligación de aplicar los parches correspondientes para mitigar el riesgo de explotación activa. Esta medida responde a un fallo con una alta puntuación de gravedad en los sistemas afectados.",
+      "titulo_original": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "url_original": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2027-01-01T05:47:13.000Z",
+      "pais": {
+        "codigo": "US",
+        "nombre": "Estados Unidos"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta a organizaciones que utilicen la plataforma HaloPSA. Si gestionas o usas este software, debes aplicar el parche de seguridad indicado de inmediato.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+          "titular_original": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+          "fecha_publicacion": "2027-01-01T05:47:13.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-160777"
+      ],
+      "fecha_ingesta": "2027-01-01T06:42:33.542Z"
+    },
+    {
+      "id": "n_96f95ef082d28519",
+      "titulo_es": "Detectan código malicioso en miles de páginas web capaz de robar información de dispositivos iPhone",
+      "resumen_es": "Investigadores han localizado un código sospechoso integrado en archivos publicitarios presentes en más de 2.000 sitios web. Esta amenaza se ejecuta de forma automatizada durante la navegación y está vinculada a ataques dirigidos a sustraer datos de teléfonos iPhone. La incidencia pone de relieve los riesgos asociados a vectores maliciosos distribuidos a través de redes de anuncios legítimas.",
+      "titulo_original": "Detectan en más de 2.000 páginas web código vinculado a ataques capaces de robar información de los iPhone",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/detectan-mas-2000-paginas-web-codigo-vinculado-ataques-capaces-robar-informacion-iphone_7079514_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2027-01-01T04:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Alta",
+      "gravedad": "Importante",
+      "me_afecta": "Afecta a usuarios que navegan desde dispositivos iPhone. Se recomienda mantener iOS actualizado y extremar la precaución al visitar páginas web desconocidas o con publicidad invasiva.",
+      "fuentes": [
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/detectan-mas-2000-paginas-web-codigo-vinculado-ataques-capaces-robar-informacion-iphone_7079514_0.html",
+          "titular_original": "Detectan en más de 2.000 páginas web código vinculado a ataques capaces de robar información de los iPhone",
+          "fecha_publicacion": "2027-01-01T04:00:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2027-01-01T06:42:33.542Z"
+    },
+    {
+      "id": "n_06534473693d8ba9",
+      "titulo_es": "Repaso a las principales estafas de WhatsApp y pautas para evitarlas",
+      "resumen_es": "Un análisis detallado de los fraudes más comunes perpetrados a través de la aplicación de mensajería WhatsApp durante el año pasado. El informe recopila las seis tipologías de estafa más habituales y ofrece recomendaciones prácticas para que los usuarios protejan su información personal y su dinero frente a los ciberdelincuentes.",
+      "titulo_original": "Las seis estafas de WhatsApp que han marcado 2026 y lo que deberías sabes para no caer en ellas en 2027",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/estafas-whatsapp-2026-como-evitarlas-2027_7079504_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2027-01-01T04:00:00.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "gravedad": "Informativo",
+      "me_afecta": "Guía práctica para cualquier usuario de WhatsApp; revisa los consejos de seguridad para evitar caer en fraudes habituales y activa la verificación en dos pasos.",
+      "fuentes": [
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/estafas-whatsapp-2026-como-evitarlas-2027_7079504_0.html",
+          "titular_original": "Las seis estafas de WhatsApp que han marcado 2026 y lo que deberías sabes para no caer en ellas en 2027",
+          "fecha_publicacion": "2027-01-01T04:00:00.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Fraude",
+      "cve": [],
+      "fecha_ingesta": "2027-01-01T06:42:33.542Z"
+    },
+    {
+      "id": "n_466411540763a744",
+      "titulo_es": "Resumen semanal de ciberseguridad: brecha en el FBI, parches en OpenSSH y ransomware impulsado por IA",
+      "resumen_es": "Un repaso a la actualidad de la semana que incluye informes sobre una filtración de datos en el FBI, correcciones récord de seguridad en OpenSSH y el uso de inteligencia artificial en campañas de ransomware. Los investigadores advierten sobre la creciente automatización y velocidad en la detección de fallos tanto por parte de expertos como de ciberdelincuentes.",
+      "titulo_original": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+      "url_original": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2027-01-01T02:03:26.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Media",
+      "gravedad": "Normal",
+      "me_afecta": "Es una recopilación informativa semanal sobre incidentes globales; no requiere ninguna acción inmediata por tu parte salvo mantener una buena higiene digital.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+          "titular_original": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+          "fecha_publicacion": "2027-01-01T02:03:26.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2027-01-01T06:42:33.542Z"
     },
     {
       "id": "n_894f9e5461d9fec0",
