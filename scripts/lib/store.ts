@@ -101,7 +101,7 @@ export interface MergeResult {
 }
 
 /** Días que se conservan las noticias reales si no se indica otra cosa. */
-export const DEFAULT_RETENTION_DAYS = 30;
+export const DEFAULT_RETENTION_DAYS = 365;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Fuente detectada en una ejecución posterior que amplía un incidente ya guardado. */

@@ -112,11 +112,11 @@ describe("mergeArticles", () => {
     assert.equal(result.data.lastUpdated, now.toISOString());
   });
 
-  it("no caduca noticias con menos de 30 días ni fechas futuras, y las demo no caducan", () => {
-    const justInside = makeArticle({
-      id: "n_29d",
-      url_original: "https://example.com/29d",
-      fecha_publicacion: "2026-11-24T01:00:00.000Z",
+  it("por defecto conserva un año de histórico, no caduca fechas futuras ni demo, y retira lo anterior al año", () => {
+    const withinYear = makeArticle({
+      id: "n_300d",
+      url_original: "https://example.com/300d",
+      fecha_publicacion: "2026-02-26T01:00:00.000Z",
     });
     const future = makeArticle({
       id: "n_future",
@@ -126,12 +126,22 @@ describe("mergeArticles", () => {
     const demo = makeArticle({ id: "demo-1", url_original: "https://example.com/demo", demo: true });
     const now = new Date("2026-12-23T01:00:00.000Z");
 
-    const unchanged = mergeArticles(storeWith([justInside, future]), [], now);
+    const unchanged = mergeArticles(storeWith([withinYear, future]), [], now);
     assert.equal(unchanged.changed, false);
 
     const withDemo = mergeArticles(storeWith([demo], true), [], now);
     assert.equal(withDemo.changed, false);
     assert.equal(withDemo.data.articles.length, 1);
+
+    const expired = makeArticle({
+      id: "n_366d",
+      url_original: "https://example.com/366d",
+      fecha_publicacion: "2025-12-22T00:00:00.000Z",
+    });
+    const pruned = mergeArticles(storeWith([expired]), [], now);
+    assert.equal(pruned.changed, true);
+    assert.equal(pruned.removedExpired, 1);
+    assert.equal(pruned.data.articles.length, 0);
   });
 
   it("rechaza noticias nuevas con esquema inválido o marcadas como demo", () => {

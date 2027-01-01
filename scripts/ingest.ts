@@ -48,7 +48,7 @@ Variables de entorno principales (ver .env.example):
   LLM_BATCH_SIZE=8               Noticias por llamada al LLM
   MAX_NEW_PER_RUN=40             Máximo de noticias nuevas procesadas por ejecución
   MAX_AGE_DAYS=21                Antigüedad máxima de las noticias del feed
-  RETENTION_DAYS=30              Días que se conservan las noticias en el histórico
+  RETENTION_DAYS=365             Días que se conservan las noticias en el histórico
   NEWS_DATA_FILE=data/news.json  Ruta del histórico`);
 }
 
@@ -422,7 +422,7 @@ async function run(): Promise<number> {
     }
     if (outcome.stopReason) {
       logWarn(
-        `Procesamiento detenido por ${outcome.stopReason === "rate_limit" ? "límite de cuota/rate limit" : "error transitorio del proveedor"} tras agotar reintentos: ${outcome.stopMessage ?? ""}. Lo guardado se conserva y el resto se reintentará en la próxima hora.`,
+        `Procesamiento detenido por ${outcome.stopReason === "rate_limit" ? "límite de cuota/rate limit" : "error transitorio del proveedor"} tras agotar reintentos: ${outcome.stopMessage ?? ""}. Lo guardado se conserva y el resto se reintentará en la próxima ejecución.`,
       );
     }
 

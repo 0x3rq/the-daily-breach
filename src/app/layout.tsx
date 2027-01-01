@@ -8,7 +8,7 @@ import "./globals.css";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim() ?? "";
 
 const siteDescription =
-  "The Daily Breach: periódico digital internacional de ciberseguridad en español. Vulnerabilidades, ransomware, brechas de datos, ciberespionaje y regulación, con cobertura mundial y de España, actualizado cada hora.";
+  "The Daily Breach: periódico digital internacional de ciberseguridad en español. Vulnerabilidades, ransomware, brechas de datos, ciberespionaje y regulación, con cobertura mundial y de España, actualizado cada 2 horas.";
 
 export const metadata: Metadata = {
   title: {

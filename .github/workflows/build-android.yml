@@ -58,10 +58,13 @@ jobs:
           name: Widget Android · The Daily Breach
           body: |
             App Android con el widget de The Daily Breach: las 5 noticias más importantes del día,
-            deslizables en vertical, con puntos indicadores y actualización diaria a las 07:00.
+            redimensionable, con deslizamiento vertical (hacia arriba = siguiente noticia, hacia
+            abajo = anterior), puntos indicadores y actualización diaria a las 07:00.
 
             Descarga `the-daily-breach-widget.apk` en el móvil, permite la instalación de apps
-            desconocidas para el navegador o el gestor de archivos e instálala. Después abre
-            «The Daily Breach» y pulsa «Añadir widget a la pantalla de inicio».
+            desconocidas para el navegador o el gestor de archivos e instálala. Si ya tenías una
+            versión anterior, desinstálala primero (el APK de depuración cambia de firma entre
+            compilaciones). Después abre «The Daily Breach» y pulsa «Añadir widget a la pantalla
+            de inicio».
           files: the-daily-breach-widget.apk
           make_latest: true

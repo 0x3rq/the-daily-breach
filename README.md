@@ -1,16 +1,16 @@
 # The Daily Breach
 
-**A Spanish-language, AI-edited cybersecurity newspaper — rebuilt every hour and hosted for free.**
+**A Spanish-language, AI-edited cybersecurity newspaper — rebuilt every two hours and hosted for free.**
 
 [![Live edition](https://img.shields.io/badge/live-0x3rq.github.io%2Fthe--daily--breach-A3231A?style=flat-square)](https://0x3rq.github.io/the-daily-breach/)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-171512?style=flat-square&logo=nextdotjs)](https://nextjs.org/)
 [![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Updated hourly](https://img.shields.io/badge/updated-every%20hour-2E7D32?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/update-news.yml)
+[![Updated every 2 hours](https://img.shields.io/badge/updated-every%202%20hours-2E7D32?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/update-news.yml)
 [![Android widget](https://img.shields.io/badge/Android-widget%20APK-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/0x3rq/the-daily-breach/releases/tag/android-widget-latest)
 
-**The Daily Breach** is an automated international cybersecurity newspaper published in Spanish. A scheduled GitHub Action pulls thirteen RSS feeds every hour, deduplicates the stories, and asks an LLM (Google Gemini or any OpenAI-compatible endpoint) to group coverage of the same incident, write a Spanish headline, a 2–4 sentence summary, a reader-facing severity (`Informativo` / `Normal` / `Importante` / `Crítico`) and a practical "¿Me afecta?" note, and classify each story by country, category and CVEs (internal relevance is kept for the Android widget). The results are committed as a single JSON file, and a static Next.js site is exported and published to GitHub Pages.
+**The Daily Breach** is an automated international cybersecurity newspaper published in Spanish. A scheduled GitHub Action pulls thirteen RSS feeds every two hours, deduplicates the stories, and asks an LLM (Google Gemini or any OpenAI-compatible endpoint) to group coverage of the same incident, write a Spanish headline, a 2–4 sentence summary, a reader-facing severity (`Informativo` / `Normal` / `Importante` / `Crítico`) and a practical "¿Me afecta?" note, and classify each story by country, category and CVEs (internal relevance is kept for the Android widget). The results are committed as a single JSON file, and a static Next.js site is exported and published to GitHub Pages.
 
-- **Hourly ingestion** via GitHub Actions (and runnable locally).
+- **Ingestion every 2 hours** via GitHub Actions (and runnable locally).
 - **One story per incident**: when several feeds cover the same incident, the LLM merges them into a single entry that keeps every source link.
 - **Spanish summaries** with a translated headline, 2–4 sentence summary, country, traffic-light severity, "¿Me afecta?" advice, category and detected CVEs.
 - **Editorial front page** with a lead story, secondaries, a grid, real-time filters and light/dark modes.
@@ -63,7 +63,7 @@ the-daily-breach/
 │  ├─ deploy.yml             Static build and GitHub Pages deployment
 │  └─ build-android.yml      Android widget APK build + release
 ├─ android/                  Native Android app with the daily Top 5 widget
-├─ data/news.json            Persistent news history (rolling 30-day window)
+├─ data/news.json            Persistent news history (rolling 1-year window)
 ├─ public/favicon.svg
 ├─ scripts/
 │  ├─ ingest.ts              Ingestion CLI
@@ -125,9 +125,9 @@ The last five rows are Spanish media (INCIBE-CERT was already the Spanish author
    - Blocked if two headlines mention different CVEs or numeric quantities.
    - Demo stories (`demo`) never count as duplicates.
    - Near-duplicate entries are not lost: their links are attached to the surviving story's `fuentes` (or appended to an existing story's `fuentes` in later runs), so every outlet covering an incident stays available.
-4. Processes candidates in batches with the LLM (`LLM_BATCH_SIZE`), up to `MAX_NEW_PER_RUN` per run; the rest stays queued for the next hour. Within each batch the LLM groups stories that describe the same incident (same entity, event and timeframe) into one item; thematic similarity alone is not enough to merge.
+4. Processes candidates in batches with the LLM (`LLM_BATCH_SIZE`), up to `MAX_NEW_PER_RUN` per run; the rest stays queued for the next run. Within each batch the LLM groups stories that describe the same incident (same entity, event and timeframe) into one item; thematic similarity alone is not enough to merge.
 5. Validates the response with Zod and saves **incrementally** per batch (`data/news.json` is written atomically). **One bad item does not break the batch**: invalid or missing items are retried individually; if `gravedad`, `me_afecta` or `fuentes` are omitted or malformed, safe defaults are filled in (severity derived from relevance when missing, a generic "¿Me afecta?" sentence and the primary source as coverage) instead of discarding the story. Stored `relevancia` is normalized to match `gravedad` (`Crítico` → `Crítica`, `Importante` → `Alta`, `Normal` → `Media`, `Informativo` → `Informativa`) so legacy consumers such as the widget stay coherent. On provider 429/5xx/timeout the request is retried with exponential backoff and jitter; if the quota runs out, saved progress is kept and ingestion resumes on the next run.
-6. When the first real stories arrive, demo stories are removed and `esDemo` becomes `false`. Real stories are kept for `RETENTION_DAYS` (30 by default): on every run, stories older than that window are pruned from `data/news.json` even if no new stories arrive. Demo stories never expire by this rule.
+6. When the first real stories arrive, demo stories are removed and `esDemo` becomes `false`. Real stories are kept for `RETENTION_DAYS` (365 by default, one year): on every run, stories older than that window are pruned from `data/news.json` even if no new stories arrive. Demo stories never expire by this rule.
 7. **Daily widget feed:** the static build also exports `out/widget.json` with the Top 5 stories for the Android widget (highest severity in the last 24 h, filled with the next most important recent stories if needed; never future-dated). Each item links to the front page with `?noticia=<id>`.
 
 ### LLM output (strict JSON)
@@ -186,7 +186,7 @@ All of them are documented in `.env.example`. The CLI loads `.env` if present wi
 | `MAX_NEW_PER_RUN` | `40` | Maximum new stories processed per run (1–500) |
 | `MAX_ITEMS_PER_FEED` | `12` | Most recent entries considered per feed (1–100). Spanish sections have their own limit: 30 in 20minutos Ciberseguridad, 20 in ComputerHoy Ciberseguridad and RedesZone, and 100 in elDiario.es |
 | `MAX_AGE_DAYS` | `21` | Maximum accepted age of a feed entry (1–365) |
-| `RETENTION_DAYS` | `30` | Rolling history window in `data/news.json`; older real stories are pruned (1–3650) |
+| `RETENTION_DAYS` | `365` | Rolling history window in `data/news.json`; older real stories are pruned (1–3650) |
 | `LLM_TIMEOUT_MS` | `90000` | Timeout per LLM request |
 | `LLM_MAX_RETRIES` | `4` | Retries on 429/5xx/timeout (0–10) |
 | `LLM_RETRY_BASE_DELAY_MS` | `1000` | Base backoff delay |
@@ -239,7 +239,7 @@ All filters are stored in the query string (share a link and the same view is re
 
 The `android/` folder contains a small native Android app (minSdk 26 / Android 8, no third-party dependencies) whose home-screen widget rotates through the day's **5 most important stories**:
 
-- **One story per page, swipe down** (vertically) to move to the next one. Each story has **5 dots on the right**; the darkest dot shows the current position.
+- **One story per page, swipe up** (vertically) to move to the next one and **swipe down** to go back; the stack loops from the last story to the first. The widget is **resizable** in both directions (from a compact 2x1 tile up to a full-screen panel): compact sizes drop the header, source and dots to give the headline almost all the space, while large sizes show the full edition header. Each story has **5 dots on the right** in standard and large sizes; the darkest dot shows the current position.
 - **Tap the headline** to open `https://0x3rq.github.io/the-daily-breach/?noticia=<id>` in the browser: the front page scrolls to that card, highlights it, and the card's Spanish summary and "Titular original" link take you to the source article.
 - **Daily refresh at 07:00** local time via `AlarmManager` (also rescheduled after reboot, app update or opening the app), plus an immediate refresh when the widget is added or the user taps "Actualizar noticias ahora".
 - Data comes from `out/widget.json` (downloaded each morning); if the network fails, the last cached edition is kept.
@@ -283,14 +283,14 @@ NEXT_PUBLIC_BASE_PATH=/the-daily-breach npm run build
 
 The repository ships with three workflows:
 
-- **`.github/workflows/update-news.yml`** ("Actualizar noticias") — scheduled every 15 minutes (`cron: '*/15 * * * *'`, UTC) and on demand via `workflow_dispatch`. GitHub Actions cron is best-effort and can delay or skip runs (especially from the top of the hour), so the extra frequency makes it likely that the front page updates close to hourly; if there are no new or expired stories, the ingestion neither calls the LLM nor commits. It installs dependencies, runs the ingestion and commits `data/news.json` when there are new stories or expired ones to prune. If ingestion fails after saving a batch, the commit step still runs (`if: always()`) so progress is not lost; the push retries with rebase if the remote moved. After publishing, it calls `DEPLOY_HOOK_URL` if defined.
+- **`.github/workflows/update-news.yml`** ("Actualizar noticias") — scheduled every 2 hours (`cron: '0 */2 * * *'`, UTC) and on demand via `workflow_dispatch`. GitHub Actions cron is best-effort and can delay or skip runs (especially from the top of the hour); if there are no new or expired stories, the ingestion neither calls the LLM nor commits. It installs dependencies, runs the ingestion and commits `data/news.json` when there are new stories or expired ones to prune. If ingestion fails after saving a batch, the commit step still runs (`if: always()`) so progress is not lost; the push retries with rebase if the remote moved. After publishing, it calls `DEPLOY_HOOK_URL` if defined.
 - **`.github/workflows/deploy.yml`** ("Desplegar en GitHub Pages") — builds `out/` (including `widget.json`) and publishes it to GitHub Pages when:
   - there is a `push` to `main` (code or data changes);
   - "Actualizar noticias" finishes with changes (`workflow_run`, because pushes made with `GITHUB_TOKEN` do not trigger other `on: push` workflows);
   - it is started manually (`workflow_dispatch`).
 - **`.github/workflows/build-android.yml`** ("Compilar widget Android") — runs on changes under `android/` or manually; builds the debug APK with Gradle 8.9 + JDK 17, uploads it as an artifact and publishes it in the `android-widget-latest` release.
 
-> **Want a strict hourly trigger?** GitHub's scheduler cannot guarantee exact minutes on free public repositories. For reliable hourly updates, point a free external cron service (e.g. cron-job.org) at the GitHub `workflow_dispatch` API for **Actualizar noticias**, or simply rely on the 15-minute schedule and accept some jitter. The ingestion is idempotent, so extra runs are harmless.
+> **Want a strict 2-hour trigger?** GitHub's scheduler cannot guarantee exact minutes on free public repositories. For reliable updates every 2 hours, point a free external cron service (e.g. cron-job.org) at the GitHub `workflow_dispatch` API for **Actualizar noticias**, or rely on the 2-hour schedule and accept some jitter. The ingestion is idempotent, so extra runs are harmless.
 
 Steps for this repository (`0x3rq/the-daily-breach`):
 
@@ -301,7 +301,7 @@ Steps for this repository (`0x3rq/the-daily-breach`):
    - Optional **variables**: `LLM_PROVIDER`, `LLM_MODEL`, `LLM_BASE_URL`, `LLM_BATCH_SIZE`, `MAX_NEW_PER_RUN`, `RETENTION_DAYS`.
    - Optional **secret** `DEPLOY_HOOK_URL` (only if you also deploy to another platform).
 4. Go to **Settings → Actions → General → Workflow permissions** and make sure the token can write (the workflow already declares `permissions: contents: write`; if your organization restricts it, enable "Read and write permissions").
-5. Run **Actions → Actualizar noticias → Run workflow** once so you do not have to wait for the next hour. When the first real story is published, the demo edition is removed and, when the workflow finishes, **Desplegar en GitHub Pages** rebuilds and publishes the site.
+5. Run **Actions → Actualizar noticias → Run workflow** once so you do not have to wait for the next scheduled run. When the first real story is published, the demo edition is removed and, when the workflow finishes, **Desplegar en GitHub Pages** rebuilds and publishes the site.
 6. The newspaper will be live at **<https://0x3rq.github.io/the-daily-breach/>**. `deploy.yml` gets the `base_path` from `actions/configure-pages` and passes it as `NEXT_PUBLIC_BASE_PATH`, so links, favicon and assets work under the subdirectory.
 
 > The first deployment on an account that has never used Pages may require approving/confirming publication in the repository settings.
@@ -327,11 +327,11 @@ Pushes from the GitHub Actions bot do reach Git integrations on these platforms 
 - **LLM quota or rate limit (429):** ingestion retries with backoff; if exhausted, it keeps what was already saved and exits with code 1 so you see it in Actions. Lower `MAX_NEW_PER_RUN` or `LLM_BATCH_SIZE`, or use a lighter model such as `gemini-3.5-flash-lite`.
 - **Truncated LLM responses (`MAX_TOKENS`):** the batch is retried story by story. Keep `LLM_BATCH_SIZE` at 8 (or lower it to 6) instead of raising it; the 8192-token output cap is enough for the grouped schema at those batch sizes.
 - **One feed fails:** the others are processed normally; the per-source summary marks it with `✗` in the log. If all feeds fail, the history is not modified.
-- **The cron is delayed:** GitHub Actions may delay or skip scheduled runs at peak times (often around the top of the hour), which is why the workflow is scheduled every 15 minutes. `concurrency` prevents two ingestions from overlapping and overwriting `data/news.json`. For guaranteed hourly timing, trigger `workflow_dispatch` from an external cron service.
-- **History retention:** `data/news.json` keeps a rolling window of `RETENTION_DAYS` (30 by default); older real stories are pruned automatically on the next run, even when no new stories arrive. Demo stories are only removed by the first real ingestion.
+- **The cron is delayed:** GitHub Actions may delay or skip scheduled runs at peak times (often around the top of the hour), so the 2-hour schedule can drift. `concurrency` prevents two ingestions from overlapping and overwriting `data/news.json`. For guaranteed 2-hour timing, trigger `workflow_dispatch` from an external cron service.
+- **History retention:** `data/news.json` keeps a rolling window of `RETENTION_DAYS` (365 by default, one year); older real stories are pruned automatically on the next run, even when no new stories arrive. Demo stories are only removed by the first real ingestion.
 - **Cron disabled for inactivity:** GitHub disables `schedule` workflows in repositories without activity for 60 days; re-enable it with a manual run (`workflow_dispatch`).
 - **Deployment does not appear after ingestion:** check that `deploy.yml` exists on `main`, that Pages uses "GitHub Actions" as its source and that the latest commit on `main` is the ingestion commit. You can also run `deploy.yml` manually.
-- **Initial backlog:** if the history was empty or has not run for days, ingestion processes at most `MAX_NEW_PER_RUN` stories per hour (40 by default) and leaves the rest queued. Spanish sections review up to 30 entries per run, so their attack wave is not lost while the queue drains; you can raise `MAX_NEW_PER_RUN` (e.g. to 120) for the first manual run to catch up faster.
+- **Initial backlog:** if the history was empty or has not run for days, ingestion processes at most `MAX_NEW_PER_RUN` stories per run (40 by default) and leaves the rest queued. Spanish sections review up to 30 entries per run, so their attack wave is not lost while the queue drains; you can raise `MAX_NEW_PER_RUN` (e.g. to 120) for the first manual run to catch up faster.
 - **Keep the demo edition:** back up `data/news.json` before the first real ingestion; when the first real story arrives, the 26 fictional stories are removed from the file.
 - **Cost and secrets:** `.env` is in `.gitignore`. On GitHub, `LLM_API_KEY` and `DEPLOY_HOOK_URL` are stored as Secrets, never in code. Ingestion only consumes the quota of the chosen provider; static hosting and GitHub Actions (on public repos, within the free minutes) have no cost.
 

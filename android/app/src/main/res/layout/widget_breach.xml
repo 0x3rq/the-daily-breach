@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:padding="8dp">
 
     <LinearLayout
+        android:id="@+id/widget_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -20,7 +23,7 @@
             android:letterSpacing="0.12"
             android:text="@string/widget_header"
             android:textColor="@color/accent"
-            android:textSize="11sp"
+            android:textSize="10sp"
             android:textStyle="bold" />
 
         <TextView
@@ -30,30 +33,30 @@
             android:fontFamily="sans-serif"
             android:text="Top 5"
             android:textColor="@color/muted"
-            android:textSize="10sp" />
+            android:textSize="9sp" />
     </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
         android:layout_weight="1">
 
         <StackView
             android:id="@+id/widget_stack"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:animateLayoutChanges="true" />
+            android:animateLayoutChanges="true"
+            android:loopViews="true" />
 
         <TextView
             android:id="@+id/widget_empty"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:padding="12dp"
+            android:padding="8dp"
             android:text="@string/widget_empty"
             android:textColor="@color/ink_soft"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
     </FrameLayout>
 
 </LinearLayout>

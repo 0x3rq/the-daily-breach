@@ -23,7 +23,7 @@ export default function Footer({ lastUpdated, now, totalArticles, sources }: Foo
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
               Portada editorial de ciberseguridad en español. Ingesta automática de fuentes internacionales y
-              españolas cada hora, con resúmenes y clasificación asistidos por inteligencia artificial.
+              españolas cada 2 horas, con resúmenes y clasificación asistidos por inteligencia artificial.
             </p>
           </div>
 
@@ -45,7 +45,7 @@ export default function Footer({ lastUpdated, now, totalArticles, sources }: Foo
               <li>{totalArticles} noticias en portada</li>
               <li>{updatedLabel}</li>
               <li>Horarios en tu zona local</li>
-              <li>Actualización automática cada hora</li>
+              <li>Actualización automática cada 2 horas</li>
             </ul>
             <a
               href="#inicio"

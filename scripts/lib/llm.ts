@@ -460,7 +460,7 @@ function alignItems(
  * - Si un lote devuelve JSON inválido o elementos inválidos/ausentes, se
  *   reintentan individualmente solo los artículos afectados.
  * - Un 429/5xx tras agotar reintentos detiene la ejecución de forma ordenada:
- *   lo ya procesado se conserva y el resto queda pendiente para la próxima hora.
+ *   lo ya procesado se conserva y el resto queda pendiente para la próxima ejecución.
  * - 401/403/404/400 se propagan como error fatal.
  */
 export async function summarizeArticles(
