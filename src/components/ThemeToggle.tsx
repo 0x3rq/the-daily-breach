@@ -5,19 +5,13 @@ import { MoonIcon, SunIcon } from "./Icons";
 const STORAGE_KEY = "daily-breach-theme";
 
 /**
- * Conmuta entre papel (claro) y nocturno (oscuro). El icono visible lo decide
- * el CSS según `data-theme`, de modo que el HTML hidratado no cambia.
+ * Conmuta entre tema oscuro (aurora líquida) y claro (vidrio esmerilado).
+ * El icono visible lo decide el CSS según `data-theme`.
  */
 export default function ThemeToggle() {
   function handleToggle() {
     const root = document.documentElement;
-    const explicit = root.dataset.theme;
-    const current =
-      explicit === "dark" || explicit === "light"
-        ? explicit
-        : window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+    const current = root.dataset.theme === "light" ? "light" : "dark";
     const next = current === "dark" ? "light" : "dark";
 
     root.dataset.theme = next;
@@ -34,10 +28,10 @@ export default function ThemeToggle() {
       onClick={handleToggle}
       aria-label="Cambiar entre tema claro y oscuro"
       title="Cambiar tema"
-      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-rule bg-surface text-ink-soft transition-colors hover:border-rule-strong hover:text-ink"
+      className="round-btn"
     >
-      <SunIcon className="theme-icon-sun h-4 w-4" />
-      <MoonIcon className="theme-icon-moon h-4 w-4" />
+      <SunIcon className="theme-icon-sun ic ic-sm" />
+      <MoonIcon className="theme-icon-moon ic ic-sm" />
     </button>
   );
 }

@@ -113,6 +113,7 @@ public class BreachWidgetService extends RemoteViewsService {
 
             String kicker = (story.relevance + " · " + story.category).toUpperCase(Locale.forLanguageTag("es-ES"));
             views.setTextViewText(R.id.widget_item_kicker, kicker);
+            views.setTextColor(R.id.widget_item_kicker, kickerColor(story.relevance));
             views.setTextViewText(R.id.widget_item_title, story.title);
             views.setTextViewText(R.id.widget_item_source, story.source);
 
@@ -249,6 +250,20 @@ public class BreachWidgetService extends RemoteViewsService {
 
         private int dp(int value) {
             return Math.round(value * context.getResources().getDisplayMetrics().density);
+        }
+
+        private int kickerColor(String relevance) {
+            String value = relevance == null ? "" : relevance.trim().toLowerCase(Locale.forLanguageTag("es-ES"));
+            if (value.startsWith("cr")) {
+                return context.getColor(R.color.coral);
+            }
+            if (value.startsWith("al")) {
+                return context.getColor(R.color.amber);
+            }
+            if (value.startsWith("me")) {
+                return context.getColor(R.color.sky);
+            }
+            return context.getColor(R.color.slate);
         }
 
         @Override

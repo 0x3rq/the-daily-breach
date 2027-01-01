@@ -101,6 +101,23 @@ public class BreachWidgetProvider extends AppWidgetProvider {
         views.setEmptyView(R.id.widget_stack, R.id.widget_empty);
         views.setTextViewText(R.id.widget_updated, label == null || label.isEmpty() ? "Top 5" : label);
 
+        String updateName = UpdateManager.cachedLatestName(context);
+        if (updateName == null || updateName.isEmpty()) {
+            views.setViewVisibility(R.id.widget_update, View.GONE);
+        } else {
+            views.setViewVisibility(R.id.widget_update, View.VISIBLE);
+            views.setTextViewText(R.id.widget_update, "Actualizar " + updateName);
+            Intent updateIntent = new Intent(context, MainActivity.class);
+            updateIntent.putExtra(MainActivity.EXTRA_OPEN_UPDATE, true);
+            updateIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            int updateFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                updateFlags |= PendingIntent.FLAG_IMMUTABLE;
+            }
+            PendingIntent updatePending = PendingIntent.getActivity(context, 2, updateIntent, updateFlags);
+            views.setOnClickPendingIntent(R.id.widget_update, updatePending);
+        }
+
         Intent clickIntent = new Intent(context, WidgetClickReceiver.class);
         clickIntent.setAction(WidgetClickReceiver.ACTION_OPEN_ARTICLE);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT;

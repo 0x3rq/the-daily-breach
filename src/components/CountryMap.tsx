@@ -4,13 +4,13 @@ import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from "r
 import worldMap from "@/lib/world-map.json";
 import { buildCountryMapData, heatLevel, HEAT_LEVELS } from "@/lib/country-map";
 import { buildFilterOptions } from "@/lib/filters";
-import { SEVERITY_META } from "@/lib/constants";
 import { countryFlag, formatDateOnly, joinClasses, pluralize } from "@/lib/format";
 import { SEVERITY_LEVELS, type NewsArticle, type Severity } from "@/types/news";
 import ArticleCard from "./ArticleCard";
 import Footer from "./Footer";
-import { ArrowLeftIcon, ArrowUpRightIcon, CloseIcon } from "./Icons";
+import { ArrowLeftIcon, ArrowUpRightIcon, CloseIcon, GlobeIcon } from "./Icons";
 import Masthead from "./Masthead";
+import ScrollToTop from "./ScrollToTop";
 import SeverityBadge from "./SeverityBadge";
 
 interface CountryMapProps {
@@ -24,8 +24,8 @@ interface CountryMapProps {
 const HISTORY_PAGE = 12;
 
 /**
- * Mapa mundial interactivo: colorea cada país en rojo según su volumen de
- * noticias no informativas y muestra el histórico completo al pulsar uno.
+ * Mapa mundial interactivo: colorea cada país según su volumen de noticias no
+ * informativas y muestra el histórico completo al pulsar uno.
  */
 export default function CountryMap({ articles, lastUpdated, initialNowIso, esDemo }: CountryMapProps) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim() ?? "";
@@ -109,7 +109,7 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
   const remainingCount = selected ? selected.articles.length - visibleArticles.length : 0;
 
   return (
-    <div id="inicio" className="flex min-h-screen flex-col bg-paper text-ink">
+    <div id="inicio" className="relative flex min-h-screen flex-col">
       <Masthead now={now} hydrated={hydrated} lastUpdated={lastUpdated} />
 
       {esDemo && (
@@ -123,36 +123,36 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
         </div>
       )}
 
-      <main
-        id="portada"
-        className="mx-auto w-full max-w-[1320px] flex-1 scroll-mt-28 px-4 py-8 sm:px-6 lg:px-10 lg:py-10"
-      >
-        <a
-          href={`${basePath}/`}
-          className="inline-flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-accent no-underline transition-colors hover:text-accent-strong"
-        >
-          <ArrowLeftIcon className="h-3.5 w-3.5" />
-          Volver a la portada
-        </a>
+      <main id="portada" className="page flex-1 scroll-mt-28">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={`${basePath}/`}
+            className="btn-glass"
+          >
+            <span className="icon g-ink" aria-hidden="true">
+              <ArrowLeftIcon className="ic" />
+            </span>
+            Volver a la portada
+          </a>
+        </div>
 
-        <header className="mt-5 max-w-3xl">
+        <header className="mt-7 max-w-3xl">
           <p className="kicker text-accent">Mapa global</p>
-          <h2 className="mt-2 text-balance font-serif text-[clamp(2rem,4vw,3.1rem)] font-bold leading-[1.02] tracking-[-0.028em] text-ink">
+          <h2 className="mt-2 text-balance text-[clamp(2rem,4vw,3.1rem)] font-bold leading-[1.02] tracking-[-0.035em] text-ink">
             La ciberseguridad, país por país
           </h2>
           <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-soft sm:text-base">
             Ataques, vulnerabilidades, brechas, ransomware, ciberespionaje, fraude y regulación acumulados en el
-            último año. Cada país se colorea en rojo según su volumen de noticias —cuanto más intenso, más
-            noticias— y se excluyen las informativas. Pulsa un país del mapa o elige uno del ranking para ver su
-            histórico completo.
+            último año. Cada país se colorea según su volumen de noticias —cuanto más intenso, más noticias— y se
+            excluyen las informativas. Pulsa un país del mapa o elige uno del ranking para ver su histórico completo.
           </p>
         </header>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Mapa mundial */}
           <section aria-label="Mapa mundial de noticias por país" className="min-w-0 lg:col-span-8">
-            <div className="rounded-xl border border-rule bg-surface p-3 sm:p-5">
-              <div className="rounded-lg bg-paper-soft/70 p-1.5 sm:p-3">
+            <div className="glass map-panel-plain">
+              <div className="map-surface">
                 <svg
                   viewBox={worldMap.viewBox}
                   role="group"
@@ -224,24 +224,14 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
                 </svg>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 border-t border-rule pt-3.5">
-                <div className="flex items-center gap-1.5 text-[0.7rem] text-muted">
-                  <span className="mr-0.5">Menos</span>
-                  <span
-                    aria-hidden="true"
-                    title="Sin noticias"
-                    className="inline-block h-2.5 w-3.5 rounded-[2px] border border-rule"
-                    style={{ background: "var(--map-empty)" }}
-                  />
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5 px-2 pb-1">
+                <div className="legend !mt-0">
+                  <span>Menos</span>
+                  <i aria-hidden="true" style={{ background: "var(--map-empty)" }} />
                   {Array.from({ length: HEAT_LEVELS }, (_, index) => (
-                    <span
-                      key={index}
-                      aria-hidden="true"
-                      className="inline-block h-2.5 w-3.5 rounded-[2px] border border-rule"
-                      style={{ background: `var(--map-heat-${index + 1})` }}
-                    />
+                    <i key={index} aria-hidden="true" style={{ background: `var(--map-heat-${index + 1})` }} />
                   ))}
-                  <span className="ml-0.5">Más noticias</span>
+                  <span>Más noticias</span>
                 </div>
                 {mapData.countries[0] && (
                   <p className="text-[0.7rem] text-muted">
@@ -254,22 +244,27 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
 
           {/* Ranking por país */}
           <aside aria-labelledby="ranking-title" className="min-w-0 lg:col-span-4">
-            <div className="flex h-full flex-col rounded-xl border border-rule bg-surface p-5">
-              <p className="kicker text-accent">Ranking</p>
-              <h2
-                id="ranking-title"
-                className="mt-1.5 font-serif text-2xl font-semibold tracking-[-0.02em] text-ink"
-              >
-                Países con más noticias
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+            <div className="glass ranking-panel !h-full !rounded-[26px]">
+              <div className="flex items-center gap-3">
+                <span className="icon g-violet" aria-hidden="true">
+                  <GlobeIcon className="ic" />
+                </span>
+                <div>
+                  <p className="kicker text-accent">Ranking</p>
+                  <h2 id="ranking-title" className="mt-1 text-[1.35rem] font-bold leading-tight tracking-[-0.03em] text-ink">
+                    Países con más noticias
+                  </h2>
+                </div>
+              </div>
+              <p className="mt-2.5 text-xs leading-relaxed text-muted">
                 Sin contar las informativas. Pulsa un país para ver su histórico.
               </p>
 
               {mapData.countries.length > 0 ? (
-                <ol className="mt-4 max-h-[430px] space-y-1 overflow-y-auto pr-1">
+                <ol className="mt-4 max-h-[430px] space-y-0.5 overflow-y-auto pr-1">
                   {mapData.countries.map((country, index) => {
                     const isSelected = selectedCode === country.codigo;
+                    const pct = Math.max(6, Math.round((country.total / mapData.maxCount) * 100));
                     return (
                       <li key={country.codigo}>
                         <button
@@ -277,35 +272,24 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
                           aria-pressed={isSelected}
                           title={`Ver noticias de ${country.nombre}`}
                           onClick={() => handleSelect(country.codigo)}
-                          className={joinClasses(
-                            "flex w-full items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-colors",
-                            isSelected
-                              ? "border-accent bg-accent-soft"
-                              : "border-transparent hover:border-rule hover:bg-paper-soft",
-                          )}
+                          className={joinClasses("rank-row", isSelected && "active")}
                         >
-                          <span className="w-4 shrink-0 text-right font-mono text-[0.62rem] text-muted">
-                            {index + 1}
+                          <span className="w-5 shrink-0 text-right font-mono text-[0.62rem] text-muted">
+                            {String(index + 1).padStart(2, "0")}
                           </span>
                           <span aria-hidden="true" className="text-[0.95em] leading-none">
                             {countryFlag(country.codigo)}
                           </span>
-                          <span className="min-w-0 flex-1 truncate text-[0.82rem] font-semibold text-ink">
-                            {country.nombre}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="h-1.5 w-12 shrink-0 overflow-hidden rounded-full bg-paper-soft"
-                          >
-                            <span
-                              className="block h-full rounded-full bg-accent"
-                              style={{
-                                width: `${Math.max(8, Math.round((country.total / mapData.maxCount) * 100))}%`,
-                              }}
-                            />
-                          </span>
-                          <span className="w-7 shrink-0 text-right font-mono text-[0.72rem] font-semibold text-ink-soft">
-                            {country.total}
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-baseline justify-between gap-2">
+                              <span className="truncate text-[0.82rem] font-semibold text-ink">{country.nombre}</span>
+                              <span className="shrink-0 font-mono text-[0.72rem] font-semibold text-ink-soft">
+                                {country.total}
+                              </span>
+                            </span>
+                            <span className="track !mx-0 !mt-1.5 block">
+                              <i style={{ width: `${pct}%` }} />
+                            </span>
                           </span>
                         </button>
                       </li>
@@ -313,7 +297,7 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
                   })}
                 </ol>
               ) : (
-                <p className="mt-5 rounded-lg border border-dashed border-rule px-4 py-6 text-center text-sm text-muted">
+                <p className="cell mt-5 px-4 py-6 text-center text-sm text-muted">
                   Todavía no hay noticias no informativas por país.
                 </p>
               )}
@@ -328,13 +312,13 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
 
         {selected ? (
           <section id="pais-detalle" aria-labelledby="pais-detalle-titulo" className="mt-10 scroll-mt-24">
-            <div className="rounded-xl border border-rule bg-surface p-5 sm:p-6">
+            <div className="glass p-5 sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
                 <div className="min-w-0">
                   <p className="kicker text-accent">Histórico por país</p>
                   <h2
                     id="pais-detalle-titulo"
-                    className="mt-1.5 text-balance font-serif text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-[2.1rem]"
+                    className="mt-1.5 text-balance text-3xl font-bold tracking-[-0.035em] text-ink sm:text-[2.1rem]"
                   >
                     <span aria-hidden="true" className="mr-1.5">
                       {countryFlag(selected.codigo)}
@@ -348,19 +332,14 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={`${basePath}/?pais=${selected.codigo}`}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-paper no-underline transition-opacity hover:opacity-80"
-                  >
+                  <a href={`${basePath}/?pais=${selected.codigo}`} className="btn-primary">
                     Ver en portada
-                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                    <ArrowUpRightIcon className="ic" />
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCode(null)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-rule bg-surface px-4 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-ink-soft transition-colors hover:border-rule-strong hover:text-ink"
-                  >
-                    <CloseIcon className="h-3.5 w-3.5" />
+                  <button type="button" onClick={() => setSelectedCode(null)} className="btn-glass">
+                    <span className="icon g-ink" aria-hidden="true">
+                      <CloseIcon className="ic" />
+                    </span>
                     Cerrar
                   </button>
                 </div>
@@ -380,28 +359,25 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
                   ))}
                 <span aria-hidden="true" className="mx-1 hidden h-4 w-px bg-rule sm:block" />
                 {selected.byCategory.map(({ categoria, count }) => (
-                  <span
-                    key={categoria}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper-soft px-2.5 py-1 text-[0.68rem] font-medium text-ink-soft"
-                  >
+                  <span key={categoria} className="sev-chip !h-8 !cursor-default !text-[0.7rem]">
                     {categoria}
-                    <span className="font-mono text-[0.62rem] text-muted">{count}</span>
+                    <span>{count}</span>
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b-2 border-rule-strong pb-3">
+            <div className="section-head">
               <div>
                 <p className="kicker text-accent">Histórico</p>
-                <h3 className="mt-1.5 font-serif text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[1.85rem]">
+                <h3 className="mt-1 text-[1.6rem] font-bold tracking-[-0.03em] text-ink sm:text-[1.85rem]">
                   Noticias de {selected.nombre}
                 </h3>
               </div>
-              <p className="text-xs text-muted">De más reciente a más antigua</p>
+              <p className="sub">De más reciente a más antigua</p>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
+            <div className="news-grid">
               {visibleArticles.map((article) => (
                 <ArticleCard key={article.id} article={article} variant="grid" timeZone={timeZone} />
               ))}
@@ -412,10 +388,10 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
                 <button
                   type="button"
                   onClick={() => setVisibleCount((count) => count + HISTORY_PAGE)}
-                  className="group inline-flex h-11 items-center gap-2.5 rounded-full border border-rule-strong bg-surface px-6 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                  className="btn-glass load-more"
                 >
                   Mostrar más noticias
-                  <span className="rounded-full bg-paper-soft px-2 py-0.5 font-mono text-[0.65rem] font-semibold tracking-normal text-muted transition-colors group-hover:bg-paper/15 group-hover:text-paper">
+                  <span className="cell rounded-full px-2.5 py-0.5 font-mono text-[0.65rem] font-semibold tracking-normal text-muted">
                     +{Math.min(HISTORY_PAGE, remainingCount)}
                   </span>
                 </button>
@@ -426,19 +402,20 @@ export default function CountryMap({ articles, lastUpdated, initialNowIso, esDem
             )}
           </section>
         ) : (
-          <p className="mt-8 rounded-xl border border-dashed border-rule bg-surface/60 px-5 py-6 text-center text-sm text-muted">
+          <p className="glass mt-8 px-5 py-7 text-center text-sm text-muted">
             Selecciona un país en el mapa o en el ranking para consultar cuántas noticias acumula, su gravedad y el
             histórico completo.
           </p>
         )}
 
-        <p className="mt-6 text-[0.72rem] leading-relaxed text-muted">
+        <p className="mt-6 px-1 text-[0.72rem] leading-relaxed text-muted">
           El mapa cuenta las noticias no informativas del último año agrupadas por país. Las noticias globales o sin
           país concreto no se asignan a ningún territorio.
         </p>
       </main>
 
       <Footer lastUpdated={lastUpdated} now={now} totalArticles={articles.length} sources={sources} />
+      <ScrollToTop />
     </div>
   );
 }

@@ -102,6 +102,7 @@ final class WidgetRepository {
                             .putString(KEY_LABEL, label)
                             .apply();
                     success = true;
+                    UpdateManager.checkAndCache(app);
                 }
             } catch (Exception ignored) {
                 // Sin red o JSON inválido: se conserva la última edición guardada.
@@ -129,7 +130,7 @@ final class WidgetRepository {
             connection = (HttpURLConnection) new URL(url).openConnection();
             connection.setConnectTimeout(10000);
             connection.setReadTimeout(10000);
-            connection.setRequestProperty("User-Agent", "TheDailyBreachWidget/1.0");
+            connection.setRequestProperty("User-Agent", "TheDailyBreachWidget/1.2");
             connection.setRequestProperty("Accept", "application/json");
             connection.setInstanceFollowRedirects(true);
             int code = connection.getResponseCode();

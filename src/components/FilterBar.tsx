@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { SEVERITY_META } from "@/lib/constants";
 import type { FilterOptions, NewsFilters, PeriodValue } from "@/lib/filters";
 import { joinClasses } from "@/lib/format";
@@ -27,10 +27,12 @@ const PERIOD_OPTIONS: ReadonlyArray<{ value: PeriodValue; label: string; title: 
   { value: "fecha", label: "Fecha exacta", title: "Elegir un día concreto" },
 ];
 
-const SEGMENT_BASE =
-  "inline-flex h-7 items-center justify-center whitespace-nowrap rounded-md px-2.5 text-[0.72rem] font-semibold transition-colors sm:px-3";
-const SEGMENT_ACTIVE = "bg-ink text-paper shadow-sm";
-const SEGMENT_INACTIVE = "text-muted hover:bg-paper hover:text-ink";
+const SEVERITY_CLASS: Record<Severity, string> = {
+  Informativo: "sev-info",
+  Normal: "sev-norm",
+  Importante: "sev-imp",
+  Crítico: "sev-crit",
+};
 
 interface FilterSelectProps {
   id: string;
@@ -50,7 +52,7 @@ function FilterSelect({ id, label, value, onChange, children }: FilterSelectProp
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-8 cursor-pointer appearance-none rounded-full border border-rule bg-surface pl-3 pr-8 text-xs font-medium text-ink-soft transition-colors hover:border-rule-strong hover:text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
+        className="select appearance-none pr-8"
       >
         {children}
       </select>
@@ -60,8 +62,8 @@ function FilterSelect({ id, label, value, onChange, children }: FilterSelectProp
 }
 
 /**
- * Barra de búsqueda y filtros. Es controlada: todo el estado vive en NewsDesk
- * y se refleja en la URL. En escritorio queda fija al hacer scroll.
+ * Barra de búsqueda y filtros de vidrio. Es controlada: todo el estado vive
+ * en NewsDesk y se refleja en la URL. En escritorio queda fija al hacer scroll.
  */
 export default function FilterBar({
   filters,
@@ -98,233 +100,201 @@ export default function FilterBar({
 
   return (
     <section
+      id="filtros"
       aria-label="Buscar y filtrar noticias"
-      className="relative z-30 border-b border-rule bg-paper/95 shadow-[0_1px_0_rgba(30,25,20,0.03)] backdrop-blur-md xl:sticky xl:top-0"
+      className="filters glass reveal"
+      style={{ "--d": "0.1s" } as CSSProperties}
     >
-      <div className="mx-auto max-w-[1320px] space-y-3 px-4 py-3 sm:px-6 lg:px-10">
-        {/* Búsqueda, periodo y orden */}
-        <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
-          <div className="relative min-w-0 flex-1">
-            <label htmlFor="news-search" className="sr-only">
-              Buscar noticias por titular, resumen, fuente o CVE
-            </label>
-            <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-            <input
-              id="news-search"
-              type="search"
-              value={filters.q}
-              onChange={(event) => onPatch({ q: event.target.value })}
-              placeholder="Buscar por titular, resumen, fuente o CVE…"
-              maxLength={120}
-              autoComplete="off"
-              spellCheck={false}
-              className="search-input h-9 w-full rounded-lg border border-rule bg-surface pl-9 pr-9 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
-            />
-            {filters.q.length > 0 && (
-              <button
-                type="button"
-                onClick={() => onPatch({ q: "" })}
-                aria-label="Borrar búsqueda"
-                className="absolute right-1.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-paper-soft hover:text-ink"
-              >
-                <CloseIcon className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
+      {/* Búsqueda, periodo y orden */}
+      <div className="f-row">
+        <label className="search-cell cell">
+          <SearchIcon className="ic ic-sm" />
+          <span className="sr-only">Buscar noticias por titular, resumen, fuente o CVE</span>
+          <input
+            id="news-search"
+            type="search"
+            value={filters.q}
+            onChange={(event) => onPatch({ q: event.target.value })}
+            placeholder="Buscar por titular, resumen, fuente o CVE…"
+            maxLength={120}
+            autoComplete="off"
+            spellCheck={false}
+            className="search-input"
+          />
+          {filters.q.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => onPatch({ q: "" })}
+              aria-label="Borrar búsqueda"
+              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/10 hover:text-ink"
+            >
+              <CloseIcon className="h-3.5 w-3.5" />
+            </button>
+          ) : (
+            <kbd>⌘K</kbd>
+          )}
+        </label>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between xl:justify-end">
-            <div className="flex min-w-0 items-center gap-2">
-              <div
-                role="group"
-                aria-label="Filtrar por fecha de publicación"
-                className="no-scrollbar flex max-w-full items-center gap-0.5 overflow-x-auto rounded-lg border border-rule bg-paper-soft p-0.5"
-              >
-                {PERIOD_OPTIONS.map((option) => {
-                  const active = filters.periodo === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      title={option.title}
-                      aria-pressed={active}
-                      onClick={() => onSelectPeriod(option.value)}
-                      className={joinClasses(SEGMENT_BASE, active ? SEGMENT_ACTIVE : SEGMENT_INACTIVE)}
-                    >
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {filters.periodo === "fecha" && (
-                <label className="relative inline-flex shrink-0 items-center">
-                  <span className="sr-only">Fecha exacta</span>
-                  <CalendarIcon className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted" />
-                  <input
-                    type="date"
-                    value={filters.fecha}
-                    onChange={(event) =>
-                      onPatch(
-                        event.target.value
-                          ? { fecha: event.target.value, periodo: "fecha" }
-                          : { fecha: "", periodo: "todo" },
-                      )
-                    }
-                    className="h-8 w-[9.4rem] rounded-lg border border-rule bg-surface pl-8 pr-2 text-xs font-medium text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
-                  />
-                </label>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="kicker hidden text-muted sm:inline">Orden</span>
-              <div
-                role="group"
-                aria-label="Ordenar noticias"
-                className="flex items-center gap-0.5 rounded-lg border border-rule bg-paper-soft p-0.5"
-              >
-                <button
-                  type="button"
-                  title="Más recientes primero"
-                  aria-pressed={filters.orden === "recientes"}
-                  onClick={() => onPatch({ orden: "recientes" })}
-                  className={joinClasses(
-                    SEGMENT_BASE,
-                    filters.orden === "recientes" ? SEGMENT_ACTIVE : SEGMENT_INACTIVE,
-                  )}
-                >
-                  Recientes
-                </button>
-                <button
-                  type="button"
-                  title="Mayor gravedad primero"
-                  aria-pressed={filters.orden === "gravedad"}
-                  onClick={() => onPatch({ orden: "gravedad" })}
-                  className={joinClasses(
-                    SEGMENT_BASE,
-                    filters.orden === "gravedad" ? SEGMENT_ACTIVE : SEGMENT_INACTIVE,
-                  )}
-                >
-                  Gravedad
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Gravedad múltiple, país, categoría y fuente */}
-        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2 border-t border-rule/80 pt-3">
-          <span className="kicker mr-1 hidden text-muted xl:inline">Gravedad</span>
-
-          {[...SEVERITY_LEVELS].reverse().map((severity) => {
-            const meta = SEVERITY_META[severity];
-            const selected = filters.gravedad.includes(severity);
+        <div
+          role="group"
+          aria-label="Filtrar por fecha de publicación"
+          className="no-scrollbar seg max-w-full overflow-x-auto"
+        >
+          {PERIOD_OPTIONS.map((option) => {
+            const active = filters.periodo === option.value;
             return (
               <button
-                key={severity}
+                key={option.value}
                 type="button"
-                aria-pressed={selected}
-                title={meta.description}
-                onClick={() => onToggleSeverity(severity)}
-                className={joinClasses(
-                  "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors",
-                  selected
-                    ? `severity-chip--active-${meta.slug}`
-                    : "border-rule bg-surface text-ink-soft hover:border-rule-strong hover:text-ink",
-                )}
+                title={option.title}
+                aria-pressed={active}
+                onClick={() => onSelectPeriod(option.value)}
+                className={joinClasses("seg-btn", active && "active")}
               >
-                <span
-                  aria-hidden="true"
-                  className={joinClasses("h-1.5 w-1.5 rounded-full", `severity-dot--${meta.slug}`)}
-                />
-                <span>{severity}</span>
-                <span
-                  className={joinClasses(
-                    "font-mono text-[0.65rem] font-medium",
-                    selected ? "opacity-75" : "text-muted",
-                  )}
-                >
-                  {options.severityCounts[severity]}
-                </span>
+                {option.label}
               </button>
             );
           })}
+        </div>
 
-          {/* Atajo de país: toda la cobertura española con un clic. */}
-          <button
-            type="button"
-            aria-pressed={spainSelected}
-            title={spainSelected ? "Quitar el filtro de España" : "Ver solo las noticias de España"}
-            onClick={() => onPatch({ pais: spainSelected ? "todos" : "ES" })}
-            className={joinClasses(
-              "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors",
-              spainSelected
-                ? "border-accent bg-accent-soft text-accent"
-                : "border-rule bg-surface text-ink-soft hover:border-rule-strong hover:text-ink",
-            )}
-          >
-            <span aria-hidden="true">🇪🇸</span>
-            <span>España</span>
-            <span className={joinClasses("font-mono text-[0.65rem] font-medium", spainSelected ? "opacity-80" : "text-muted")}>
-              {spainCount}
-            </span>
-          </button>
+        <div className="f-right">
+          {filters.periodo === "fecha" && (
+            <label className="relative inline-flex shrink-0 items-center">
+              <span className="sr-only">Fecha exacta</span>
+              <CalendarIcon className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted" />
+              <input
+                type="date"
+                value={filters.fecha}
+                onChange={(event) =>
+                  onPatch(
+                    event.target.value
+                      ? { fecha: event.target.value, periodo: "fecha" }
+                      : { fecha: "", periodo: "todo" },
+                  )
+                }
+                className="date-input w-[9.6rem]"
+              />
+            </label>
+          )}
 
-          <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-rule sm:block" />
-
-          <FilterSelect
-            id="filter-country"
-            label="Filtrar por país"
-            value={filters.pais}
-            onChange={(value) => onPatch({ pais: value })}
-          >
-            <option value="todos">País: todos</option>
-            {countries.map((country) => (
-              <option key={country.codigo} value={country.codigo}>
-                {country.nombre} ({country.count})
-              </option>
-            ))}
-          </FilterSelect>
-
-          <FilterSelect
-            id="filter-category"
-            label="Filtrar por categoría"
-            value={filters.categoria}
-            onChange={(value) => onPatch({ categoria: value })}
-          >
-            <option value="todas">Categoría: todas</option>
-            {categoryValues.map((category) => (
-              <option key={category} value={category}>
-                {category} ({categoryCounts.get(category) ?? 0})
-              </option>
-            ))}
-          </FilterSelect>
-
-          <FilterSelect
-            id="filter-source"
-            label="Filtrar por fuente"
-            value={filters.fuente}
-            onChange={(value) => onPatch({ fuente: value })}
-          >
-            <option value="todas">Fuente: todas</option>
-            {sourceValues.map((source) => (
-              <option key={source} value={source}>
-                {source} ({sourceCounts.get(source) ?? 0})
-              </option>
-            ))}
-          </FilterSelect>
-
-          {canReset && (
+          <span className="kicker hidden text-muted sm:inline">Orden</span>
+          <div role="group" aria-label="Ordenar noticias" className="seg">
             <button
               type="button"
-              onClick={onClear}
-              className="ml-auto inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-accent transition-colors hover:bg-accent-soft"
+              title="Más recientes primero"
+              aria-pressed={filters.orden === "recientes"}
+              onClick={() => onPatch({ orden: "recientes" })}
+              className={joinClasses("seg-btn", filters.orden === "recientes" && "active")}
             >
-              <CloseIcon className="h-3.5 w-3.5" />
-              Restablecer{activeCount > 0 ? ` (${activeCount})` : ""}
+              Recientes
             </button>
-          )}
+            <button
+              type="button"
+              title="Mayor gravedad primero"
+              aria-pressed={filters.orden === "gravedad"}
+              onClick={() => onPatch({ orden: "gravedad" })}
+              className={joinClasses("seg-btn", filters.orden === "gravedad" && "active")}
+            >
+              Gravedad
+            </button>
+          </div>
         </div>
+      </div>
+
+      {/* Gravedad múltiple, país, categoría y fuente */}
+      <div className="f-row second">
+        <span className="kicker mr-1 hidden text-muted xl:inline">Gravedad</span>
+
+        {[...SEVERITY_LEVELS].reverse().map((severity) => {
+          const meta = SEVERITY_META[severity];
+          const selected = filters.gravedad.includes(severity);
+          return (
+            <button
+              key={severity}
+              type="button"
+              aria-pressed={selected}
+              title={meta.description}
+              onClick={() => onToggleSeverity(severity)}
+              className={joinClasses("sev-chip", SEVERITY_CLASS[severity], selected && "active")}
+            >
+              <i aria-hidden="true" />
+              <span className="font-semibold">{severity}</span>
+              <span>{options.severityCounts[severity]}</span>
+            </button>
+          );
+        })}
+
+        {/* Atajo de país: toda la cobertura española con un clic. */}
+        <button
+          type="button"
+          aria-pressed={spainSelected}
+          title={spainSelected ? "Quitar el filtro de España" : "Ver solo las noticias de España"}
+          onClick={() => onPatch({ pais: spainSelected ? "todos" : "ES" })}
+          className={joinClasses("sev-chip", spainSelected && "active")}
+          style={{ "--sev": "var(--amber)" } as CSSProperties}
+        >
+          <span aria-hidden="true" className="text-[0.9rem] leading-none">
+            🇪🇸
+          </span>
+          <span className="font-semibold">España</span>
+          <span>{spainCount}</span>
+        </button>
+
+        <span aria-hidden="true" className="mx-1 hidden h-5 w-px bg-rule sm:block" />
+
+        <FilterSelect
+          id="filter-country"
+          label="Filtrar por país"
+          value={filters.pais}
+          onChange={(value) => onPatch({ pais: value })}
+        >
+          <option value="todos">País: todos</option>
+          {countries.map((country) => (
+            <option key={country.codigo} value={country.codigo}>
+              {country.nombre} ({country.count})
+            </option>
+          ))}
+        </FilterSelect>
+
+        <FilterSelect
+          id="filter-category"
+          label="Filtrar por categoría"
+          value={filters.categoria}
+          onChange={(value) => onPatch({ categoria: value })}
+        >
+          <option value="todas">Categoría: todas</option>
+          {categoryValues.map((category) => (
+            <option key={category} value={category}>
+              {category} ({categoryCounts.get(category) ?? 0})
+            </option>
+          ))}
+        </FilterSelect>
+
+        <FilterSelect
+          id="filter-source"
+          label="Filtrar por fuente"
+          value={filters.fuente}
+          onChange={(value) => onPatch({ fuente: value })}
+        >
+          <option value="todas">Fuente: todas</option>
+          {sourceValues.map((source) => (
+            <option key={source} value={source}>
+              {source} ({sourceCounts.get(source) ?? 0})
+            </option>
+          ))}
+        </FilterSelect>
+
+        {canReset && (
+          <button
+            type="button"
+            onClick={onClear}
+            className="sev-chip ml-auto active"
+            style={{ "--sev": "var(--accent)" } as CSSProperties}
+          >
+            <CloseIcon className="h-3.5 w-3.5" />
+            Restablecer{activeCount > 0 ? ` (${activeCount})` : ""}
+          </button>
+        )}
       </div>
     </section>
   );

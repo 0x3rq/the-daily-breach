@@ -236,16 +236,38 @@ All filters are stored in the query string (share a link and the same view is re
 | `orden` | `gravedad` (default `recentes`; legacy `relevancia` is accepted as `gravedad`) | `?orden=gravedad` |
 | `noticia` | Story id to highlight and scroll into view (used by the Android widget) | `?noticia=n_51c0201efa1f95e1` |
 
+### Web interface (Liquid Glass)
+
+This is a static Next.js export with a liquid-glass UI inspired by UmbrelOS: an animated aurora wallpaper (switchable between Aurora / Sunset / Ocean, persisted in `localStorage`), frosted glass panels, squircle category icons, light/dark theme toggle (dark by default, no flash on load), `⌘K`/`Ctrl+K` search focus, a floating back-to-top button in the bottom-right corner that only appears after scrolling, and a blue→violet→pink dot-matrix world map on `/mapa/`. No bottom dock: navigation lives in the floating top bar.
+
+Key front-end components live in `src/components/` (`Masthead`, `FilterBar`, `ArticleCard`, `CategoryIcon`, `WallpaperPicker`, `ThemeToggle`, `ScrollToTop`, `NewsDesk`, `CountryMap`, `Footer`); design tokens and glass styles are in `src/app/globals.css`.
+
 ### Android widget
 
-The `android/` folder contains a small native Android app (minSdk 26 / Android 8, no third-party dependencies) whose home-screen widget rotates through the day's **5 most important stories**:
+The `android/` folder contains a small native Android app (minSdk 26 / Android 8, no third-party dependencies) whose home-screen widget rotates through the day's **5 most important stories**, styled with the same liquid-glass dark theme (aurora screen, frosted glass cards, blue squircle icon, severity-coloured kickers, glowing active dot):
 
-- **One story per page, swipe up** (vertically) to move to the next one and **swipe down** to go back; the stack loops from the last story to the first. The widget is **resizable** in both directions (from a compact 2x1 tile up to a full-screen panel): compact sizes drop the header, source and dots to give the headline almost all the space, while large sizes show the full edition header. Each story has **5 dots on the right** in standard and large sizes; the darkest dot shows the current position.
+- **One story per page, swipe up** (vertically) to move to the next one and **swipe down** to go back; the stack loops from the last story to the first. The widget is **resizable** in both directions (from a compact 2x1 tile up to a full-screen panel): compact sizes drop the header, source and dots to give the headline almost all the space, while large sizes show the full edition header and an **Actualizar** pill when an update is available. Each story has **5 dots on the right** in standard and large sizes; the brightest dot shows the current position.
 - **Tap the headline** to open `https://0x3rq.github.io/the-daily-breach/?noticia=<id>` in the browser: the front page scrolls to that card, highlights it, and the card's Spanish summary and "Titular original" link take you to the source article.
 - **Daily refresh at 07:00** local time via `AlarmManager` (also rescheduled after reboot, app update or opening the app), plus an immediate refresh when the widget is added or the user taps "Actualizar noticias ahora".
-- Data comes from `out/widget.json` (downloaded each morning); if the network fails, the last cached edition is kept.
+- Data comes from `out/widget.json` (downloaded each morning); if the network fails, the last cached edition is kept. Each morning refresh also checks GitHub Releases for a newer app version.
+- **Built-in updates from GitHub:** the app screen has an **Actualizaciones** card that queries `https://api.github.com/repos/0x3rq/the-daily-breach/releases/tags/android-widget-latest`, compares the published `versionCode` with the installed one, downloads `the-daily-breach-widget.apk` through `DownloadManager` and launches the system installer (`REQUEST_INSTALL_PACKAGES`). Tapping the **Actualizar** pill in the widget header opens the app and starts the update automatically. The release body carries a hidden `<!-- dailybreach:version=X;code=N -->` marker written by the workflow from `android/app/build.gradle.kts`; bump both `versionCode` and `versionName` there to publish an update.
 
-**Install (no Android Studio needed):** the **Compilar widget Android** workflow builds a debug APK on every change under `android/` and attaches it to the release [**android-widget-latest**](https://github.com/0x3rq/the-daily-breach/releases/tag/android-widget-latest). Download `the-daily-breach-widget.apk` on the phone, allow installing unknown apps for the browser/file manager, install it, open **The Daily Breach** and tap **"Añadir widget a la pantalla de inicio"** (or long-press the home screen → **Widgets** → **The Daily Breach**). The workflow can also be run manually from **Actions → Compilar widget Android → Run workflow**; the APK is available as the `the-daily-breach-widget` artifact.
+**Install (no Android Studio needed):** the **Compilar app y widget Android** workflow builds the APK on every change under `android/` and attaches it to the release [**android-widget-latest**](https://github.com/0x3rq/the-daily-breach/releases/tag/android-widget-latest). Download `the-daily-breach-widget.apk` on the phone, allow installing unknown apps for the browser/file manager, install it, open **The Daily Breach** and tap **"Añadir widget a la pantalla de inicio"** (or long-press the home screen → **Widgets** → **The Daily Breach**). The workflow can also be run manually from **Actions → Compilar app y widget Android → Run workflow**; the APK is available as the `the-daily-breach-widget` artifact.
+
+**Stable signing for in-place updates (required for auto-update):** Android only installs an update over an existing app when both APKs share the same signing key. By default the workflow falls back to a debug APK, whose key changes on every CI run, so in-place updates are not possible in that mode (each install would require uninstalling the previous version). To enable in-place updates, create a release keystore once and add four repository secrets under **Settings → Secrets and variables → Actions**:
+
+```bash
+keytool -genkeypair -v -keystore daily-breach-release.jks -alias dailybreach \
+  -keyalg RSA -keysize 2048 -validity 10000
+base64 -w0 daily-breach-release.jks   # paste as ANDROID_KEYSTORE_BASE64
+```
+
+- `ANDROID_KEYSTORE_BASE64` — the base64-encoded keystore file.
+- `ANDROID_KEYSTORE_PASSWORD` — keystore password.
+- `ANDROID_KEY_ALIAS` — key alias (`dailybreach` in the example).
+- `ANDROID_KEY_PASSWORD` — key password.
+
+When these secrets exist, `build-android.yml` decodes the keystore and builds a signed release APK (`assembleRelease`) instead of the debug fallback. Because the first builds were debug-signed with an ephemeral key, uninstall the old app once before installing the first release-signed APK; every update after that installs in place. Never commit the keystore to the repository.
 
 ---
 
@@ -289,7 +311,7 @@ The repository ships with three workflows:
   - there is a `push` to `main` (code or data changes);
   - "Actualizar noticias" finishes with changes (`workflow_run`, because pushes made with `GITHUB_TOKEN` do not trigger other `on: push` workflows);
   - it is started manually (`workflow_dispatch`).
-- **`.github/workflows/build-android.yml`** ("Compilar widget Android") — runs on changes under `android/` or manually; builds the debug APK with Gradle 8.9 + JDK 17, uploads it as an artifact and publishes it in the `android-widget-latest` release.
+- **`.github/workflows/build-android.yml`** ("Compilar app y widget Android") — runs on changes under `android/` or manually; builds the APK with Gradle 8.9 + JDK 17 (signed release APK when the Android signing secrets are set, debug fallback otherwise), uploads it as an artifact and publishes it in the `android-widget-latest` release with the version marker the in-app updater reads.
 
 > **Want a strict 2-hour trigger?** GitHub's scheduler cannot guarantee exact minutes on free public repositories. For reliable updates every 2 hours, point a free external cron service (e.g. cron-job.org) at the GitHub `workflow_dispatch` API for **Actualizar noticias**, or rely on the 2-hour schedule and accept some jitter. The ingestion is idempotent, so extra runs are harmless.
 

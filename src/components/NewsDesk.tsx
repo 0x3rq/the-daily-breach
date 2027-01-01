@@ -1,11 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import worldMap from "@/lib/world-map.json";
 import ArticleCard from "./ArticleCard";
 import FilterBar from "./FilterBar";
 import Footer from "./Footer";
-import { CloseIcon, InfoIcon, SearchIcon } from "./Icons";
+import { CloseIcon, GlobeIcon, InfoIcon, SearchIcon } from "./Icons";
 import Masthead from "./Masthead";
+import ScrollToTop from "./ScrollToTop";
+import { buildCountryMapData, heatLevel, HEAT_LEVELS } from "@/lib/country-map";
 import { INITIAL_VISIBLE, LOAD_STEP } from "@/lib/constants";
 import {
   buildFilterOptions,
@@ -35,14 +38,10 @@ const SECONDARY_LIMIT = 2;
 
 /**
  * Portada interactiva: cabecera, filtros persistentes en la URL, noticia
- * principal, destacadas, cuadrícula y paginación "cargar más".
- *
- * El primer render (servidor y cliente) usa filtros por defecto, fecha de
- * compilación y zona UTC para que la hidratación sea idéntica. Después del
- * montaje se leen los filtros de la URL, se pasa a la hora local y se arranca
- * el reloj del indicador "Actualizado hace X min".
+ * principal, destacadas, cuadrícula, panel del mapa mundial y paginación.
  */
 export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.trim() ?? "";
   const articles = data.articles;
 
   const [filters, setFilters] = useState<NewsFilters>(createDefaultFilters);
@@ -59,6 +58,22 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
     setHydrated(true);
     const timer = window.setInterval(() => setNow(new Date()), 30_000);
     return () => window.clearInterval(timer);
+  }, []);
+
+  /* Atajo ⌘K / Ctrl+K para enfocar el buscador. */
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        const input = document.getElementById("news-search");
+        if (input instanceof HTMLInputElement) {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          input.focus({ preventScroll: true });
+        }
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   /* Lee los filtros de la URL al cargar y atiende atrás/adelante del navegador. */
@@ -139,6 +154,7 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
   }, []);
 
   const options = useMemo(() => buildFilterOptions(articles), [articles]);
+  const mapData = useMemo(() => buildCountryMapData(articles), [articles]);
   const filtered = useMemo(
     () => filterAndSortNews(articles, filters, now),
     [articles, filters, now],
@@ -166,12 +182,14 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
   const hasQueryOrFilters = activeCount > 0;
   const showDemoNotice = data.esDemo || articles.some((article) => article.demo);
   const totalCount = articles.length;
+  const nonInformativoCount = articles.length - mapData.excludedInformativo;
+  const topCountries = mapData.countries.slice(0, 6);
 
   // Antes de hidratar se formatea en UTC para que servidor y cliente coincidan.
   const timeZone = hydrated ? undefined : "UTC";
 
   return (
-    <div id="inicio" className="flex min-h-screen flex-col bg-paper text-ink">
+    <div id="inicio" className="relative flex min-h-screen flex-col">
       <Masthead now={now} hydrated={hydrated} lastUpdated={data.lastUpdated} />
 
       {showDemoNotice && (
@@ -198,46 +216,29 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
         onClear={handleClear}
       />
 
-      <main
-        id="portada"
-        className="mx-auto w-full max-w-[1320px] flex-1 scroll-mt-28 px-4 py-8 sm:px-6 lg:px-10 lg:py-10"
-      >
+      <main id="portada" className="page flex-1 scroll-mt-28">
         {/* Resumen de la selección */}
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule pb-3 lg:mb-9">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-            <span className="kicker text-accent">{hasQueryOrFilters ? "Resultados" : "Portada"}</span>
-            {canReset && (
-              <span className="text-xs text-muted">
-                {activeCount > 0
-                  ? pluralize(activeCount, "filtro activo", "filtros activos")
-                  : "Orden personalizado"}
-              </span>
-            )}
-          </div>
-          <p
-            role="status"
-            aria-live="polite"
-            className="font-mono text-[0.68rem] font-medium tracking-[0.04em] text-muted"
-          >
-            {filtered.length === 0
-              ? "0 noticias"
-              : `Mostrando ${shownCount} de ${pluralize(filtered.length, "noticia", "noticias")}`}
-          </p>
+        <div className="edition-line reveal" style={{ "--d": "0.08s" } as CSSProperties}>
+          <span className="kicker">{hasQueryOrFilters ? "Resultados" : "Portada"}</span>
+          {canReset && (
+            <span>
+              {activeCount > 0 ? pluralize(activeCount, "filtro activo", "filtros activos") : "Orden personalizado"}
+            </span>
+          )}
+          <span className="push">
+            <span role="status" aria-live="polite">
+              {filtered.length === 0
+                ? "0 noticias"
+                : `Mostrando ${shownCount} de ${pluralize(filtered.length, "noticia", "noticias")}`}
+            </span>
+          </span>
         </div>
 
         {lead ? (
           <>
             {/* Portada: noticia principal + destacadas */}
-            <section
-              aria-label="Noticia principal y destacadas"
-              className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0"
-            >
-              <div
-                className={joinClasses(
-                  "min-w-0",
-                  secondary.length > 0 ? "lg:col-span-8 lg:pr-10 xl:pr-12" : "lg:col-span-12",
-                )}
-              >
+            <section aria-label="Noticia principal y destacadas" className="lead-grid">
+              <div className="lead-wrap reveal" style={{ "--d": "0.14s" } as CSSProperties}>
                 <ArticleCard
                   article={lead}
                   variant="lead"
@@ -247,54 +248,45 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
               </div>
 
               {secondary.length > 0 && (
-                <aside
-                  aria-label="También en portada"
-                  className="min-w-0 lg:col-span-4 lg:border-l lg:border-rule lg:pl-8 xl:pl-10"
-                >
-                  <div className="mb-5 flex items-center justify-between border-b-2 border-rule-strong pb-2.5">
-                    <h2 className="kicker text-ink">También en portada</h2>
-                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  </div>
-                  <div className="divide-y divide-rule">
-                    {secondary.map((article) => (
-                      <div key={article.id} className="py-5 first:pt-0 last:pb-0">
-                        <ArticleCard
-                          article={article}
-                          variant="secondary"
-                          timeZone={timeZone}
-                          focused={focusId === article.id}
-                        />
-                      </div>
-                    ))}
-                  </div>
+                <aside aria-label="También en portada" className="side">
+                  {secondary.map((article, index) => (
+                    <div
+                      key={article.id}
+                      className="reveal flex"
+                      style={{ "--d": `${0.2 + index * 0.06}s` } as CSSProperties}
+                    >
+                      <ArticleCard
+                        article={article}
+                        variant="secondary"
+                        timeZone={timeZone}
+                        focused={focusId === article.id}
+                      />
+                    </div>
+                  ))}
                 </aside>
               )}
             </section>
 
             {/* Cuadrícula de noticias restantes */}
             {gridRemaining.length > 0 && (
-              <section
-                aria-labelledby="mas-noticias"
-                className="mt-14 border-t-2 border-rule-strong pt-7 lg:mt-16"
-              >
-                <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <section aria-labelledby="mas-noticias" className="mt-10">
+                <div className="section-head">
                   <div>
                     <p className="kicker text-accent">Seguir leyendo</p>
-                    <h2
-                      id="mas-noticias"
-                      className="mt-1.5 font-serif text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-[2.1rem]"
-                    >
+                    <h2 id="mas-noticias" className="mt-1">
                       Más noticias
                     </h2>
                   </div>
-                  <p className="text-xs text-muted">
+                  <p className="sub">
                     {filters.orden === "gravedad"
                       ? "Ordenadas por gravedad"
                       : "Ordenadas de más reciente a más antigua"}
+                    <i aria-hidden="true" />
+                    {pluralize(gridRemaining.length, "noticia relevante", "relevantes")}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
+                <div className="news-grid">
                   {visibleGrid.map((article) => (
                     <ArticleCard
                       key={article.id}
@@ -311,10 +303,10 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
                     <button
                       type="button"
                       onClick={() => setVisibleCount((count) => count + LOAD_STEP)}
-                      className="group inline-flex h-11 items-center gap-2.5 rounded-full border border-rule-strong bg-surface px-6 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-paper"
+                      className="btn-glass load-more"
                     >
                       Cargar más noticias
-                      <span className="rounded-full bg-paper-soft px-2 py-0.5 font-mono text-[0.65rem] font-semibold tracking-normal text-muted transition-colors group-hover:bg-paper/15 group-hover:text-paper">
+                      <span className="cell rounded-full px-2.5 py-0.5 font-mono text-[0.65rem] font-semibold tracking-normal text-muted">
                         +{Math.min(LOAD_STEP, remainingCount)}
                       </span>
                     </button>
@@ -333,32 +325,138 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
             )}
           </>
         ) : (
-          <div className="flex min-h-[380px] flex-col items-center justify-center rounded-xl border border-dashed border-rule bg-surface/60 px-6 py-14 text-center">
-            <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-rule bg-paper text-muted">
+          <div className="empty-state glass">
+            <span className="cell inline-flex h-12 w-12 items-center justify-center rounded-2xl text-muted">
               <SearchIcon className="h-5 w-5" />
             </span>
-            <h2 className="mt-5 text-balance font-serif text-3xl font-semibold tracking-[-0.02em] text-ink">
+            <h2>
               {hasQueryOrFilters || canReset
                 ? "Sin noticias con estos filtros"
                 : "Todavía no hay noticias publicadas"}
             </h2>
-            <p className="mt-2.5 max-w-md text-sm leading-relaxed text-muted">
+            <p>
               {hasQueryOrFilters || canReset
                 ? "No hay resultados para la combinación actual de fecha, gravedad, país, categoría, fuente y búsqueda. Prueba a ampliar el periodo o restablecer los filtros."
                 : "La próxima ingesta automática volverá a consultar las fuentes. Mientras tanto, puedes revisar la configuración del proyecto."}
             </p>
             {canReset && (
-              <button
-                type="button"
-                onClick={handleClear}
-                className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-paper transition-opacity hover:opacity-85"
-              >
+              <button type="button" onClick={handleClear} className="btn-primary mt-6">
                 <CloseIcon className="h-4 w-4" />
                 Restablecer filtros
               </button>
             )}
           </div>
         )}
+
+        {/* Widget del mapa mundial */}
+        <section className="glass map-panel reveal" aria-label="Mapa mundial de noticias por país">
+          <div className="map-head">
+            <div className="map-title">
+              <span className="icon icon-lg g-cyan" aria-hidden="true">
+                <GlobeIcon className="ic ic-lg" />
+              </span>
+              <div>
+                <h2>Mapa mundial</h2>
+                <p>Noticias no informativas por país · últimos 365 días</p>
+              </div>
+            </div>
+            <a className="btn-glass" href={`${basePath}/mapa/`}>
+              <span className="icon g-teal" aria-hidden="true">
+                <GlobeIcon className="ic" />
+              </span>
+              Abrir mapa interactivo
+            </a>
+          </div>
+
+          <div className="map-body">
+            <div className="map-figure">
+              <svg
+                viewBox={worldMap.viewBox}
+                role="img"
+                aria-label="Mapa mundial: países coloreados según su número de noticias no informativas"
+                className="world-map"
+              >
+                <g>
+                  {worldMap.countries.map((country, index) => {
+                    const stat = country.id ? mapData.byCode.get(country.id) : undefined;
+                    const level = stat ? heatLevel(stat.total, mapData.maxCount) : 0;
+                    return (
+                      <path
+                        key={country.id ?? `${country.name}-${index}`}
+                        d={country.d}
+                        className={joinClasses("map-country", level > 0 && `map-heat-${level}`)}
+                      >
+                        <title>
+                          {stat ? `${stat.nombre}: ${pluralize(stat.total, "noticia", "noticias")}` : country.name}
+                        </title>
+                      </path>
+                    );
+                  })}
+                </g>
+                <g>
+                  {worldMap.markers.map((marker) => {
+                    const stat = mapData.byCode.get(marker.id);
+                    if (!stat) return null;
+                    const level = Math.max(1, heatLevel(stat.total, mapData.maxCount));
+                    return (
+                      <circle
+                        key={marker.id}
+                        cx={marker.x}
+                        cy={marker.y}
+                        r={2.6 + level * 1.15}
+                        className={`map-marker map-heat-${level}`}
+                      >
+                        <title>{`${stat.nombre}: ${pluralize(stat.total, "noticia", "noticias")}`}</title>
+                      </circle>
+                    );
+                  })}
+                </g>
+              </svg>
+
+              <div className="legend" aria-hidden="true">
+                <span>Menos</span>
+                <i style={{ background: "var(--map-empty)" }} />
+                {Array.from({ length: HEAT_LEVELS }, (_, index) => (
+                  <i key={index} style={{ background: `var(--map-heat-${index + 1})` }} />
+                ))}
+                <span>Más noticias</span>
+              </div>
+
+              <div className="stats">
+                <div className="stat cell">
+                  <b>{nonInformativoCount}</b>
+                  <span>noticias no informativas</span>
+                </div>
+                <div className="stat cell">
+                  <b>{mapData.countries.length}</b>
+                  <span>países con incidencias</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="map-side">
+              <div className="rank-title">Países con más noticias</div>
+              {topCountries.map((country, index) => {
+                const pct = mapData.maxCount > 0 ? Math.max(6, Math.round((country.total / mapData.maxCount) * 100)) : 0;
+                return (
+                  <div key={country.codigo} className={joinClasses("rank", pct < 20 && "low")}>
+                    <div className="rank-top">
+                      <span className="pos">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="name">{country.nombre}</span>
+                      <span className="count">{country.total}</span>
+                    </div>
+                    <div className="track">
+                      <i style={{ "--pct": `${pct}%` } as CSSProperties} />
+                    </div>
+                  </div>
+                );
+              })}
+              <a className="btn-glass mt-3" href={`${basePath}/mapa/`}>
+                Ver ranking completo
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer
@@ -367,6 +465,7 @@ export default function NewsDesk({ data, initialNowIso }: NewsDeskProps) {
         totalArticles={totalCount}
         sources={options.sources}
       />
+      <ScrollToTop />
     </div>
   );
 }

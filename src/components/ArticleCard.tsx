@@ -2,7 +2,8 @@ import { resolveMeAfecta, resolveSeverity, SEVERITY_META } from "@/lib/constants
 import { getArticleSources } from "@/lib/coverage";
 import { countryFlag, formatDateTime, joinClasses } from "@/lib/format";
 import type { NewsArticle } from "@/types/news";
-import { ArrowUpRightIcon, ChevronRightIcon } from "./Icons";
+import CategoryIcon from "./CategoryIcon";
+import { ArrowUpRightIcon, ChevronRightIcon, PinIcon, ShieldIcon } from "./Icons";
 import SeverityBadge from "./SeverityBadge";
 
 export type ArticleCardVariant = "lead" | "secondary" | "grid";
@@ -21,6 +22,13 @@ interface MetaProps {
   timeZone?: string;
   large?: boolean;
 }
+
+const AFFECT_GRADIENT: Record<string, string> = {
+  critico: "g-red",
+  importante: "g-orange",
+  normal: "g-blue",
+  informativo: "g-ink",
+};
 
 function Meta({ article, timeZone, large = false }: MetaProps) {
   return (
@@ -53,14 +61,12 @@ function CveList({ cves, limit }: { cves: string[]; limit?: number }) {
     <ul aria-label="Vulnerabilidades CVE citadas" className="flex flex-wrap gap-1.5">
       {shown.map((cve) => (
         <li key={cve}>
-          <span className="inline-flex rounded border border-rule bg-paper-soft px-1.5 py-0.5 font-mono text-[0.63rem] font-medium tracking-tight text-muted">
-            {cve}
-          </span>
+          <span className="cve-chip">{cve}</span>
         </li>
       ))}
       {hidden > 0 && (
         <li>
-          <span className="inline-flex rounded border border-transparent px-1 py-0.5 font-mono text-[0.63rem] text-muted">
+          <span className="inline-flex rounded-lg border border-transparent px-1 py-0.5 font-mono text-[0.63rem] text-muted">
             +{hidden}
           </span>
         </li>
@@ -72,6 +78,7 @@ function CveList({ cves, limit }: { cves: string[]; limit?: number }) {
 function MeAfectaBlock({ article, variant }: { article: NewsArticle; variant: ArticleCardVariant }) {
   const severity = resolveSeverity(article);
   const meta = SEVERITY_META[severity];
+  const gradient = AFFECT_GRADIENT[meta.slug] ?? "g-blue";
   return (
     <div
       className={joinClasses(
@@ -80,17 +87,22 @@ function MeAfectaBlock({ article, variant }: { article: NewsArticle; variant: Ar
         variant === "lead" ? "mt-5 px-4 py-3" : "mt-3.5 px-3 py-2.5",
       )}
     >
-      <p className={joinClasses("kicker text-ink-soft", variant === "lead" ? "text-[0.66rem]" : "text-[0.6rem]")}>
-        ¿Me afecta?
-      </p>
-      <p
-        className={joinClasses(
-          "mt-1 text-ink-soft",
-          variant === "lead" ? "font-serif text-[1rem] leading-[1.55]" : "text-[0.8rem] leading-[1.5]",
-        )}
-      >
-        {resolveMeAfecta(article)}
-      </p>
+      <span className={joinClasses("icon icon-sm", gradient)} aria-hidden="true">
+        <ShieldIcon className="ic ic-sm" />
+      </span>
+      <div className="min-w-0">
+        <p className={joinClasses("kicker me-afecta-label", variant === "lead" ? "text-[0.66rem]" : "text-[0.6rem]")}>
+          ¿Me afecta?
+        </p>
+        <p
+          className={joinClasses(
+            "mt-1 text-ink-soft",
+            variant === "lead" ? "text-[0.96rem] leading-[1.55]" : "text-[0.8rem] leading-[1.5]",
+          )}
+        >
+          {resolveMeAfecta(article)}
+        </p>
+      </div>
     </div>
   );
 }
@@ -102,11 +114,11 @@ function CoverageDetails({ article }: { article: NewsArticle }) {
 
   return (
     <details className="original-details coverage-details group mt-3">
-      <summary className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink">
+      <summary className="detail-summary">
         <ChevronRightIcon className="h-3 w-3 shrink-0 transition-transform duration-150 group-open:rotate-90" />
         Cobertura en {sources.length} medios
       </summary>
-      <ul className="mt-2.5 space-y-2 border-l-2 border-rule pl-3">
+      <ul className="mt-2.5 space-y-2 border-l-2 border-white/15 pl-3">
         {others.map((source) => (
           <li key={source.url} className="text-[0.78rem] leading-snug">
             <a
@@ -131,15 +143,15 @@ function CoverageDetails({ article }: { article: NewsArticle }) {
 function OriginalHeadline({ article, variant }: { article: NewsArticle; variant: ArticleCardVariant }) {
   return (
     <details className="original-details group mt-3">
-      <summary className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted transition-colors hover:text-ink">
+      <summary className="detail-summary">
         <ChevronRightIcon className="h-3 w-3 shrink-0 transition-transform duration-150 group-open:rotate-90" />
         Titular original
       </summary>
-      <div className="mt-2.5 border-l-2 border-accent pl-3">
+      <div className="mt-2.5 border-l-2 border-accent/60 pl-3">
         <p
           lang="en"
           className={joinClasses(
-            "font-serif italic leading-snug text-ink-soft",
+            "italic leading-snug text-ink-soft",
             variant === "lead" ? "text-[1.02rem]" : "text-[0.94rem]",
           )}
         >
@@ -156,7 +168,7 @@ function OriginalHeadline({ article, variant }: { article: NewsArticle; variant:
 }
 
 /**
- * Tarjeta editorial de noticia en tres variantes:
+ * Tarjeta editorial de noticia en tres variantes de vidrio líquido:
  * - lead: noticia principal de portada.
  * - secondary: columna lateral de destacadas.
  * - grid: cuadrícula de noticias.
@@ -166,25 +178,26 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
   const articleId = `noticia-${article.id}`;
   const focusedClass = focused ? "article-focused" : undefined;
   const severity = resolveSeverity(article);
-  const severitySlug = SEVERITY_META[severity].slug;
 
   if (variant === "lead") {
     return (
       <article
         id={articleId}
         aria-labelledby={headingId}
-        className={joinClasses("flex h-full flex-col", focusedClass)}
+        className={joinClasses("glass lead-card", focusedClass)}
       >
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="kicker text-accent">{article.categoria}</span>
-          <span aria-hidden="true" className="h-3 w-px bg-rule" />
+        <div className="glare" aria-hidden="true" />
+        <div className="eyebrow">
+          <CategoryIcon categoria={article.categoria} size="lg" />
+          <span className="cat">{article.categoria}</span>
           <SeverityBadge severity={severity} />
+          <span className="loc">
+            <PinIcon className="ic h-3.5 w-3.5" />
+            {article.pais.nombre}
+          </span>
         </div>
 
-        <h2
-          id={headingId}
-          className="mt-5 max-w-[21ch] text-balance font-serif text-[clamp(2.1rem,4.6vw,3.9rem)] font-bold leading-[1.01] tracking-[-0.028em] text-ink"
-        >
+        <h2 id={headingId} className="lead-title">
           <a
             href={article.url_original}
             target="_blank"
@@ -195,30 +208,28 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
           </a>
         </h2>
 
-        <p className="mt-5 max-w-[60ch] font-serif text-[1.1rem] leading-[1.6] text-ink-soft sm:text-[1.18rem]">
-          {article.resumen_es}
-        </p>
+        <p className="lead-summary">{article.resumen_es}</p>
 
         <MeAfectaBlock article={article} variant="lead" />
 
         {article.cve.length > 0 && (
-          <div className="mt-5">
+          <div className="mt-4">
             <CveList cves={article.cve} />
           </div>
         )}
 
         <CoverageDetails article={article} />
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-rule pt-4">
+        <div className="lead-foot">
           <Meta article={article} timeZone={timeZone} large />
           <a
             href={article.url_original}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1 text-[0.71rem] font-bold uppercase tracking-[0.12em] text-accent transition-colors hover:text-accent-strong"
+            className="btn-primary"
           >
             Leer en {article.fuente}
-            <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <ArrowUpRightIcon className="ic" />
           </a>
         </div>
 
@@ -229,17 +240,22 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
 
   if (variant === "secondary") {
     return (
-      <article id={articleId} aria-labelledby={headingId} className={joinClasses("flex flex-col", focusedClass)}>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="kicker text-accent">{article.categoria}</span>
-          <span aria-hidden="true" className="h-2.5 w-px bg-rule" />
+      <article id={articleId} aria-labelledby={headingId} className={joinClasses("glass side-card", focusedClass)}>
+        <div className="top">
+          <div className="top-left">
+            <CategoryIcon categoria={article.categoria} />
+            <div className="min-w-0">
+              <span className="cat mb-0.5 block">{article.categoria}</span>
+              <span className="loc">
+                <PinIcon className="ic h-3.5 w-3.5" />
+                {article.pais.nombre}
+              </span>
+            </div>
+          </div>
           <SeverityBadge severity={severity} size="sm" />
         </div>
 
-        <h3
-          id={headingId}
-          className="mt-2.5 text-balance font-serif text-[1.4rem] font-semibold leading-[1.14] tracking-[-0.012em] text-ink sm:text-[1.48rem]"
-        >
+        <h3 id={headingId}>
           <a
             href={article.url_original}
             target="_blank"
@@ -250,7 +266,7 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
           </a>
         </h3>
 
-        <p className="mt-2.5 line-clamp-3 text-[0.87rem] leading-[1.6] text-muted">{article.resumen_es}</p>
+        <p className="line-clamp-3">{article.resumen_es}</p>
 
         <MeAfectaBlock article={article} variant="secondary" />
 
@@ -275,23 +291,17 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
     <article
       id={articleId}
       aria-labelledby={headingId}
-      className={joinClasses(
-        "relative flex h-full flex-col overflow-hidden rounded-lg border border-rule bg-surface p-5 pt-6 shadow-[0_1px_0_rgba(30,25,20,0.02)] transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[0_18px_36px_-24px_rgba(30,25,20,0.38)] sm:p-6 sm:pt-7",
-        focusedClass,
-      )}
+      className={joinClasses("glass card", focusedClass)}
     >
-      <span aria-hidden="true" className={joinClasses("absolute inset-x-0 top-0 h-[3px]", `severity-stripe--${severitySlug}`)} />
-
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="kicker text-accent">{article.categoria}</span>
-        <span aria-hidden="true" className="h-2.5 w-px bg-rule" />
+      <div className="top">
+        <div className="top-left">
+          <CategoryIcon categoria={article.categoria} />
+          <span className="cat">{article.categoria}</span>
+        </div>
         <SeverityBadge severity={severity} size="sm" />
       </div>
 
-      <h3
-        id={headingId}
-        className="mt-3 text-balance font-serif text-[1.4rem] font-semibold leading-[1.14] tracking-[-0.012em] text-ink sm:text-[1.48rem]"
-      >
+      <h3 id={headingId}>
         <a
           href={article.url_original}
           target="_blank"
@@ -302,7 +312,7 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
         </a>
       </h3>
 
-      <p className="mt-3 line-clamp-4 text-[0.88rem] leading-[1.65] text-muted">{article.resumen_es}</p>
+      <p className="line-clamp-4">{article.resumen_es}</p>
 
       <MeAfectaBlock article={article} variant="grid" />
 

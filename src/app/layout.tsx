@@ -53,27 +53,32 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF9F6" },
-    { media: "(prefers-color-scheme: dark)", color: "#111110" },
-  ],
+  themeColor: "#050711",
 };
 
 /**
- * Se ejecuta antes de pintar la página para aplicar el tema guardado (o el
- * del sistema) sin destellos. El atributo `data-theme` lo gestiona este script
- * y el conmutador; CSS usa `:root:not([data-theme])` como respaldo sin JS.
+ * Se ejecuta antes de pintar la página para aplicar el tema y el fondo de
+ * aurora guardados sin destellos. El tema por defecto es el oscuro líquido.
  */
-const themeInitScript = `(function(){try{var k="daily-breach-theme",s=window.localStorage.getItem(k),t=s==="light"||s==="dark"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}})();`;
+const themeInitScript = `(function(){try{var k="daily-breach-theme",s=window.localStorage.getItem(k),t=s==="light"||s==="dark"?s:"dark";document.documentElement.dataset.theme=t;var wk="daily-breach-wallpaper",w=window.localStorage.getItem(wk),ok=w==="aurora"||w==="sunset"||w==="ocean";document.documentElement.dataset.wallpaper=ok?w:"aurora";}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className="min-h-screen bg-paper font-sans text-ink antialiased">
+      <body className="min-h-screen font-sans text-ink antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <div className="wallpaper" aria-hidden="true">
+          <i className="orb o1" />
+          <i className="orb o2" />
+          <i className="orb o3" />
+          <i className="orb o4" />
+          <i className="orb o5" />
+          <div className="veil" />
+        </div>
+        <div className="grain" aria-hidden="true" />
         <a
           href="#portada"
-          className="sr-only z-50 rounded-md bg-ink px-4 py-2 text-sm font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Saltar a la portada
         </a>

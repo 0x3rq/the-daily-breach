@@ -1,8 +1,8 @@
-name: Compilar widget Android
+name: Compilar app y widget Android
 
-# Construye la app Android (APK de depuración instalable) con el widget de las
-# 5 noticias más importantes del día y lo publica como artifact y en la release
-# "android-widget-latest".
+# Construye la app Android (widget de las 5 noticias más importantes del día) y
+# la publica como artifact y en la release "android-widget-latest", que la
+# propia app consulta en GitHub para actualizarse.
 on:
   push:
     branches: [main]
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build:
-    name: Compilar APK del widget
+    name: Compilar APK Android
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -38,11 +38,35 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Compilar APK de depuración
-        run: gradle -p android assembleDebug --no-daemon --stacktrace
+      - name: Leer versión de la app
+        id: version
+        run: |
+          CODE=$(grep -E 'versionCode[[:space:]]*=' android/app/build.gradle.kts | head -1 | grep -oE '[0-9]+')
+          NAME=$(grep -E 'versionName[[:space:]]*=' android/app/build.gradle.kts | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
 
-      - name: Renombrar APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk the-daily-breach-widget.apk
+      - name: Preparar keystore de firma estable
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+
+      - name: Compilar APK
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && format('{0}/release.keystore', runner.temp) || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_PATH" ]; then
+            gradle -p android assembleRelease --no-daemon --stacktrace
+            cp android/app/build/outputs/apk/release/app-release.apk the-daily-breach-widget.apk
+          else
+            echo "::warning::No hay secretos de firma; se compila el APK de depuración, que no permite actualizar sobre otra compilación."
+            gradle -p android assembleDebug --no-daemon --stacktrace
+            cp android/app/build/outputs/apk/debug/app-debug.apk the-daily-breach-widget.apk
+          fi
 
       - name: Subir artifact
         uses: actions/upload-artifact@v4
@@ -57,14 +81,23 @@ jobs:
           tag_name: android-widget-latest
           name: Widget Android · The Daily Breach
           body: |
-            App Android con el widget de The Daily Breach: las 5 noticias más importantes del día,
-            redimensionable, con deslizamiento vertical (hacia arriba = siguiente noticia, hacia
-            abajo = anterior), puntos indicadores y actualización diaria a las 07:00.
+            Versión ${{ steps.version.outputs.name }} (código ${{ steps.version.outputs.code }}).
+
+            App Android con el widget de The Daily Breach: las 5 noticias más importantes del día
+            con estética Liquid Glass, redimensionable, con deslizamiento vertical (hacia arriba =
+            siguiente noticia, hacia abajo = anterior), puntos indicadores y actualización diaria a
+            las 07:00.
+
+            La app incluye un comprobador de actualizaciones integrado: abre «The Daily Breach» y
+            pulsa «Buscar actualización» (o el botón «Actualizar» de la cabecera del widget en
+            tamaño grande) para descargar e instalar esta versión directamente desde GitHub.
 
             Descarga `the-daily-breach-widget.apk` en el móvil, permite la instalación de apps
-            desconocidas para el navegador o el gestor de archivos e instálala. Si ya tenías una
-            versión anterior, desinstálala primero (el APK de depuración cambia de firma entre
-            compilaciones). Después abre «The Daily Breach» y pulsa «Añadir widget a la pantalla
-            de inicio».
+            desconocidas para el navegador o el gestor de archivos e instálala. Si vienes de una
+            compilación antigua sin firma estable, desinstala primero la versión anterior; a partir
+            de aquí las actualizaciones se instalan encima sin borrar la app. Después abre
+            «The Daily Breach» y pulsa «Añadir widget a la pantalla de inicio».
+
+            <!-- dailybreach:version=${{ steps.version.outputs.name }};code=${{ steps.version.outputs.code }} -->
           files: the-daily-breach-widget.apk
           make_latest: true
