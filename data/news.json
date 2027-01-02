@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2027-01-01T21:14:24.386Z",
+  "lastUpdated": "2027-01-02T02:33:13.933Z",
   "esDemo": false,
   "articles": [
     {
@@ -20,6 +20,34 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_c1e0521464f03449",
+      "titulo_es": "Un malware afecta a miles de iPhone en 90 países utilizando logotipos de marcas conocidas",
+      "resumen_es": "Una campaña de software malicioso denominada P7 está infectando miles de dispositivos iPhone en más de 90 países. El virus tiene la capacidad de robar credenciales y mensajes de los usuarios. Para camuflarse, emplea de forma fraudulenta imágenes y logotipos de marcas reconocidas como Nike, Facebook y Telegram.",
+      "titulo_original": "Un virus está infectando miles de iPhone en 90 países: utiliza los logotipos de marcas conocidas para ocultarse",
+      "url_original": "https://computerhoy.20minutos.es/ciberseguridad/un-virus-esta-infectando-miles-iphone-90-paises-utiliza-los-logotipos-marcas-conocidas-para-ocultarse_7079649_0.html",
+      "fuente": "ComputerHoy Ciberseguridad",
+      "fecha_publicacion": "2027-01-01T21:21:17.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "gravedad": "Crítico",
+      "me_afecta": "Afecta a usuarios de iPhone a nivel global. Mantén tu dispositivo actualizado, descarga aplicaciones únicamente de la App Store oficial y extremas las precauciones ante enlaces o archivos sospechosos.",
+      "fuentes": [
+        {
+          "medio": "ComputerHoy Ciberseguridad",
+          "url": "https://computerhoy.20minutos.es/ciberseguridad/un-virus-esta-infectando-miles-iphone-90-paises-utiliza-los-logotipos-marcas-conocidas-para-ocultarse_7079649_0.html",
+          "titular_original": "Un virus está infectando miles de iPhone en 90 países: utiliza los logotipos de marcas conocidas para ocultarse",
+          "fecha_publicacion": "2027-01-01T21:21:17.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Ciberataque",
+      "cve": [],
+      "fecha_ingesta": "2027-01-02T02:33:13.933Z"
     },
     {
       "id": "n_93676c0134b5bf97",
