@@ -1119,12 +1119,19 @@
     opacity: 1;
   }
 
-  .eyebrow {
+  .lead-card .top {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
     margin-bottom: 18px;
+  }
+
+  .lead-card .top-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
   }
 
   .cat {
@@ -1404,6 +1411,10 @@
     letter-spacing: 0.08em;
   }
 
+  .card .loc {
+    font-size: 10.5px;
+  }
+
   .card h3 {
     margin: 0;
     font-size: 17.5px;
@@ -1460,18 +1471,22 @@
   }
 
   .me-afecta--informativo {
+    --me-fg: var(--severity-informativo-fg);
     border-color: var(--severity-informativo-border);
   }
 
   .me-afecta--normal {
+    --me-fg: var(--severity-normal-fg);
     border-color: var(--severity-normal-border);
   }
 
   .me-afecta--importante {
+    --me-fg: var(--severity-importante-fg);
     border-color: var(--severity-importante-border);
   }
 
   .me-afecta--critico {
+    --me-fg: var(--severity-critico-fg);
     border-color: var(--severity-critico-border);
   }
 
@@ -1481,7 +1496,7 @@
   }
 
   .me-afecta .me-afecta-label {
-    color: color-mix(in srgb, var(--sky) 72%, var(--text));
+    color: var(--me-fg, var(--text-2));
     margin-bottom: 3px;
   }
 

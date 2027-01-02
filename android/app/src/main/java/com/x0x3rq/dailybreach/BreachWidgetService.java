@@ -111,8 +111,9 @@ public class BreachWidgetService extends RemoteViewsService {
             RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_item);
             applyResponsiveLayout(views);
 
-            String kicker = (story.relevance + " · " + story.category).toUpperCase(Locale.forLanguageTag("es-ES"));
-            views.setTextViewText(R.id.widget_item_kicker, kicker);
+            Locale spanish = Locale.forLanguageTag("es-ES");
+            views.setTextViewText(R.id.widget_item_category, story.category.toUpperCase(spanish));
+            views.setTextViewText(R.id.widget_item_kicker, story.relevance.toUpperCase(spanish));
             views.setTextColor(R.id.widget_item_kicker, kickerColor(story.relevance));
             views.setTextViewText(R.id.widget_item_title, story.title);
             views.setTextViewText(R.id.widget_item_source, story.source);
@@ -198,7 +199,7 @@ public class BreachWidgetService extends RemoteViewsService {
                     break;
             }
 
-            views.setViewVisibility(R.id.widget_item_kicker, showKicker ? View.VISIBLE : View.GONE);
+            views.setViewVisibility(R.id.widget_item_kicker_row, showKicker ? View.VISIBLE : View.GONE);
             views.setViewVisibility(R.id.widget_item_source, showSource ? View.VISIBLE : View.GONE);
             views.setViewVisibility(R.id.widget_dots, showDots ? View.VISIBLE : View.GONE);
             views.setTextViewTextSize(R.id.widget_item_title, TypedValue.COMPLEX_UNIT_SP, titleSizeSp);

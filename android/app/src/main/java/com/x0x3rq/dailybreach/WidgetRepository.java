@@ -130,7 +130,7 @@ final class WidgetRepository {
             connection = (HttpURLConnection) new URL(url).openConnection();
             connection.setConnectTimeout(10000);
             connection.setReadTimeout(10000);
-            connection.setRequestProperty("User-Agent", "TheDailyBreachWidget/1.2");
+            connection.setRequestProperty("User-Agent", "TheDailyBreachWidget/1.3");
             connection.setRequestProperty("Accept", "application/json");
             connection.setInstanceFollowRedirects(true);
             int code = connection.getResponseCode();

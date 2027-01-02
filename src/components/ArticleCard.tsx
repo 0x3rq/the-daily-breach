@@ -27,7 +27,7 @@ const AFFECT_GRADIENT: Record<string, string> = {
   critico: "g-red",
   importante: "g-orange",
   normal: "g-blue",
-  informativo: "g-ink",
+  informativo: "g-green",
 };
 
 function Meta({ article, timeZone, large = false }: MetaProps) {
@@ -187,14 +187,18 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
         className={joinClasses("glass lead-card", focusedClass)}
       >
         <div className="glare" aria-hidden="true" />
-        <div className="eyebrow">
-          <CategoryIcon categoria={article.categoria} size="lg" />
-          <span className="cat">{article.categoria}</span>
+        <div className="top">
+          <div className="top-left">
+            <CategoryIcon categoria={article.categoria} size="lg" severity={severity} />
+            <div className="min-w-0">
+              <span className="cat mb-0.5 block">{article.categoria}</span>
+              <span className="loc">
+                <PinIcon className="ic h-3.5 w-3.5" />
+                {article.pais.nombre}
+              </span>
+            </div>
+          </div>
           <SeverityBadge severity={severity} />
-          <span className="loc">
-            <PinIcon className="ic h-3.5 w-3.5" />
-            {article.pais.nombre}
-          </span>
         </div>
 
         <h2 id={headingId} className="lead-title">
@@ -243,7 +247,7 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
       <article id={articleId} aria-labelledby={headingId} className={joinClasses("glass side-card", focusedClass)}>
         <div className="top">
           <div className="top-left">
-            <CategoryIcon categoria={article.categoria} />
+            <CategoryIcon categoria={article.categoria} severity={severity} />
             <div className="min-w-0">
               <span className="cat mb-0.5 block">{article.categoria}</span>
               <span className="loc">
@@ -295,8 +299,14 @@ export default function ArticleCard({ article, variant, timeZone, focused = fals
     >
       <div className="top">
         <div className="top-left">
-          <CategoryIcon categoria={article.categoria} />
-          <span className="cat">{article.categoria}</span>
+          <CategoryIcon categoria={article.categoria} severity={severity} />
+          <div className="min-w-0">
+            <span className="cat mb-0.5 block">{article.categoria}</span>
+            <span className="loc">
+              <PinIcon className="ic h-3.5 w-3.5" />
+              {article.pais.nombre}
+            </span>
+          </div>
         </div>
         <SeverityBadge severity={severity} size="sm" />
       </div>
