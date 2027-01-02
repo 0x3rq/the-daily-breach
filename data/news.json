@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdated": "2027-01-02T02:33:13.933Z",
+  "lastUpdated": "2027-01-02T11:15:06.789Z",
   "esDemo": false,
   "articles": [
     {
@@ -20,6 +20,92 @@
       "categoria": "Otras",
       "cve": [],
       "fecha_ingesta": "2026-12-23T18:44:37.952Z"
+    },
+    {
+      "id": "n_a6e45f9912bb8607",
+      "titulo_es": "Cómo afecta el número de aparatos conectados al Wi-Fi a la velocidad de la red",
+      "resumen_es": "Tener múltiples dispositivos conectados al mismo router puede provocar retardos y una caída significativa en la velocidad de descarga según el uso simultáneo. El impacto real depende del ancho de banda que consuma cada aparato y no solo de la cantidad total conectada. Se trata de un análisis orientativo sobre el rendimiento de las redes domésticas inalámbricas.",
+      "titulo_original": "¿Hasta qué punto tener más aparatos conectados al Wi-Fi afecta a la velocidad?",
+      "url_original": "https://www.redeszone.net/noticias/wifi/dispositivos-conectados-wifi-velocidad/",
+      "fuente": "RedesZone",
+      "fecha_publicacion": "2027-01-02T10:34:53.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "gravedad": "Informativo",
+      "me_afecta": "Es una guía informativa para optimizar tu red doméstica; no requiere ninguna acción urgente de seguridad.",
+      "fuentes": [
+        {
+          "medio": "RedesZone",
+          "url": "https://www.redeszone.net/noticias/wifi/dispositivos-conectados-wifi-velocidad/",
+          "titular_original": "¿Hasta qué punto tener más aparatos conectados al Wi-Fi afecta a la velocidad?",
+          "fecha_publicacion": "2027-01-02T10:34:53.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2027-01-02T11:15:06.789Z"
+    },
+    {
+      "id": "n_841c6b462a5d11bb",
+      "titulo_es": "Riesgos para la privacidad al aceptar cookies en internet",
+      "resumen_es": "Un análisis sobre los peligros potenciales y los casos de riesgo en los que la privacidad del usuario puede verse comprometida al aceptar de forma indiscriminada las cookies de navegación en páginas web. La información repasa los escenarios habituales donde los datos personales se exponen en la red.",
+      "titulo_original": "¿Qué pasa si aceptamos las cookies en internet? Todos los casos de riesgo donde tu privacidad corre peligro",
+      "url_original": "https://www.20minutos.es/tecnologia/ciberseguridad/que-pasa-si-aceptamos-cookies-internet-privacidad-corre-peligro_6237512_0.html",
+      "fuente": "20minutos Ciberseguridad",
+      "fecha_publicacion": "2027-01-02T06:00:03.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Informativa",
+      "gravedad": "Informativo",
+      "me_afecta": "Te afecta si sueles aceptar todas las cookies sin revisar; es recomendable configurar las preferencias de privacidad en los sitios web que visitas.",
+      "fuentes": [
+        {
+          "medio": "20minutos Ciberseguridad",
+          "url": "https://www.20minutos.es/tecnologia/ciberseguridad/que-pasa-si-aceptamos-cookies-internet-privacidad-corre-peligro_6237512_0.html",
+          "titular_original": "¿Qué pasa si aceptamos las cookies en internet? Todos los casos de riesgo donde tu privacidad corre peligro",
+          "fecha_publicacion": "2027-01-02T06:00:03.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Otras",
+      "cve": [],
+      "fecha_ingesta": "2027-01-02T11:15:06.789Z"
+    },
+    {
+      "id": "n_139acd1180ef1a2e",
+      "titulo_es": "Detectado un nuevo kit de explotación denominado d0wnp0ur contra usuarios de iOS 27",
+      "resumen_es": "Investigadores de ciberseguridad han descubierto la primera cadena de explotación activa dirigida contra dispositivos con iOS 27 a través del navegador Safari. Los atacantes utilizan sitios web comprometidos para infectar a las víctimas sin necesidad de interacción por parte del usuario, aprovechando una vulnerabilidad.",
+      "titulo_original": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+      "url_original": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "fuente": "The Hacker News",
+      "fecha_publicacion": "2027-01-02T01:52:58.000Z",
+      "pais": {
+        "codigo": "GLOBAL",
+        "nombre": "Global"
+      },
+      "relevancia": "Crítica",
+      "gravedad": "Crítico",
+      "me_afecta": "Te afecta directamente si utilizas dispositivos Apple con la versión afectada de iOS. Debes actualizar tu sistema operativo y navegador cuanto antes para protegerte frente a esta amenaza.",
+      "fuentes": [
+        {
+          "medio": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+          "titular_original": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+          "fecha_publicacion": "2027-01-02T01:52:58.000Z",
+          "principal": true
+        }
+      ],
+      "categoria": "Vulnerabilidad",
+      "cve": [
+        "CVE-2026-132519"
+      ],
+      "fecha_ingesta": "2027-01-02T11:15:06.789Z"
     },
     {
       "id": "n_c1e0521464f03449",
